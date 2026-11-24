@@ -87,3 +87,7 @@ Scripts that need external resources (their stored outputs are committed, so the
 - The on-premises v1 campaign (temperature not fixed) was discarded and is not included.
 - The `host` field of `experiments/results/*.jsonl` (client machine name) was replaced by a generic value.
 - Device credentials in `lab/` are the lab images' factory defaults.
+
+## License
+
+Apache License 2.0 (see `LICENSE`), the same license as `dsm2cli` and `dsm2cli-bench`.
