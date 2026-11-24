@@ -1,0 +1,123 @@
+=== SEM ip routing ===
+    192.168.40.1/24     up          up              1500           
+
+Interface  Status   MTU   IPv6 Address                  Addr State  Addr Source
+---------- ------- ----- ----------------------------- ------------ -----------
+Ma0        up      1500   fe80::21c:73ff:fed3:1c24/64   up          link local 
+                          3fff:172:20:20::3/64          up          config     
+Vl400      up      1500   fe80::21c:73ff:fed3:1c25/64   up          link local 
+                          2001:db8:400::1/64            up          config     
+
+PING 192.168.40.2 (192.168.40.2) 72(100) bytes of data.
+
+--- 192.168.40.2 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 20ms
+
+PING 2001:db8:400::2(2001:db8:400::2) 52 data bytes
+60 bytes from 2001:db8:400::2: icmp_seq=1 ttl=64 time=4.45 ms
+60 bytes from 2001:db8:400::2: icmp_seq=2 ttl=64 time=1.89 ms
+60 bytes from 2001:db8:400::2: icmp_seq=3 ttl=64 time=1.77 ms
+
+--- 2001:db8:400::2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 9ms
+rtt min/avg/max/mdev = 1.769/2.702/4.448/1.235 ms, ipg/ewma 4.272/3.833 ms
+
+VRF: default
+Source Codes:
+       C - connected, S - static, K - kernel,
+       O - OSPF, O IA - OSPF inter area, O E1 - OSPF external type 1,
+       O E2 - OSPF external type 2, O N1 - OSPF NSSA external type 1,
+       O N2 - OSPF NSSA external type2, O3 - OSPFv3,
+       O3 IA - OSPFv3 inter area, O3 E1 - OSPFv3 external type 1,
+       O3 E2 - OSPFv3 external type 2,
+       O3 N1 - OSPFv3 NSSA external type 1,
+       O3 N2 - OSPFv3 NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+ C        172.20.20.0/24
+           directly connected, Management0
+ C        192.168.40.0/24
+           directly connected, Vlan400
+
+! IP routing not enabled
+
+VRF: default
+Displaying 2 of 8 IPv6 routing table entries
+Source Codes:
+       C - connected, S - static, K - kernel, O3 - OSPFv3,
+       O3 IA - OSPFv3 inter area, O3 E1 - OSPFv3 external type 1,
+       O3 E2 - OSPFv3 external type 2,
+       O3 N1 - OSPFv3 NSSA external type 1
+       O3 N2 - OSPFv3 NSSA external type2, B - Other BGP Routes,
+       A B - BGP Aggregate, R - RIP,
+       I L1 - IS-IS level 1, I L2 - IS-IS level 2, DH - DHCP,
+       NG - Nexthop Group Static Route, M - Martian,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+ C        2001:db8:400::/64 [0/0]
+           via Vlan400, directly connected
+ C        3fff:172:20:20::/64 [0/0]
+           via Management0, directly connected
+
+
+> show ipv6 route connected
+! IPv6 routing not enabled at line 7
+
+=== COM ip routing ===
+165/2.141 ms
+
+VRF: default
+Source Codes:
+       C - connected, S - static, K - kernel,
+       O - OSPF, O IA - OSPF inter area, O E1 - OSPF external type 1,
+       O E2 - OSPF external type 2, O N1 - OSPF NSSA external type 1,
+       O N2 - OSPF NSSA external type2, O3 - OSPFv3,
+       O3 IA - OSPFv3 inter area, O3 E1 - OSPFv3 external type 1,
+       O3 E2 - OSPFv3 external type 2,
+       O3 N1 - OSPFv3 NSSA external type 1,
+       O3 N2 - OSPFv3 NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+ C        172.20.20.0/24
+           directly connected, Management0
+ C        192.168.40.0/24
+           directly connected, Vlan400
+
+
+VRF: default
+Displaying 2 of 8 IPv6 routing table entries
+Source Codes:
+       C - connected, S - static, K - kernel, O3 - OSPFv3,
+       O3 IA - OSPFv3 inter area, O3 E1 - OSPFv3 external type 1,
+       O3 E2 - OSPFv3 external type 2,
+       O3 N1 - OSPFv3 NSSA external type 1
+       O3 N2 - OSPFv3 NSSA external type2, B - Other BGP Routes,
+       A B - BGP Aggregate, R - RIP,
+       I L1 - IS-IS level 1, I L2 - IS-IS level 2, DH - DHCP,
+       NG - Nexthop Group Static Route, M - Martian,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+ C        2001:db8:400::/64 [0/0]
+           via Vlan400, directly connected
+ C        3fff:172:20:20::/64 [0/0]
+           via Management0, directly connected
+
+

@@ -1,0 +1,154 @@
+### CLI
+interface Ethernet3
+mode tagged
+vlan 10 tag
+vlan 20 tag
+vlan 30 tag
+vlan 20 untag
+### APPLY
+configure terminal
+arista01(config)#interface Ethernet3
+arista01(config-if-Et3)#mode tagged
+% Invalid input
+arista01(config-if-Et3)#vlan 10 tag
+% Invalid input
+arista01(config-if-Et3)#vlan 20 tag
+% Invalid input
+arista01(config-if-Et3)#vlan 30 tag
+% Invalid input
+arista01(config-if-Et3)#vlan 20 untag
+% Invalid input
+arista01(config-if-Et3)#end
+arista01#
+### STATE
+{
+ "vlan20.exists": false,
+ "vlan20.name": false,
+ "vlan10.exists": false,
+ "vlan10.name": false,
+ "vlan30.exists": false,
+ "vlan30.name": false,
+ "if.exists": true,
+ "if.description": false,
+ "if.enabled": true,
+ "if.mode": false,
+ "if.untagged_vlan": false,
+ "if.tagged_vlans": false
+}
+### RAW
+{
+ "vlan20": {
+  "vlans": {},
+  "sourceDetail": "",
+  "errors": [
+   "VLAN 20 not found in current VLAN database"
+  ]
+ },
+ "vlan10": {
+  "vlans": {},
+  "sourceDetail": "",
+  "errors": [
+   "VLAN 10 not found in current VLAN database"
+  ]
+ },
+ "vlan30": {
+  "vlans": {},
+  "sourceDetail": "",
+  "errors": [
+   "VLAN 30 not found in current VLAN database"
+  ]
+ },
+ "if": {
+  "interfaces": {
+   "Ethernet3": {
+    "name": "Ethernet3",
+    "forwardingModel": "bridged",
+    "lineProtocolStatus": "up",
+    "interfaceStatus": "connected",
+    "hardware": "ethernet",
+    "interfaceAddress": [],
+    "physicalAddress": "aa:c1:ab:9d:ff:9b",
+    "burnedInAddress": "aa:c1:ab:9d:ff:9b",
+    "description": "",
+    "bandwidth": 1000000000,
+    "mtu": 9214,
+    "l3MtuConfigured": false,
+    "l2Mru": 0,
+    "lastStatusChangeTimestamp": 1795366290.4544573,
+    "interfaceStatistics": {
+     "updateInterval": 300.0,
+     "inBitsRate": 297.673894565376,
+     "inPktsRate": 0.30808355648834806,
+     "outBitsRate": 60.06180118056152,
+     "outPktsRate": 0.024778018778317274
+    },
+    "interfaceCounters": {
+     "inOctets": 64612,
+     "inUcastPkts": 0,
+     "inMulticastPkts": 419,
+     "inBroadcastPkts": 0,
+     "inDiscards": 0,
+     "inTotalPkts": 419,
+     "outOctets": 78356,
+     "outUcastPkts": 1,
+     "outMulticastPkts": 286,
+     "outBroadcastPkts": 4,
+     "outDiscards": 0,
+     "outTotalPkts": 291,
+     "linkStatusChanges": 2,
+     "totalInErrors": 0,
+     "inputErrorsDetail": {
+      "runtFrames": 0,
+      "giantFrames": 0,
+      "fcsErrors": 0,
+      "alignmentErrors": 0,
+      "symbolErrors": 0,
+      "rxPause": 0
+     },
+     "totalOutErrors": 0,
+     "outputErrorsDetail": {
+      "collisions": 0,
+      "lateCollisions": 0,
+      "deferredTransmissions": 0,
+      "txPause": 0
+     },
+     "counterRefreshTime": 1795374297.0560486
+    },
+    "duplex": "duplexFull",
+    "autoNegotiate": "unknown",
+    "loopbackMode": "loopbackNone",
+    "lanes": 0
+   }
+  }
+ },
+ "sw": {
+  "enabled": true,
+  "switchportInfo": {
+   "mode": "access",
+   "phoneTrunk": false,
+   "macLearning": true,
+   "tpid": "0x8100",
+   "tpidStatus": true,
+   "priorityTaggedTxStatus": false,
+   "dot1qVlanTagRequired": false,
+   "dot1qVlanTagRequiredStatus": false,
+   "dot1qVlanTagDisallowed": false,
+   "isolated": false,
+   "accessVlanId": 1,
+   "accessVlanName": "default",
+   "trunkingNativeVlanId": 1,
+   "trunkingNativeVlanName": "default",
+   "trunkAllowedVlans": "ALL",
+   "dynamicAllowedVlans": {},
+   "dynamicBlockedVlans": {},
+   "staticTrunkGroups": [],
+   "dynamicTrunkGroups": [],
+   "sourceportFilterMode": "enabled",
+   "vlanForwardingMode": "allowedVlansOnly",
+   "phoneVlan": 0,
+   "phoneTrunkUntagged": false,
+   "mbvaEnabled": false
+  }
+ },
+ "allowed": "ALL"
+}

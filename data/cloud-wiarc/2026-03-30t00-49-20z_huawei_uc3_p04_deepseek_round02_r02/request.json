@@ -1,0 +1,57 @@
+{
+  "device": {
+    "manufacturer": "Huawei",
+    "model": "S5735-L48T4X-A1",
+    "platform": "VRP 8",
+    "name": "huawei01"
+  },
+  "dsm": {
+    "interface": {
+      "name": "Vlanif200",
+      "description": "svi-usuarios experimento",
+      "enabled": true,
+      "ipv4": {
+        "address": "192.168.20.1",
+        "prefix_length": 24
+      },
+      "vlan": {
+        "vid": 200,
+        "name": "usuarios"
+      }
+    }
+  },
+  "translator": {
+    "role": "translator",
+    "provider": "deepseek",
+    "model": "deepseek-chat",
+    "params": {
+      "temperature": 0.2
+    }
+  },
+  "judges": [
+    {
+      "role": "judge_openai",
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "params": {
+        "temperature": 0.0
+      }
+    },
+    {
+      "role": "judge_anthropic",
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5",
+      "params": {
+        "temperature": 0.0
+      }
+    },
+    {
+      "role": "judge_gemini",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash-lite",
+      "params": {
+        "temperature": 0.0
+      }
+    }
+  ]
+}

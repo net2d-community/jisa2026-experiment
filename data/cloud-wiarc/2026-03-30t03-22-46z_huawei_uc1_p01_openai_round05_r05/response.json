@@ -1,0 +1,229 @@
+{
+  "schema_version": "2.0",
+  "run": {
+    "run_id": "405cf7ae-8c32-44c9-a5ae-01df9cf0463f",
+    "request_id": "405cf7ae-8c32-44c9-a5ae-01df9cf0463f",
+    "api_version": "v2",
+    "timestamp_start": "2026-03-30T03:22:46.410748Z",
+    "timestamp_end": "2026-03-30T03:23:40.047417Z",
+    "translator_model": "gpt-5",
+    "judge_models": [
+      "gpt-5-mini",
+      "claude-haiku-4-5",
+      "gemini-2.5-flash-lite"
+    ]
+  },
+  "translation": {
+    "status": "success",
+    "cli_lines": [
+      "vlan 20",
+      "description experimento",
+      "interface GigabitEthernet0/0/2",
+      "description host-access experimento",
+      "port link-type access",
+      "port default vlan 20",
+      "undo shutdown"
+    ],
+    "raw_text": "vlan 20\ndescription experimento\ninterface GigabitEthernet0/0/2\ndescription host-access experimento\nport link-type access\nport default vlan 20\nundo shutdown",
+    "normalization_version": "v1",
+    "normalized_cli_lines": [
+      "vlan 20",
+      "description experimento",
+      "interface GigabitEthernet0/0/2",
+      "description host-access experimento",
+      "port link-type access",
+      "port default vlan 20",
+      "undo shutdown"
+    ]
+  },
+  "judging": {
+    "total_judges": 3,
+    "favorable_votes": 2,
+    "votes": [
+      {
+        "judge_model": "gpt-5-mini",
+        "verdict": "incorrect",
+        "semantic_failure_set": [
+          "omission",
+          "structural"
+        ],
+        "semantic_primary_category": "structural",
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "GigabitEthernet0/0/2",
+            "cli_line": 3
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "host-access experimento",
+            "cli_line": 4
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.mode",
+            "expected": "access",
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.untagged_vlan.vid",
+            "expected": 20,
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.untagged_vlan.name",
+            "expected": {
+              "name": "experimento",
+              "vid": 20
+            },
+            "cli_line": 1
+          }
+        ],
+        "findings": [
+          {
+            "type": "omission",
+            "dsm_path": "interface.untagged_vlan.name",
+            "details": "The DSM requires the untagged VLAN to have name 'experimento' (vid 20). The CLI creates/uses VLAN 20 but does not set its name."
+          },
+          {
+            "type": "structural",
+            "dsm_path": "cli.global_command",
+            "details": "Line 2 contains 'description experimento' in global context; on Huawei VRP 'description' is an interface-level command and this global usage would be a syntax error."
+          }
+        ],
+        "error": null
+      },
+      {
+        "judge_model": "claude-haiku-4-5",
+        "verdict": "correct",
+        "semantic_failure_set": [],
+        "semantic_primary_category": null,
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "GigabitEthernet0/0/2",
+            "cli_line": 3
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "host-access experimento",
+            "cli_line": 4
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.mode",
+            "expected": "access",
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.untagged_vlan.vid",
+            "expected": 20,
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.untagged_vlan.name",
+            "expected": "experimento",
+            "cli_line": 2
+          }
+        ],
+        "findings": null,
+        "error": null
+      },
+      {
+        "judge_model": "gemini-2.5-flash-lite",
+        "verdict": "correct",
+        "semantic_failure_set": [],
+        "semantic_primary_category": null,
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "GigabitEthernet0/0/2",
+            "cli_line": 3
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "host-access experimento",
+            "cli_line": 4
+          },
+          {
+            "dsm_path": "interface.mode",
+            "expected": "access",
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.untagged_vlan.vid",
+            "expected": 20,
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 7
+          }
+        ],
+        "findings": null,
+        "error": null
+      }
+    ]
+  },
+  "summary": {
+    "final_verdict": "correct",
+    "final_outcome": "correct",
+    "semantic_failure_set": [
+      "omission",
+      "structural"
+    ],
+    "semantic_primary_category": "structural",
+    "pipeline_error": false,
+    "pipeline_error_type": null,
+    "majority_threshold": 2,
+    "judge_agreement_profile": {
+      "correct_votes": 2,
+      "incorrect_votes": 1
+    }
+  },
+  "telemetry": {
+    "translator_latency_ms": 23496,
+    "judges_latency_ms": {
+      "gpt-5-mini": 27102,
+      "claude-haiku-4-5": 1886,
+      "gemini-2.5-flash-lite": 1152
+    },
+    "total_latency_ms": 53637,
+    "tokens": {
+      "translator": {
+        "prompt_tokens": 1238,
+        "completion_tokens": 1657,
+        "total_tokens": 2895
+      },
+      "judges": {
+        "gpt-5-mini": {
+          "prompt_tokens": 1499,
+          "completion_tokens": 2196,
+          "total_tokens": 3695
+        },
+        "claude-haiku-4-5": {
+          "prompt_tokens": 1752,
+          "completion_tokens": 288,
+          "total_tokens": 2040
+        },
+        "gemini-2.5-flash-lite": {
+          "prompt_tokens": 1614,
+          "completion_tokens": 234,
+          "total_tokens": 1848
+        }
+      },
+      "total_tokens": 10478
+    },
+    "retries": null
+  },
+  "artifacts": null
+}

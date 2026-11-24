@@ -1,0 +1,32 @@
+### CONFIG
+configure terminal
+Enter configuration commands, one per line. End with CNTL/Z.
+nxos01(config)# vlan 200
+nxos01(config-vlan)# name usuarios
+nxos01(config-vlan)# interface Vlan200
+                               ^
+% Invalid command at '^' marker.
+nxos01(config-vlan)# description svi-usuarios experimento
+                       ^
+% Invalid command at '^' marker.
+nxos01(config-vlan)# ip address 192.168.200.1/24
+                          ^
+% Invalid command at '^' marker.
+nxos01(config-vlan)# no shutdown
+nxos01(config-vlan)# end
+nxos01# 
+### SHOW
+show running-config interface Vlan200
+                                      ^
+Invalid interface format at '^' marker.
+nxos01# show ip interface brief
+
+IP Interface Status for VRF "default"(1)
+Interface            IP Address      Interface Status
+nxos01# show ipv6 interface brief
+IPv6 Interface Status for VRF "default"(1)
+Interface        IPv6 Address/Link-local Address           Interface Status 
+                                                           prot/link/admin
+nxos01# show feature | include interface-vlan
+interface-vlan         1          disabled
+nxos01# 

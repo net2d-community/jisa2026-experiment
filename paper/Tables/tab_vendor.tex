@@ -1,0 +1,27 @@
+% Gerado por analysis/08_correctness.py. Não editar à mão.
+\begin{table}[!htp]
+\centering
+\small
+\caption{End-to-end correctness by vendor: (a) cloud campaign, runs lost to the exhausted API credit excluded; (b) on-premises campaign, jury over the cross-model executions (mean of the five cross-model judges) and verifier over the unique translations. The full H1 contrasts are in the artifact repository.}
+\label{tab:vendor_results}
+\label{tab:local_vendor}
+\label{tab:h1_contrasts}
+\setlength{\tabcolsep}{4pt}
+\adjustbox{max width=\linewidth}{
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Vendor} & \textbf{Jury} & \textbf{Strict} & \textbf{Recom.} & \textbf{Lenient} \\
+\midrule
+\multicolumn{5}{l}{\textit{(a) Cloud campaign}} \\
+Cisco NX-OS & 100.0\% & 45.7\% & 53.8\% & 100.0\% \\
+Arista EOS & 99.6\% & 87.6\% & 95.3\% & 95.3\% \\
+Huawei VRP & 87.6\% & 15.5\% & 36.1\% & 81.1\% \\
+\midrule
+\multicolumn{5}{l}{\textit{(b) On-premises campaign}} \\
+Cisco NX-OS & 67.7\% & 16.3\% & 16.7\% & 42.7\% \\
+Arista EOS & 68.2\% & 36.0\% & 41.7\% & 41.7\% \\
+Huawei VRP & 53.7\% & 8.7\% & 9.7\% & 19.7\% \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

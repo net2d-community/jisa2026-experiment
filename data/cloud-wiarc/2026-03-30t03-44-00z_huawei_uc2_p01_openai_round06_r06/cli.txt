@@ -1,0 +1,18 @@
+vlan 10
+description usuarios
+quit
+vlan 20
+description experimento
+quit
+vlan 30
+description voip
+quit
+interface GigabitEthernet0/0/3
+description uplink-trunk experimento
+undo shutdown
+port link-type hybrid
+undo port hybrid untagged vlan all
+undo port hybrid tagged vlan all
+port hybrid untagged vlan 20
+port hybrid tagged vlan 10 30
+port hybrid pvid vlan 20

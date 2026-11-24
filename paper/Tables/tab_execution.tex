@@ -1,0 +1,22 @@
+% Gerado por analysis/12_execution.py. Não editar à mão.
+\begin{table}[!htp]
+\centering
+\small
+\caption{Execution-based validation on Cisco NX-OS 9.3(14) and Arista EOS 4.34 emulated devices: agreement with the execution oracle of each verifier policy (per distinct CLI, $n=406$) and of the juries (per execution of a Cisco or Arista scenario with a CLI and a valid verdict; on-premises, cross-model combinations only; the CLI passes on the device in 324 of the 466 cloud executions and in 1,025 of the 2,965 local ones). False acc.: accepted although the resulting device state does not match the DSM; false rej.: rejected although it does.}
+\label{tab:execution}
+\setlength{\tabcolsep}{3pt}
+\adjustbox{max width=\linewidth}{
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Assessor} & \textbf{$n$} & \textbf{Agree.} & \textbf{$\kappa$} & \textbf{False acc.} & \textbf{False rej.} \\
+\midrule
+Verifier, strict & 406 & 89.9\% & 0.69 & 4 & 37 \\
+Verifier, recommended & 406 & 89.2\% & 0.71 & 26 & 18 \\
+Verifier, lenient & 406 & 80.3\% & 0.53 & 62 & 18 \\
+\midrule
+Cloud jury & 466 & 69.7\% & 0.01 & 141 & 0 \\
+Local jury & 2,965 & 57.7\% & 0.24 & 1,133 & 120 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

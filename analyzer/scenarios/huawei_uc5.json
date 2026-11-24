@@ -1,0 +1,28 @@
+{
+  "device": {
+    "manufacturer": "Huawei",
+    "model": "S5735-L48T4X-A1",
+    "name": "huawei01",
+    "platform": "VRP 8"
+  },
+  "dsm": {
+    "interface": {
+      "description": "svi-dualstack experimento",
+      "enabled": true,
+      "ipv4": {
+        "address": "192.168.40.1",
+        "prefix_length": 24
+      },
+      "ipv6": {
+        "address": "2001:db8:400::1",
+        "prefix_length": 64
+      },
+      "name": "Vlanif400",
+      "vlan": {
+        "name": "dualstack-users",
+        "vid": 400
+      }
+    }
+  },
+  "scenario_id": "huawei_uc5"
+}

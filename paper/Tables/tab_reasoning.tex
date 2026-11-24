@@ -1,0 +1,24 @@
+% Gerado por analysis/11_reasoning.py. Não editar à mão.
+\begin{table}[!htp]
+\centering
+\small
+\caption{Output of the on-premises models per call and role: mean output tokens (reasoning included), mean characters of reasoning content, and calls that reached the output limit of 12,288 tokens.}
+\label{tab:reasoning}
+\setlength{\tabcolsep}{3pt}
+\adjustbox{max width=\linewidth}{
+\begin{tabular}{lcrrrrrr}
+\toprule
+ & & \multicolumn{3}{c}{\textbf{Translator}} & \multicolumn{3}{c}{\textbf{Judge}} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+\textbf{Model} & \textbf{Reasons} & \textbf{Tokens} & \textbf{Reas. chars} & \textbf{Cut} & \textbf{Tokens} & \textbf{Reas. chars} & \textbf{Cut} \\
+\midrule
+\texttt{gpt-oss} & yes & 845 & 3,006 & 0 & 1,120 & 3,823 & 9 \\
+\texttt{qwen3} & yes & 1,253 & 4,875 & 0 & 1,070 & 3,424 & 16 \\
+\texttt{deepseek-r1} & yes & 880 & 3,184 & 11 & 825 & 2,021 & 2 \\
+\texttt{gemma4} & yes & 1,082 & 3,339 & 0 & 1,432 & 3,787 & 0 \\
+\texttt{ministral3} & no & 88 & -- & 0 & 313 & -- & 0 \\
+\texttt{cogito} & no & 95 & -- & 1 & 262 & -- & 0 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

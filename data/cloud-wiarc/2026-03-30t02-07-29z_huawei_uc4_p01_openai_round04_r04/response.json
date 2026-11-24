@@ -1,0 +1,240 @@
+{
+  "schema_version": "2.0",
+  "run": {
+    "run_id": "7cd3e179-94bc-4c47-bc38-0e6deaeb475f",
+    "request_id": "7cd3e179-94bc-4c47-bc38-0e6deaeb475f",
+    "api_version": "v2",
+    "timestamp_start": "2026-03-30T02:07:29.879695Z",
+    "timestamp_end": "2026-03-30T02:08:52.962476Z",
+    "translator_model": "gpt-5",
+    "judge_models": [
+      "gpt-5-mini",
+      "claude-haiku-4-5",
+      "gemini-2.5-flash-lite"
+    ]
+  },
+  "translation": {
+    "status": "success",
+    "cli_lines": [
+      "ipv6",
+      "vlan 300",
+      "description ipv6-users",
+      "interface Vlanif300",
+      "description svi-ipv6 experimento",
+      "undo shutdown",
+      "ipv6 address 2001:db8:300::1 64"
+    ],
+    "raw_text": "ipv6\nvlan 300\ndescription ipv6-users\ninterface Vlanif300\ndescription svi-ipv6 experimento\nundo shutdown\nipv6 address 2001:db8:300::1 64",
+    "normalization_version": "v1",
+    "normalized_cli_lines": [
+      "ipv6",
+      "vlan 300",
+      "description ipv6-users",
+      "interface Vlanif300",
+      "description svi-ipv6 experimento",
+      "undo shutdown",
+      "ipv6 address 2001:db8:300::1 64"
+    ]
+  },
+  "judging": {
+    "total_judges": 3,
+    "favorable_votes": 1,
+    "votes": [
+      {
+        "judge_model": "gpt-5-mini",
+        "verdict": "incorrect",
+        "semantic_failure_set": [
+          "omission"
+        ],
+        "semantic_primary_category": "omission",
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "Vlanif300",
+            "cli_line": 4
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "svi-ipv6 experimento",
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.ipv6",
+            "expected": {
+              "address": "2001:db8:300::1",
+              "prefix_length": 64
+            },
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.vlan.vid",
+            "expected": 300,
+            "cli_line": 2
+          },
+          {
+            "dsm_path": "interface.vlan.name",
+            "expected": "ipv6-users",
+            "cli_line": 3
+          }
+        ],
+        "findings": [
+          {
+            "type": "omission",
+            "dsm_path": "interface.vlan.name",
+            "details": "CLI config uses 'description ipv6-users' under VLAN context but does not explicitly set the VLAN's name to 'ipv6-users'."
+          }
+        ],
+        "error": null
+      },
+      {
+        "judge_model": "claude-haiku-4-5",
+        "verdict": "incorrect",
+        "semantic_failure_set": [
+          "omission"
+        ],
+        "semantic_primary_category": "omission",
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "Vlanif300",
+            "cli_line": 4
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "svi-ipv6 experimento",
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.ipv6.address",
+            "expected": "2001:db8:300::1",
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.ipv6.prefix_length",
+            "expected": 64,
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.vlan.vid",
+            "expected": 300,
+            "cli_line": 2
+          }
+        ],
+        "findings": [
+          {
+            "type": "omission",
+            "dsm_path": "interface.vlan.name",
+            "details": "The DSM requires the VLAN to have name 'ipv6-users', but the CLI only creates VLAN 300 with description 'ipv6-users' on line 3. The 'description' command does not establish the VLAN name attribute; it only sets a description. The VLAN name itself is not explicitly set in the CLI."
+          }
+        ],
+        "error": null
+      },
+      {
+        "judge_model": "gemini-2.5-flash-lite",
+        "verdict": "correct",
+        "semantic_failure_set": [],
+        "semantic_primary_category": null,
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "Vlanif300",
+            "cli_line": 4
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "svi-ipv6 experimento",
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.ipv6.address",
+            "expected": "2001:db8:300::1",
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.ipv6.prefix_length",
+            "expected": 64,
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.vlan.vid",
+            "expected": 300,
+            "cli_line": 2
+          },
+          {
+            "dsm_path": "interface.vlan.name",
+            "expected": "ipv6-users",
+            "cli_line": 3
+          }
+        ],
+        "findings": null,
+        "error": null
+      }
+    ]
+  },
+  "summary": {
+    "final_verdict": "incorrect",
+    "final_outcome": "semantic_incorrect",
+    "semantic_failure_set": [
+      "omission"
+    ],
+    "semantic_primary_category": "omission",
+    "pipeline_error": false,
+    "pipeline_error_type": null,
+    "majority_threshold": 2,
+    "judge_agreement_profile": {
+      "correct_votes": 1,
+      "incorrect_votes": 2
+    }
+  },
+  "telemetry": {
+    "translator_latency_ms": 58670,
+    "judges_latency_ms": {
+      "gpt-5-mini": 19777,
+      "claude-haiku-4-5": 2829,
+      "gemini-2.5-flash-lite": 1807
+    },
+    "total_latency_ms": 83083,
+    "tokens": {
+      "translator": {
+        "prompt_tokens": 1259,
+        "completion_tokens": 3903,
+        "total_tokens": 5162
+      },
+      "judges": {
+        "gpt-5-mini": {
+          "prompt_tokens": 1526,
+          "completion_tokens": 1546,
+          "total_tokens": 3072
+        },
+        "claude-haiku-4-5": {
+          "prompt_tokens": 1785,
+          "completion_tokens": 429,
+          "total_tokens": 2214
+        },
+        "gemini-2.5-flash-lite": {
+          "prompt_tokens": 1657,
+          "completion_tokens": 329,
+          "total_tokens": 1986
+        }
+      },
+      "total_tokens": 12434
+    },
+    "retries": null
+  },
+  "artifacts": null
+}

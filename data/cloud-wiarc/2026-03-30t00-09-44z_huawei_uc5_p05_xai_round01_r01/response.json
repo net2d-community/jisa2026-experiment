@@ -1,0 +1,255 @@
+{
+  "schema_version": "2.0",
+  "run": {
+    "run_id": "31e7a9a0-31ed-4e50-b929-9e3e7a53f232",
+    "request_id": "31e7a9a0-31ed-4e50-b929-9e3e7a53f232",
+    "api_version": "v2",
+    "timestamp_start": "2026-03-30T00:09:44.826439Z",
+    "timestamp_end": "2026-03-30T00:10:13.827670Z",
+    "translator_model": "grok-4-1-fast-reasoning",
+    "judge_models": [
+      "gpt-5-mini",
+      "claude-haiku-4-5",
+      "gemini-2.5-flash-lite"
+    ]
+  },
+  "translation": {
+    "status": "success",
+    "cli_lines": [
+      "vlan 400",
+      "name dualstack-users",
+      "interface Vlanif 400",
+      "description svi-dualstack experimento",
+      "undo shutdown",
+      "ip address 192.168.40.1 24",
+      "ipv6 address 2001:db8:400::1 64"
+    ],
+    "raw_text": "vlan 400\nname dualstack-users\ninterface Vlanif 400\ndescription svi-dualstack experimento\nundo shutdown\nip address 192.168.40.1 24\nipv6 address 2001:db8:400::1 64",
+    "normalization_version": "v1",
+    "normalized_cli_lines": [
+      "vlan 400",
+      "name dualstack-users",
+      "interface Vlanif 400",
+      "description svi-dualstack experimento",
+      "undo shutdown",
+      "ip address 192.168.40.1 24",
+      "ipv6 address 2001:db8:400::1 64"
+    ]
+  },
+  "judging": {
+    "total_judges": 3,
+    "favorable_votes": 3,
+    "votes": [
+      {
+        "judge_model": "gpt-5-mini",
+        "verdict": "correct",
+        "semantic_failure_set": [],
+        "semantic_primary_category": null,
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "Vlanif400",
+            "cli_line": 3
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "svi-dualstack experimento",
+            "cli_line": 4
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.ipv4",
+            "expected": {
+              "address": "192.168.40.1",
+              "prefix_length": 24
+            },
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.ipv6",
+            "expected": {
+              "address": "2001:db8:400::1",
+              "prefix_length": 64
+            },
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.vlan.name",
+            "expected": "dualstack-users",
+            "cli_line": 2
+          },
+          {
+            "dsm_path": "interface.vlan.vid",
+            "expected": 400,
+            "cli_line": 1
+          }
+        ],
+        "findings": null,
+        "error": null
+      },
+      {
+        "judge_model": "claude-haiku-4-5",
+        "verdict": "correct",
+        "semantic_failure_set": [],
+        "semantic_primary_category": null,
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "Vlanif400",
+            "cli_line": 3
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "svi-dualstack experimento",
+            "cli_line": 4
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.ipv4.address",
+            "expected": "192.168.40.1",
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.ipv4.prefix_length",
+            "expected": 24,
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.ipv6.address",
+            "expected": "2001:db8:400::1",
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.ipv6.prefix_length",
+            "expected": 64,
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.vlan.vid",
+            "expected": 400,
+            "cli_line": 1
+          },
+          {
+            "dsm_path": "interface.vlan.name",
+            "expected": "dualstack-users",
+            "cli_line": 2
+          }
+        ],
+        "findings": null,
+        "error": null
+      },
+      {
+        "judge_model": "gemini-2.5-flash-lite",
+        "verdict": "correct",
+        "semantic_failure_set": [],
+        "semantic_primary_category": null,
+        "evidence_map": [
+          {
+            "dsm_path": "interface.vlan.vid",
+            "expected": 400,
+            "cli_line": 1
+          },
+          {
+            "dsm_path": "interface.vlan.name",
+            "expected": "dualstack-users",
+            "cli_line": 2
+          },
+          {
+            "dsm_path": "interface.name",
+            "expected": "Vlanif400",
+            "cli_line": 3
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "svi-dualstack experimento",
+            "cli_line": 4
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.ipv4.address",
+            "expected": "192.168.40.1",
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.ipv4.prefix_length",
+            "expected": 24,
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.ipv6.address",
+            "expected": "2001:db8:400::1",
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.ipv6.prefix_length",
+            "expected": 64,
+            "cli_line": 7
+          }
+        ],
+        "findings": null,
+        "error": null
+      }
+    ]
+  },
+  "summary": {
+    "final_verdict": "correct",
+    "final_outcome": "correct",
+    "semantic_failure_set": [],
+    "semantic_primary_category": null,
+    "pipeline_error": false,
+    "pipeline_error_type": null,
+    "majority_threshold": 2,
+    "judge_agreement_profile": {
+      "correct_votes": 3,
+      "incorrect_votes": 0
+    }
+  },
+  "telemetry": {
+    "translator_latency_ms": 12233,
+    "judges_latency_ms": {
+      "gpt-5-mini": 13022,
+      "claude-haiku-4-5": 2342,
+      "gemini-2.5-flash-lite": 1404
+    },
+    "total_latency_ms": 29001,
+    "tokens": {
+      "translator": {
+        "prompt_tokens": 1420,
+        "completion_tokens": 63,
+        "total_tokens": 1483
+      },
+      "judges": {
+        "gpt-5-mini": {
+          "prompt_tokens": 1566,
+          "completion_tokens": 1072,
+          "total_tokens": 2638
+        },
+        "claude-haiku-4-5": {
+          "prompt_tokens": 1827,
+          "completion_tokens": 421,
+          "total_tokens": 2248
+        },
+        "gemini-2.5-flash-lite": {
+          "prompt_tokens": 1713,
+          "completion_tokens": 421,
+          "total_tokens": 2134
+        }
+      },
+      "total_tokens": 8503
+    },
+    "retries": null
+  },
+  "artifacts": null
+}

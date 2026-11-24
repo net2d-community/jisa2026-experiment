@@ -1,0 +1,12 @@
+{
+  "manifest_id": "run_wiarc2026",
+  "scenario_id": "arista_uc3",
+  "profile_id": "p03_gemini",
+  "repetition": 3,
+  "round": 3,
+  "run_name": "2026-03-30T01-47-44Z__arista_uc3__p03_gemini__round03__r03",
+  "started_at": "2026-03-30T01:47:44.439759+00:00",
+  "finished_at": "2026-03-30T01:48:11.992836+00:00",
+  "api_base_url": "http://127.0.0.1:8000",
+  "api_version": "v2"
+}

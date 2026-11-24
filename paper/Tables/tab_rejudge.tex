@@ -1,0 +1,30 @@
+\begin{table}[t]
+\centering
+\caption{Re-judging the cloud CLIs: approval rate (\%) by CLI type and error rates (\%), weighted by runs, for the logged cloud jury and for three judges re-run under judge-prompt variants (A: original; B: platform-prerequisite instruction; C: B plus a reference list). Local judges: majority of three votes, CLIs without a majority excluded; Opus 5.5: one vote. CLI types (distinct/runs): Corr. 108/432; No feat. 12/108; No IPv6 26/63; No name 21/42; Cont. 12/39. Jury: logged verdicts of the cloud jury; Corr.: correct under the recommended policy; No feat.: NX-OS without \texttt{feature interface-vlan}; No IPv6: VRP without IPv6 enablement; No name: VRP with \texttt{description} instead of \texttt{name}; Cont.: content errors. FPR/FNR against the recommended policy; FPR\textsubscript{ex} against execution (Cisco and Arista only).}
+\label{tab:rejudge}
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llrrrrrrrr}
+\toprule
+ & & \multicolumn{5}{c}{Approval by CLI type} & \multicolumn{3}{c}{Error rates} \\
+\cmidrule(lr){3-7} \cmidrule(lr){8-10}
+ & & & No & No & No & & & & \\
+Judge & Var. & Corr. & feat. & IPv6 & name & Cont. & FPR & FNR & FPR\textsubscript{ex} \\
+\midrule
+Jury & log & 99.5 & 100.0 & 98.3 & 91.7 & 81.2 & 95.8 & 0.5 & 99.3 \\
+\midrule
+\multirow{3}{*}{gpt-oss} & A & 85.8 & 100.0 & 90.5 & 52.4 & 30.8 & 79.0 & 14.2 & 92.1 \\
+ & B & 93.8 & 100.0 & 84.1 & 64.3 & 28.2 & 79.0 & 6.2 & 95.8 \\
+ & C & 95.8 & 0.0 & 0.0 & 9.5 & 30.8 & 6.3 & 4.2 & 21.1 \\
+\midrule
+\multirow{3}{*}{qwen3} & A & 98.4 & 100.0 & 85.7 & 0.0 & 33.3 & 69.4 & 1.6 & 99.3 \\
+ & B & 97.5 & 100.0 & 82.5 & 0.0 & 30.8 & 68.3 & 2.5 & 93.7 \\
+ & C & 95.8 & 0.0 & 0.0 & 0.0 & 33.3 & 5.2 & 4.2 & 23.2 \\
+\midrule
+\multirow{3}{*}{Opus 5.5} & A & 96.8 & 32.4 & 38.1 & 0.0 & 5.1 & 24.2 & 3.2 & 42.3 \\
+ & B & 94.9 & 0.0 & 0.0 & 0.0 & 2.6 & 0.4 & 5.1 & 17.6 \\
+ & C & 98.4 & 0.0 & 0.0 & 0.0 & 5.1 & 0.8 & 1.6 & 17.6 \\
+\bottomrule
+\end{tabular}}
+\end{table}

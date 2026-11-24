@@ -1,0 +1,11 @@
+teste,linhas,erros,mensagens
+C1_uc3_sem_feature,6,3,% Invalid command at '^' marker. | % Invalid command at '^' marker. | % Invalid command at '^' marker.
+M_uc4_sem_feature,6,3,% Invalid command at '^' marker. | % Invalid command at '^' marker. | % Invalid command at '^' marker.
+M_uc5_sem_feature,7,4,% Invalid command at '^' marker. | % Invalid command at '^' marker. | % Invalid command at '^' marker. | % Invalid command at '^' marker.
+REF_uc1,7,0,
+REF_uc2,12,0,
+REF_uc3,7,0,
+REF_uc4,7,0,
+REF_uc5,8,0,
+C4_vlan_nome_mesma_linha,1,1,% Invalid command at '^' marker.
+C5_descricao_com_aspas,2,0,

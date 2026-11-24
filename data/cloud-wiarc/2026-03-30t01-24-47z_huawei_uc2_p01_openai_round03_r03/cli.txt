@@ -1,0 +1,15 @@
+vlan 10
+name usuarios
+quit
+vlan 20
+name experimento
+quit
+vlan 30
+name voip
+quit
+interface GigabitEthernet0/0/3
+description uplink-trunk experimento
+undo shutdown
+port link-type trunk
+port trunk allow-pass vlan 10 20 30
+port default vlan 20

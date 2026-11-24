@@ -1,0 +1,12 @@
+{
+  "manifest_id": "run_wiarc2026",
+  "scenario_id": "cisco_uc2",
+  "profile_id": "p01_openai",
+  "repetition": 7,
+  "round": 7,
+  "run_name": "2026-03-30T04-48-15Z__cisco_uc2__p01_openai__round07__r07",
+  "started_at": "2026-03-30T04:48:15.610034+00:00",
+  "finished_at": "2026-03-30T04:49:07.227309+00:00",
+  "api_base_url": "http://127.0.0.1:8000",
+  "api_version": "v2"
+}

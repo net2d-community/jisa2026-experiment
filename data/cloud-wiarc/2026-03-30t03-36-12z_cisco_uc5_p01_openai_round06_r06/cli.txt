@@ -1,0 +1,8 @@
+feature interface-vlan
+vlan 400
+name dualstack-users
+interface Vlan400
+description svi-dualstack experimento
+no shutdown
+ip address 192.168.40.1/24
+ipv6 address 2001:db8:400::1/64

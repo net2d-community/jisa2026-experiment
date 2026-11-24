@@ -1,0 +1,12 @@
+{
+  "manifest_id": "run_wiarc2026",
+  "scenario_id": "cisco_uc2",
+  "profile_id": "p05_xai",
+  "repetition": 4,
+  "round": 4,
+  "run_name": "2026-03-30T02-19-04Z__cisco_uc2__p05_xai__round04__r04",
+  "started_at": "2026-03-30T02:19:04.108121+00:00",
+  "finished_at": "2026-03-30T02:19:43.154090+00:00",
+  "api_base_url": "http://127.0.0.1:8000",
+  "api_version": "v2"
+}

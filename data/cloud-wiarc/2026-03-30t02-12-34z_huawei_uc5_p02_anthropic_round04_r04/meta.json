@@ -1,0 +1,12 @@
+{
+  "manifest_id": "run_wiarc2026",
+  "scenario_id": "huawei_uc5",
+  "profile_id": "p02_anthropic",
+  "repetition": 4,
+  "round": 4,
+  "run_name": "2026-03-30T02-12-34Z__huawei_uc5__p02_anthropic__round04__r04",
+  "started_at": "2026-03-30T02:12:34.095765+00:00",
+  "finished_at": "2026-03-30T02:12:56.061932+00:00",
+  "api_base_url": "http://127.0.0.1:8000",
+  "api_version": "v2"
+}

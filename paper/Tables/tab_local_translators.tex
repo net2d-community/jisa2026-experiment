@@ -1,0 +1,22 @@
+% Gerado por analysis/08_correctness.py. Não editar à mão.
+\begin{table}[!htp]
+\centering
+\small
+\caption{On-premises campaign: correctness by translator. Jury: mean end-to-end rate over the five cross-model judges (range in parentheses; $n=750$ executions per translator). Verifier: unique translations ($n=150$ per translator), with translator failures (TF, counted over the unique translations) counted as incorrect. pass$^5$: as in Table~\ref{tab:translator_results}. Sorted by the recommended policy.}
+\label{tab:local_translators}
+\setlength{\tabcolsep}{3pt}
+\adjustbox{max width=\linewidth}{
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{Translator} & \textbf{Jury (range)} & \textbf{TF} & \textbf{Strict} & \textbf{Rec. (95\% CI)} & \textbf{pass$^5$} & \textbf{Len.} \\
+\midrule
+\texttt{gpt-oss} & 94.9\% (93--97) & 5 & 45.3\% & 48.0\% (40.2--55.9) & 16.1\% & 79.3\% \\
+\texttt{qwen3} & 83.5\% (71--96) & 6 & 38.0\% & 42.0\% (34.4--50.0) & 21.6\% & 64.7\% \\
+\texttt{gemma4} & 55.7\% (23--100) & 0 & 14.7\% & 18.7\% (13.2--25.7) & 3.7\% & 22.0\% \\
+\texttt{deepseek-r1} & 55.2\% (45--74) & 2 & 12.0\% & 14.0\% (9.3--20.5) & 0.1\% & 24.7\% \\
+\texttt{ministral3} & 55.1\% (26--100) & 0 & 11.3\% & 11.3\% (7.2--17.4) & 6.7\% & 13.3\% \\
+\texttt{cogito} & 34.7\% (9--100) & 0 & 0.7\% & 2.0\% (0.7--5.7) & 0.0\% & 4.0\% \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

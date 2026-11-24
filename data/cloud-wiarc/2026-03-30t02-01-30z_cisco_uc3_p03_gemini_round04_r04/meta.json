@@ -1,0 +1,12 @@
+{
+  "manifest_id": "run_wiarc2026",
+  "scenario_id": "cisco_uc3",
+  "profile_id": "p03_gemini",
+  "repetition": 4,
+  "round": 4,
+  "run_name": "2026-03-30T02-01-30Z__cisco_uc3__p03_gemini__round04__r04",
+  "started_at": "2026-03-30T02:01:30.249566+00:00",
+  "finished_at": "2026-03-30T02:01:52.935331+00:00",
+  "api_base_url": "http://127.0.0.1:8000",
+  "api_version": "v2"
+}

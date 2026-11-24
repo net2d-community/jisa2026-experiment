@@ -1,0 +1,30 @@
+% Gerado por analysis/06_latency_cost.py. Não editar à mão.
+\begin{table}[!htp]
+\centering
+\small
+\caption{Latency, token usage, and translator time per correct translation. Transl.\ and Run: mean latency in seconds of the translator and of a run (translator and three judge calls); Tokens: prompt and output per run; Judge: share of the tokens spent by the judges; s/correct: total translator time divided by the number of correct translations (recommended policy). Runs lost to infrastructure failures are left out. On-premises values use the 30 cross-model combinations, and translator time is GPU time, including model loading.}
+\label{tab:latency_cost}
+\setlength{\tabcolsep}{3pt}
+\adjustbox{max width=\linewidth}{
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Translator} & \textbf{Transl.} & \textbf{Run} & \textbf{Tokens} & \textbf{Judge} & \textbf{s/correct} \\
+\midrule
+\multicolumn{6}{l}{\textit{Cloud campaign}} \\
+\texttt{gpt-5} & 36.8 & 60.4 & 9,956 & 64\% & 47.6 \\
+\texttt{claude-opus-4-6} & 3.0 & 27.0 & 8,590 & 82\% & 4.6 \\
+\texttt{gemini-2.5-pro} & 11.9 & 35.5 & 7,849 & 81\% & 19.4 \\
+\texttt{deepseek-chat} & 3.7 & 24.7 & 7,236 & 81\% & 9.2 \\
+\texttt{grok-4-1-fast} & 10.5 & 31.9 & 7,834 & 81\% & 16.0 \\
+\midrule
+\multicolumn{6}{l}{\textit{On-premises campaign}} \\
+\texttt{gpt-oss} & 8.0 & 31.7 & 8,641 & 73\% & 16.7 \\
+\texttt{qwen3} & 17.6 & 38.6 & 9,083 & 70\% & 41.8 \\
+\texttt{deepseek-r1} & 13.2 & 36.3 & 8,981 & 74\% & 94.1 \\
+\texttt{gemma4} & 9.3 & 34.9 & 9,096 & 71\% & 50.0 \\
+\texttt{ministral3} & 4.0 & 32.7 & 8,785 & 82\% & 35.0 \\
+\texttt{cogito} & 3.7 & 32.1 & 8,753 & 83\% & 185.4 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

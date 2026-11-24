@@ -1,0 +1,24 @@
+% Gerado por analysis/10_selfeval_errors.py. Não editar à mão.
+\begin{table}[!htp]
+\centering
+\small
+\caption{Self-evaluation on CLIs that are incorrect under the recommended policy. Self: FPR of the model judging its own translations; Row: FPR of the other judges on the same translator (cross-model combinations); Column: FPR of the same judge on the other translators. OR: odds ratio of approval in self-evaluation from a logistic regression with translator and judge effects (95\% CI); \texttt{deepseek-r1} approves every CLI and is excluded as a judge from the regression.}
+\label{tab:self_evaluation}
+\setlength{\tabcolsep}{3pt}
+\adjustbox{max width=\linewidth}{
+\begin{tabular}{lrrrl}
+\toprule
+\textbf{Model} & \textbf{Self} & \textbf{Row} & \textbf{Column} & \textbf{OR (95\% CI)} \\
+\midrule
+\texttt{gpt-oss} & 97.0\% & 96.4\% & 23.8\% & 2.77 [0.60, 12.88] \\
+\texttt{qwen3} & 71.6\% & 80.0\% & 26.7\% & 1.97 [1.09, 3.56] \\
+\texttt{deepseek-r1} & 100.0\% & 48.8\% & 100.0\% & -- \\
+\texttt{gemma4} & 6.7\% & 45.9\% & 37.3\% & 0.44 [0.20, 0.96] \\
+\texttt{ministral3} & 76.9\% & 49.3\% & 61.6\% & 2.08 [1.25, 3.46] \\
+\texttt{cogito} & 40.9\% & 33.3\% & 80.0\% & 0.59 [0.37, 0.95] \\
+\midrule
+All (pooled) & & & & 1.10 [0.87, 1.39] \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

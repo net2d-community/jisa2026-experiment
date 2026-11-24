@@ -1,0 +1,12 @@
+### CONFIG
+
+### EXTRA (porta na VLAN)
+
+### SHOW
+interface Ethernet2
+   description host-access experimento
+   switchport access vlan 20
+VLAN  Name                             Status    Ports
+----- -------------------------------- --------- -------------------------------
+20    experimento                      active    Et2
+

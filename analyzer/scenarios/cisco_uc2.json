@@ -1,0 +1,35 @@
+{
+  "device": {
+    "manufacturer": "Cisco",
+    "model": "Nexus 9000v",
+    "name": "nxos01",
+    "platform": "NX-OSv 9.3(14)"
+  },
+  "dsm": {
+    "interface": {
+      "description": "uplink-trunk experimento",
+      "enabled": true,
+      "mode": "tagged",
+      "name": "Ethernet1/3",
+      "tagged_vlans": [
+        {
+          "name": "usuarios",
+          "vid": 10
+        },
+        {
+          "name": "experimento",
+          "vid": 20
+        },
+        {
+          "name": "voip",
+          "vid": 30
+        }
+      ],
+      "untagged_vlan": {
+        "name": "experimento",
+        "vid": 20
+      }
+    }
+  },
+  "scenario_id": "cisco_uc2"
+}

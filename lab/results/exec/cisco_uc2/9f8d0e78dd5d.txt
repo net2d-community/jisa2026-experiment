@@ -1,0 +1,231 @@
+### CLI
+vlan 10
+name usuarios
+vlan 20
+name experimento
+vlan 30
+name voip
+interface Ethernet1/3
+switchport mode trunk
+switchport trunk allowed vlan add 10,20,30
+switchport trunk native vlan 20
+### APPLY
+configure terminal
+Enter configuration commands, one per line. End with CNTL/Z.
+nxos01(config)# vlan 10
+nxos01(config-vlan)# name usuarios
+nxos01(config-vlan)# vlan 20
+nxos01(config-vlan)# name experimento
+nxos01(config-vlan)# vlan 30
+nxos01(config-vlan)# name voip
+nxos01(config-vlan)# interface Ethernet1/3
+nxos01(config-if)# switchport mode trunk
+nxos01(config-if)# switchport trunk allowed vlan add 10,20,30
+nxos01(config-if)# switchport trunk native vlan 20
+nxos01(config-if)# end
+nxos01# 
+### STATE
+{
+ "vlan20.exists": true,
+ "vlan20.name": true,
+ "vlan10.exists": true,
+ "vlan10.name": true,
+ "vlan30.exists": true,
+ "vlan30.name": true,
+ "if.exists": true,
+ "if.description": false,
+ "if.enabled": true,
+ "if.mode": true,
+ "if.untagged_vlan": true,
+ "if.tagged_vlans": false
+}
+### RAW
+{
+ "vlan20": {
+  "TABLE_vlanbriefid": {
+   "ROW_vlanbriefid": {
+    "vlanshowbr-vlanid": "20",
+    "vlanshowbr-vlanid-utf": "20",
+    "vlanshowbr-vlanname": "experimento",
+    "vlanshowbr-vlanstate": "active",
+    "vlanshowbr-shutstate": "noshutdown",
+    "vlanshowplist-ifidx": "Ethernet1/3"
+   }
+  },
+  "TABLE_mtuinfoid": {
+   "ROW_mtuinfoid": {
+    "vlanshowinfo-vlanid": "20",
+    "vlanshowinfo-media-type": "enet",
+    "vlanshowinfo-vlanmode": "ce-vlan"
+   }
+  },
+  "vlanshowrspan-vlantype": "notrspan",
+  "is-vtp-manageable": "enabled"
+ },
+ "vlan10": {
+  "TABLE_vlanbriefid": {
+   "ROW_vlanbriefid": {
+    "vlanshowbr-vlanid": "10",
+    "vlanshowbr-vlanid-utf": "10",
+    "vlanshowbr-vlanname": "usuarios",
+    "vlanshowbr-vlanstate": "active",
+    "vlanshowbr-shutstate": "noshutdown",
+    "vlanshowplist-ifidx": "Ethernet1/3"
+   }
+  },
+  "TABLE_mtuinfoid": {
+   "ROW_mtuinfoid": {
+    "vlanshowinfo-vlanid": "10",
+    "vlanshowinfo-media-type": "enet",
+    "vlanshowinfo-vlanmode": "ce-vlan"
+   }
+  },
+  "vlanshowrspan-vlantype": "notrspan",
+  "is-vtp-manageable": "enabled"
+ },
+ "vlan30": {
+  "TABLE_vlanbriefid": {
+   "ROW_vlanbriefid": {
+    "vlanshowbr-vlanid": "30",
+    "vlanshowbr-vlanid-utf": "30",
+    "vlanshowbr-vlanname": "voip",
+    "vlanshowbr-vlanstate": "active",
+    "vlanshowbr-shutstate": "noshutdown",
+    "vlanshowplist-ifidx": "Ethernet1/3"
+   }
+  },
+  "TABLE_mtuinfoid": {
+   "ROW_mtuinfoid": {
+    "vlanshowinfo-vlanid": "30",
+    "vlanshowinfo-media-type": "enet",
+    "vlanshowinfo-vlanmode": "ce-vlan"
+   }
+  },
+  "vlanshowrspan-vlantype": "notrspan",
+  "is-vtp-manageable": "enabled"
+ },
+ "if": {
+  "TABLE_interface": {
+   "ROW_interface": {
+    "interface": "Ethernet1/3",
+    "state": "down",
+    "state_rsn_desc": "linkFlapErrDisabled",
+    "admin_state": "up",
+    "share_state": "Dedicated",
+    "eth_hw_desc": "100/1000/10000 Ethernet",
+    "eth_hw_addr": "0c32.8e00.0103",
+    "eth_bia_addr": "0c32.8e00.0103",
+    "eth_mtu": "1500",
+    "eth_bw": "10000000",
+    "eth_bw_str": "10000000 Kbit",
+    "eth_dly": "10",
+    "eth_reliability": "255",
+    "eth_txload": "1",
+    "eth_rxload": "1",
+    "encapsulation": "ARPA",
+    "medium": "broadcast",
+    "eth_mode": "trunk",
+    "eth_duplex": "auto",
+    "eth_speed": "auto-speed",
+    "eth_beacon": "off",
+    "eth_autoneg": "on",
+    "eth_in_flowctrl": "off",
+    "eth_out_flowctrl": "off",
+    "eth_mdix": "off",
+    "eth_swt_monitor": "off",
+    "eth_ethertype": "0x8100",
+    "eth_eee_state": "n/a",
+    "eth_admin_fec_state": "auto",
+    "eth_oper_fec_state": "off",
+    "eth_link_flapped": "00:00:21",
+    "eth_clear_counters": "never",
+    "eth_reset_cntr": "78",
+    "eth_load_interval1_rx": "30",
+    "eth_inrate1_bits": "64",
+    "eth_inrate1_pkts": "0",
+    "eth_load_interval1_tx": "30",
+    "eth_outrate1_bits": "1328",
+    "eth_outrate1_pkts": "1",
+    "eth_inrate1_summary_bits": "64 bps",
+    "eth_inrate1_summary_pkts": "0 pps",
+    "eth_outrate1_summary_bits": "1.33 Kbps",
+    "eth_outrate1_summary_pkts": "1 pps",
+    "eth_load_interval2_rx": "300",
+    "eth_inrate2_bits": "1080",
+    "eth_inrate2_pkts": "0",
+    "eth_load_interval2_tx": "300",
+    "eth_outrate2_bits": "1144",
+    "eth_outrate2_pkts": "0",
+    "eth_inrate2_summary_bits": "1.08 Kbps",
+    "eth_inrate2_summary_pkts": "0 pps",
+    "eth_outrate2_summary_bits": "1.14 Kbps",
+    "eth_outrate2_summary_pkts": "0 pps",
+    "eth_inucast": "41",
+    "eth_inmcast": "4611",
+    "eth_inbcast": "4",
+    "eth_inpkts": "4656",
+    "eth_inbytes": "640938",
+    "eth_jumbo_inpkts": "0",
+    "eth_storm_supp": "0",
+    "eth_runts": "0",
+    "eth_giants": "0",
+    "eth_crc": "0",
+    "eth_nobuf": "0",
+    "eth_inerr": "0",
+    "eth_frame": "0",
+    "eth_overrun": "0",
+    "eth_underrun": "0",
+    "eth_ignored": "0",
+    "eth_watchdog": "0",
+    "eth_bad_eth": "0",
+    "eth_bad_proto": "0",
+    "eth_in_ifdown_drops": "0",
+    "eth_dribble": "0",
+    "eth_indiscard": "0",
+    "eth_inpause": "0",
+    "eth_outucast": "0",
+    "eth_outmcast": "683",
+    "eth_outbcast": "0",
+    "eth_outpkts": "683",
+    "eth_outbytes": "110180",
+    "eth_jumbo_outpkts": "0",
+    "eth_outerr": "0",
+    "eth_coll": "0",
+    "eth_deferred": "0",
+    "eth_latecoll": "0",
+    "eth_lostcarrier": "0",
+    "eth_nocarrier": "0",
+    "eth_babbles": "0",
+    "eth_outdiscard": "0",
+    "eth_outpause": "0"
+   }
+  }
+ },
+ "if_run": "show running-config interface Ethernet1/3\r\r\n\r\n!Command: show running-config interface Ethernet1/3\r\n!Running configuration last done at: Sun Nov 22 19:07:20 2026\r\n!Time: Sun Nov 22 19:07:21 2026\r\n\r\nversion 9.3(14) Bios:version  \r\n\r\ninterface Ethernet1/3\r\n  switchport mode trunk\r\n  switchport trunk native vlan 20\r\n\r\n\rnxos01# ",
+ "sw": {
+  "interface": "Ethernet1/3",
+  "switchport": "Enabled",
+  "switchport_monitor": "Not enabled",
+  "switchport_isolated": "Not enabled",
+  "switchport_block_multicast": "Not enabled",
+  "switchport_block_unicast": "Not enabled",
+  "oper_mode": "trunk",
+  "access_vlan": "1",
+  "access_vlan_name": "default",
+  "native_vlan": "20",
+  "native_vlan_name": "experimento",
+  "trunk_vlans": "1-4094",
+  "voice_vlan_name": "none",
+  "extended_trust_name": "not trusted [COS = 0]",
+  "admin_pvlan_pri_assoc": "none",
+  "admin_pvlan_sec_assoc": "none",
+  "admin_pvlan_pri_mapping": "none",
+  "admin_pvlan_sec_mapping": "none",
+  "admin_pvlan_trunk_native": "none",
+  "admin_pvlan_trunk_encap": "dot1q",
+  "admin_pvlan_trunk_normal": "none",
+  "admin_pvlan_trunk_private": "none",
+  "oper_pvlan": "none"
+ },
+ "allowed": "1-4094"
+}

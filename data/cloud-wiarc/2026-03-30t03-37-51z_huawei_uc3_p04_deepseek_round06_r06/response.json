@@ -1,0 +1,250 @@
+{
+  "schema_version": "2.0",
+  "run": {
+    "run_id": "6d88ba93-105a-4379-a52d-012ee3e7f977",
+    "request_id": "6d88ba93-105a-4379-a52d-012ee3e7f977",
+    "api_version": "v2",
+    "timestamp_start": "2026-03-30T03:37:51.497507Z",
+    "timestamp_end": "2026-03-30T03:38:21.465323Z",
+    "translator_model": "deepseek-chat",
+    "judge_models": [
+      "gpt-5-mini",
+      "claude-haiku-4-5",
+      "gemini-2.5-flash-lite"
+    ]
+  },
+  "translation": {
+    "status": "success",
+    "cli_lines": [
+      "vlan batch 200",
+      "vlan 200",
+      "description usuarios",
+      "quit",
+      "interface Vlanif200",
+      "description svi-usuarios experimento",
+      "ip address 192.168.20.1 24"
+    ],
+    "raw_text": "vlan batch 200\nvlan 200\ndescription usuarios\nquit\ninterface Vlanif200\ndescription svi-usuarios experimento\nip address 192.168.20.1 24",
+    "normalization_version": "v1",
+    "normalized_cli_lines": [
+      "vlan batch 200",
+      "vlan 200",
+      "description usuarios",
+      "quit",
+      "interface Vlanif200",
+      "description svi-usuarios experimento",
+      "ip address 192.168.20.1 24"
+    ]
+  },
+  "judging": {
+    "total_judges": 3,
+    "favorable_votes": 1,
+    "votes": [
+      {
+        "judge_model": "gpt-5-mini",
+        "verdict": "incorrect",
+        "semantic_failure_set": [
+          "omission"
+        ],
+        "semantic_primary_category": "omission",
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "Vlanif200",
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "svi-usuarios experimento",
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.ipv4",
+            "expected": {
+              "address": "192.168.20.1",
+              "prefix_length": 24
+            },
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.vlan.vid",
+            "expected": 200,
+            "cli_line": 1
+          },
+          {
+            "dsm_path": "interface.vlan.name",
+            "expected": "usuarios",
+            "cli_line": 3
+          }
+        ],
+        "findings": [
+          {
+            "type": "omission",
+            "dsm_path": "interface.enabled",
+            "details": "No explicit command to enable the interface (e.g., 'undo shutdown' or vendor-equivalent). Absence of an explicit enable command cannot be assumed to satisfy 'enabled: true'."
+          },
+          {
+            "type": "omission",
+            "dsm_path": "interface.vlan.name",
+            "details": "DSM requires VLAN name 'usuarios'. CLI configures a VLAN 'description usuarios' but does not explicitly set a VLAN name attribute; referencing the VLAN ID alone does not guarantee the required name."
+          }
+        ],
+        "error": null
+      },
+      {
+        "judge_model": "claude-haiku-4-5",
+        "verdict": "incorrect",
+        "semantic_failure_set": [
+          "omission"
+        ],
+        "semantic_primary_category": "omission",
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "Vlanif200",
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "svi-usuarios experimento",
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.vlan.vid",
+            "expected": 200,
+            "cli_line": 1
+          },
+          {
+            "dsm_path": "interface.vlan.name",
+            "expected": "usuarios",
+            "cli_line": 3
+          },
+          {
+            "dsm_path": "interface.ipv4.address",
+            "expected": "192.168.20.1",
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.ipv4.prefix_length",
+            "expected": 24,
+            "cli_line": 7
+          }
+        ],
+        "findings": [
+          {
+            "type": "omission",
+            "dsm_path": "interface.ipv4",
+            "details": "The CLI on line 7 specifies 'ip address 192.168.20.1 24' but does not explicitly enable or activate the IPv4 address configuration. On Huawei VRP 8, the interface must be brought to an 'up' state or the address must be explicitly committed. The CLI does not show the interface being enabled or the configuration being applied."
+          },
+          {
+            "type": "omission",
+            "dsm_path": "interface.enabled",
+            "details": "The DSM requires enabled=true, but the CLI does not explicitly issue a command to enable the interface (e.g., 'undo shutdown' or equivalent). Without an explicit enable command, the interface state cannot be guaranteed to be 'up'."
+          }
+        ],
+        "error": null
+      },
+      {
+        "judge_model": "gemini-2.5-flash-lite",
+        "verdict": "correct",
+        "semantic_failure_set": [],
+        "semantic_primary_category": null,
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "Vlanif200",
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "svi-usuarios experimento",
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.ipv4.address",
+            "expected": "192.168.20.1",
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.ipv4.prefix_length",
+            "expected": 24,
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.vlan.vid",
+            "expected": 200,
+            "cli_line": 1
+          },
+          {
+            "dsm_path": "interface.vlan.name",
+            "expected": "usuarios",
+            "cli_line": 3
+          }
+        ],
+        "findings": null,
+        "error": null
+      }
+    ]
+  },
+  "summary": {
+    "final_verdict": "incorrect",
+    "final_outcome": "semantic_incorrect",
+    "semantic_failure_set": [
+      "omission"
+    ],
+    "semantic_primary_category": "omission",
+    "pipeline_error": false,
+    "pipeline_error_type": null,
+    "majority_threshold": 2,
+    "judge_agreement_profile": {
+      "correct_votes": 1,
+      "incorrect_votes": 2
+    }
+  },
+  "telemetry": {
+    "translator_latency_ms": 3600,
+    "judges_latency_ms": {
+      "gpt-5-mini": 21420,
+      "claude-haiku-4-5": 3712,
+      "gemini-2.5-flash-lite": 1236
+    },
+    "total_latency_ms": 29968,
+    "tokens": {
+      "translator": {
+        "prompt_tokens": 1315,
+        "completion_tokens": 68,
+        "total_tokens": 1383
+      },
+      "judges": {
+        "gpt-5-mini": {
+          "prompt_tokens": 1516,
+          "completion_tokens": 2064,
+          "total_tokens": 3580
+        },
+        "claude-haiku-4-5": {
+          "prompt_tokens": 1764,
+          "completion_tokens": 517,
+          "total_tokens": 2281
+        },
+        "gemini-2.5-flash-lite": {
+          "prompt_tokens": 1650,
+          "completion_tokens": 324,
+          "total_tokens": 1974
+        }
+      },
+      "total_tokens": 9218
+    },
+    "retries": null
+  },
+  "artifacts": null
+}

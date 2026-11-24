@@ -1,0 +1,5 @@
+vlan 200
+description usuarios
+interface Vlanif200
+description svi-usuarios experimento
+ip address 192.168.20.1 24

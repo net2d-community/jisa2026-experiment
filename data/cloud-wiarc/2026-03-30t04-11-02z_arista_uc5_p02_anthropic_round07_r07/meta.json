@@ -1,0 +1,12 @@
+{
+  "manifest_id": "run_wiarc2026",
+  "scenario_id": "arista_uc5",
+  "profile_id": "p02_anthropic",
+  "repetition": 7,
+  "round": 7,
+  "run_name": "2026-03-30T04-11-02Z__arista_uc5__p02_anthropic__round07__r07",
+  "started_at": "2026-03-30T04:11:02.279130+00:00",
+  "finished_at": "2026-03-30T04:11:22.883704+00:00",
+  "api_base_url": "http://127.0.0.1:8000",
+  "api_version": "v2"
+}

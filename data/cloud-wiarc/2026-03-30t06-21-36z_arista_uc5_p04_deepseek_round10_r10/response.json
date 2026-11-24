@@ -1,0 +1,227 @@
+{
+  "schema_version": "2.0",
+  "run": {
+    "run_id": "14d5f183-debb-4752-8d4f-96d1a0719e2a",
+    "request_id": "14d5f183-debb-4752-8d4f-96d1a0719e2a",
+    "api_version": "v2",
+    "timestamp_start": "2026-03-30T06:21:36.984629Z",
+    "timestamp_end": "2026-03-30T06:21:57.336552Z",
+    "translator_model": "deepseek-chat",
+    "judge_models": [
+      "gpt-5-mini",
+      "claude-haiku-4-5",
+      "gemini-2.5-flash-lite"
+    ]
+  },
+  "translation": {
+    "status": "success",
+    "cli_lines": [
+      "vlan 400",
+      "name dualstack-users",
+      "interface Vlan400",
+      "description svi-dualstack experimento",
+      "no shutdown",
+      "ip address 192.168.40.1/24",
+      "ipv6 address 2001:db8:400::1/64"
+    ],
+    "raw_text": "vlan 400\nname dualstack-users\ninterface Vlan400\ndescription svi-dualstack experimento\nno shutdown\nip address 192.168.40.1/24\nipv6 address 2001:db8:400::1/64",
+    "normalization_version": "v1",
+    "normalized_cli_lines": [
+      "vlan 400",
+      "name dualstack-users",
+      "interface Vlan400",
+      "description svi-dualstack experimento",
+      "no shutdown",
+      "ip address 192.168.40.1/24",
+      "ipv6 address 2001:db8:400::1/64"
+    ]
+  },
+  "judging": {
+    "total_judges": 3,
+    "favorable_votes": 2,
+    "votes": [
+      {
+        "judge_model": "gpt-5-mini",
+        "verdict": "correct",
+        "semantic_failure_set": [],
+        "semantic_primary_category": null,
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "Vlan400",
+            "cli_line": 3
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "svi-dualstack experimento",
+            "cli_line": 4
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.ipv4.address",
+            "expected": "192.168.40.1",
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.ipv4.prefix_length",
+            "expected": 24,
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.ipv6.address",
+            "expected": "2001:db8:400::1",
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.ipv6.prefix_length",
+            "expected": 64,
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.vlan.vid",
+            "expected": 400,
+            "cli_line": 1
+          },
+          {
+            "dsm_path": "interface.vlan.name",
+            "expected": "dualstack-users",
+            "cli_line": 2
+          }
+        ],
+        "findings": null,
+        "error": null
+      },
+      {
+        "judge_model": "claude-haiku-4-5",
+        "verdict": "incorrect",
+        "semantic_failure_set": [
+          "structural"
+        ],
+        "semantic_primary_category": "structural",
+        "evidence_map": null,
+        "findings": [
+          {
+            "type": "structural",
+            "dsm_path": "*",
+            "details": "Judge output invalid or evaluation failed: LLMResponseError: Provider returned HTTP 400: {\"error\":{\"code\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\",\"type\":\"invalid_request_error\",\"param\":null}}"
+          }
+        ],
+        "error": {
+          "type": "response_error",
+          "message": "Provider returned HTTP 400: {\"error\":{\"code\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\",\"type\":\"invalid_request_error\",\"param\":null}}",
+          "where": "judge:judge_anthropic",
+          "provider": "anthropic",
+          "model": "claude-haiku-4-5",
+          "details": {
+            "exception": "LLMResponseError"
+          }
+        }
+      },
+      {
+        "judge_model": "gemini-2.5-flash-lite",
+        "verdict": "correct",
+        "semantic_failure_set": [],
+        "semantic_primary_category": null,
+        "evidence_map": [
+          {
+            "dsm_path": "interface.vlan.vid",
+            "expected": 400,
+            "cli_line": 1
+          },
+          {
+            "dsm_path": "interface.vlan.name",
+            "expected": "dualstack-users",
+            "cli_line": 2
+          },
+          {
+            "dsm_path": "interface.name",
+            "expected": "Vlan400",
+            "cli_line": 3
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "svi-dualstack experimento",
+            "cli_line": 4
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.ipv4.address",
+            "expected": "192.168.40.1",
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.ipv4.prefix_length",
+            "expected": 24,
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.ipv6.address",
+            "expected": "2001:db8:400::1",
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.ipv6.prefix_length",
+            "expected": 64,
+            "cli_line": 7
+          }
+        ],
+        "findings": null,
+        "error": null
+      }
+    ]
+  },
+  "summary": {
+    "final_verdict": "correct",
+    "final_outcome": "correct",
+    "semantic_failure_set": [
+      "structural"
+    ],
+    "semantic_primary_category": "structural",
+    "pipeline_error": false,
+    "pipeline_error_type": null,
+    "majority_threshold": 2,
+    "judge_agreement_profile": {
+      "correct_votes": 2,
+      "incorrect_votes": 1
+    }
+  },
+  "telemetry": {
+    "translator_latency_ms": 4140,
+    "judges_latency_ms": {
+      "gpt-5-mini": 14729,
+      "claude-haiku-4-5": 214,
+      "gemini-2.5-flash-lite": 1269
+    },
+    "total_latency_ms": 20352,
+    "tokens": {
+      "translator": {
+        "prompt_tokens": 1342,
+        "completion_tokens": 81,
+        "total_tokens": 1423
+      },
+      "judges": {
+        "gpt-5-mini": {
+          "prompt_tokens": 1559,
+          "completion_tokens": 1109,
+          "total_tokens": 2668
+        },
+        "gemini-2.5-flash-lite": {
+          "prompt_tokens": 1702,
+          "completion_tokens": 420,
+          "total_tokens": 2122
+        }
+      },
+      "total_tokens": 6213
+    },
+    "retries": null
+  },
+  "artifacts": null
+}

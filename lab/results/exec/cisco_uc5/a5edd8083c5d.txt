@@ -1,0 +1,65 @@
+### CLI
+vlan 400
+name dualstack-users
+interface Vlan400
+description svi-dualstack experimento
+no shutdown
+ip address 192.168.40.1/24
+ipv6 address 2001:db8:400::1/64
+### APPLY
+configure terminal
+Enter configuration commands, one per line. End with CNTL/Z.
+nxos01(config)# vlan 400
+nxos01(config-vlan)# name dualstack-users
+nxos01(config-vlan)# interface Vlan400
+                               ^
+% Invalid command at '^' marker.
+nxos01(config-vlan)# description svi-dualstack experimento
+                       ^
+% Invalid command at '^' marker.
+nxos01(config-vlan)# no shutdown
+nxos01(config-vlan)# ip address 192.168.40.1/24
+                          ^
+% Invalid command at '^' marker.
+nxos01(config-vlan)# ipv6 address 2001:db8:400::1/64
+                            ^
+% Invalid command at '^' marker.
+nxos01(config-vlan)# end
+nxos01# 
+### STATE
+{
+ "vlan400.exists": true,
+ "vlan400.name": true,
+ "if.exists": false,
+ "if.description": false,
+ "if.enabled": false,
+ "if.ipv4": false,
+ "if.ipv6": false
+}
+### RAW
+{
+ "vlan400": {
+  "TABLE_vlanbriefid": {
+   "ROW_vlanbriefid": {
+    "vlanshowbr-vlanid": "400",
+    "vlanshowbr-vlanid-utf": "400",
+    "vlanshowbr-vlanname": "dualstack-users",
+    "vlanshowbr-vlanstate": "active",
+    "vlanshowbr-shutstate": "noshutdown"
+   }
+  },
+  "TABLE_mtuinfoid": {
+   "ROW_mtuinfoid": {
+    "vlanshowinfo-vlanid": "400",
+    "vlanshowinfo-media-type": "enet",
+    "vlanshowinfo-vlanmode": "ce-vlan"
+   }
+  },
+  "vlanshowrspan-vlantype": "notrspan",
+  "is-vtp-manageable": "enabled"
+ },
+ "if": null,
+ "if_run": "show running-config interface Vlan400\r\r\n                                      ^\r\nInvalid interface format at '^' marker.\r\n\rnxos01# ",
+ "ip4": {},
+ "ip6": {}
+}

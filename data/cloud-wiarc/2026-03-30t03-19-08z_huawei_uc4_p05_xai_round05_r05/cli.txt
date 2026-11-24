@@ -1,0 +1,7 @@
+vlan 300
+name ipv6-users
+quit
+interface Vlanif300
+description svi-ipv6 experimento
+ipv6 address 2001:db8:300::1 64
+undo shutdown

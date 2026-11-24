@@ -1,0 +1,23 @@
+% Gerado por analysis/03_design_facts.py. Não editar à mão.
+\begin{table}[!htp]
+\centering
+\small
+\caption{Open-weight models of the on-premises campaign, as reported by the serving runtime. VRAM: resident size of the loaded model with the configured context window. Reas.: whether the runtime returned reasoning content in the model's calls. Digest: first 12 hexadecimal characters of the model digest resolved by the runtime, identical in every call.}
+\label{tab:local_models}
+\setlength{\tabcolsep}{3pt}
+\adjustbox{max width=\linewidth}{
+\begin{tabular}{llrlrcl}
+\toprule
+\textbf{Model} & \textbf{Ollama tag} & \textbf{Params} & \textbf{Quant.} & \textbf{VRAM} & \textbf{Reas.} & \textbf{Digest} \\
+ & & & & \textbf{(GB)} & & \\
+\midrule
+\texttt{gpt-oss} & \texttt{gpt-oss:20b} & 20.9B & MXFP4 & 12.7 & yes & \texttt{17052f91a42e} \\
+\texttt{qwen3} & \texttt{qwen3:14b} & 14.8B & Q4\_K\_M & 11.8 & yes & \texttt{bdbd181c33f2} \\
+\texttt{deepseek-r1} & \texttt{deepseek-r1:14b} & 14.8B & Q4\_K\_M & 12.0 & yes & \texttt{c333b7232bdb} \\
+\texttt{gemma4} & \texttt{gemma4:e4b} & 8.0B & Q4\_K\_M & 3.4 & yes & \texttt{c6eb396dbd59} \\
+\texttt{ministral3} & \texttt{ministral-3:14b} & 13.9B & Q4\_K\_M & 10.7 & no & \texttt{4760c35aeb9d} \\
+\texttt{cogito} & \texttt{cogito:14b} & 14.8B & Q4\_K\_M & 12.0 & no & \texttt{d0cac86a2347} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

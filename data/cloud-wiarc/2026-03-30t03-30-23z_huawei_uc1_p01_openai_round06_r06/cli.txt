@@ -1,0 +1,9 @@
+vlan 20
+name experimento
+quit
+interface GigabitEthernet0/0/2
+portswitch
+description host-access experimento
+undo shutdown
+port link-type access
+port default vlan 20

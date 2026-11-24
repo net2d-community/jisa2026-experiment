@@ -1,0 +1,72 @@
+### CLI
+interface Vlan300
+description svi-ipv6 experimento
+ip address 2001:db8:300::1/64
+no shutdown
+vlan 300
+name ipv6-users
+### APPLY
+configure terminal
+arista01(config)#interface Vlan300
+arista01(config-if-Vl300)#description svi-ipv6 experimento
+arista01(config-if-Vl300)#ip address 2001:db8:300::1/64
+% Invalid input
+arista01(config-if-Vl300)#no shutdown
+arista01(config-if-Vl300)#vlan 300
+arista01(config-vlan-300)#name ipv6-users
+arista01(config-vlan-300)#end
+arista01#
+### STATE
+{
+ "vlan300.exists": true,
+ "vlan300.name": true,
+ "if.exists": true,
+ "if.description": true,
+ "if.enabled": true,
+ "if.ipv6": false
+}
+### RAW
+{
+ "vlan300": {
+  "vlans": {
+   "300": {
+    "name": "ipv6-users",
+    "dynamic": false,
+    "status": "active",
+    "interfaces": {
+     "Cpu": {
+      "privatePromoted": false,
+      "blocked": null
+     }
+    }
+   }
+  },
+  "sourceDetail": ""
+ },
+ "if": {
+  "interfaces": {
+   "Vlan300": {
+    "name": "Vlan300",
+    "forwardingModel": "routed",
+    "lineProtocolStatus": "lowerLayerDown",
+    "interfaceStatus": "notconnect",
+    "hardware": "vlan",
+    "interfaceAddress": [],
+    "physicalAddress": "00:1c:73:d3:1c:25",
+    "burnedInAddress": "00:1c:73:d3:1c:25",
+    "description": "svi-ipv6 experimento",
+    "bandwidth": 0,
+    "mtu": 1500,
+    "l3MtuConfigured": false,
+    "l2Mru": 0,
+    "lastStatusChangeTimestamp": 1795374432.5662606
+   }
+  }
+ },
+ "ip6": {
+  "interfaces": {},
+  "errors": [
+   "IPv6 not configured on Vlan300"
+  ]
+ }
+}

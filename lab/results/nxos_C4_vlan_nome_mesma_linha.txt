@@ -1,0 +1,14 @@
+### CONFIG
+configure terminal
+Enter configuration commands, one per line. End with CNTL/Z.
+nxos01(config)# vlan 20 name experimento
+                        ^
+% Invalid command at '^' marker.
+nxos01(config)# end
+nxos01# 
+### SHOW
+show vlan id 20
+VLAN 20 not found in current VLAN database
+
+
+nxos01# 

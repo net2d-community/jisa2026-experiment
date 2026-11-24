@@ -1,0 +1,24 @@
+{
+  "device": {
+    "manufacturer": "Cisco",
+    "model": "Nexus 9000v",
+    "name": "nxos01",
+    "platform": "NX-OSv 9.3(14)"
+  },
+  "dsm": {
+    "interface": {
+      "description": "svi-usuarios experimento",
+      "enabled": true,
+      "ipv4": {
+        "address": "192.168.200.1",
+        "prefix_length": 24
+      },
+      "name": "Vlan200",
+      "vlan": {
+        "name": "usuarios",
+        "vid": 200
+      }
+    }
+  },
+  "scenario_id": "cisco_uc3"
+}

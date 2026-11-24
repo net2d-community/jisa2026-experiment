@@ -1,0 +1,50 @@
+### CLI
+vlan 400
+name dualstack-users
+interface
+description "svi-dualstack experimento"
+no shutdown
+ip address 192.168.40.1 255.255.255.0
+ipv6 address 2001:db8:400::1/64
+### APPLY
+configure terminal
+arista01(config)#vlan 400
+arista01(config-vlan-400)#name dualstack-users
+arista01(config-vlan-400)#interface
+% Incomplete command
+arista01(config-vlan-400)#description "svi-dualstack experimento"
+% Invalid input
+arista01(config-vlan-400)#no shutdown
+% The 'no shutdown' command is not supported.  Please use 'state active' instead.
+arista01(config-vlan-400)#ip address 192.168.40.1 255.255.255.0
+% Invalid input
+arista01(config-vlan-400)#ipv6 address 2001:db8:400::1/64
+% Invalid input
+arista01(config-vlan-400)#end
+arista01#
+### STATE
+{
+ "vlan400.exists": true,
+ "vlan400.name": true,
+ "if.exists": false,
+ "if.description": false,
+ "if.enabled": false,
+ "if.ipv4": false,
+ "if.ipv6": false
+}
+### RAW
+{
+ "vlan400": {
+  "vlans": {
+   "400": {
+    "name": "dualstack-users",
+    "dynamic": false,
+    "status": "active",
+    "interfaces": {}
+   }
+  },
+  "sourceDetail": ""
+ },
+ "if": null,
+ "ip6": null
+}

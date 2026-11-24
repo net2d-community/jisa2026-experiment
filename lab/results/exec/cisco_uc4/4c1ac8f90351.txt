@@ -1,0 +1,64 @@
+### CLI
+vlan 300
+name ipv6-users
+interface Vlan300
+description svi-ipv6 experimento
+no shutdown
+ipv6 enable
+ipv6 address 2001:db8:300::1/64
+### APPLY
+configure terminal
+Enter configuration commands, one per line. End with CNTL/Z.
+nxos01(config)# vlan 300
+nxos01(config-vlan)# name ipv6-users
+nxos01(config-vlan)# interface Vlan300
+                               ^
+% Invalid command at '^' marker.
+nxos01(config-vlan)# description svi-ipv6 experimento
+                       ^
+% Invalid command at '^' marker.
+nxos01(config-vlan)# no shutdown
+nxos01(config-vlan)# ipv6 enable
+                          ^
+% Invalid command at '^' marker.
+nxos01(config-vlan)# ipv6 address 2001:db8:300::1/64
+                            ^
+% Invalid command at '^' marker.
+nxos01(config-vlan)# end
+nxos01# 
+### STATE
+{
+ "vlan300.exists": true,
+ "vlan300.name": true,
+ "if.exists": false,
+ "if.description": false,
+ "if.enabled": false,
+ "if.ipv6": false
+}
+### RAW
+{
+ "vlan300": {
+  "TABLE_vlanbriefid": {
+   "ROW_vlanbriefid": {
+    "vlanshowbr-vlanid": "300",
+    "vlanshowbr-vlanid-utf": "300",
+    "vlanshowbr-vlanname": "ipv6-users",
+    "vlanshowbr-vlanstate": "active",
+    "vlanshowbr-shutstate": "noshutdown"
+   }
+  },
+  "TABLE_mtuinfoid": {
+   "ROW_mtuinfoid": {
+    "vlanshowinfo-vlanid": "300",
+    "vlanshowinfo-media-type": "enet",
+    "vlanshowinfo-vlanmode": "ce-vlan"
+   }
+  },
+  "vlanshowrspan-vlantype": "notrspan",
+  "is-vtp-manageable": "enabled"
+ },
+ "if": null,
+ "if_run": "show running-config interface Vlan300\r\r\n                                      ^\r\nInvalid interface format at '^' marker.\r\n\rnxos01# ",
+ "ip4": {},
+ "ip6": {}
+}

@@ -1,0 +1,8 @@
+vlan 20
+name experimento
+exit
+interface Ethernet2
+description host-access experimento
+no shutdown
+switchport mode access
+switchport access vlan 20

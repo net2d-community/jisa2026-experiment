@@ -1,0 +1,21 @@
+### CONFIG
+
+### EXTRA (porta na VLAN)
+
+### SHOW
+interface Ethernet3
+   description uplink-trunk experimento
+   switchport trunk native vlan 20
+   switchport trunk allowed vlan 10,20,30
+   switchport mode trunk
+Port            Mode            Status          Native vlan
+Et3             trunk           trunking        20
+
+Port            Vlans allowed
+Et3             10,20,30
+
+Port            Vlans allowed and active in management domain
+Et3             10,20,30
+
+Port            Vlans in spanning tree forwarding state
+Et3             10,20,30

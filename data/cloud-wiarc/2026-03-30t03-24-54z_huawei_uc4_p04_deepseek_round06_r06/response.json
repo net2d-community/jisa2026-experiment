@@ -1,0 +1,54 @@
+{
+  "schema_version": "2.0",
+  "run": {
+    "run_id": "337d9010-2b5e-41fb-8574-1eacae50ee71",
+    "request_id": "337d9010-2b5e-41fb-8574-1eacae50ee71",
+    "api_version": "v2",
+    "timestamp_start": "2026-03-30T03:24:54.003250Z",
+    "timestamp_end": "2026-03-30T03:24:56.208284Z",
+    "translator_model": "deepseek-chat",
+    "judge_models": [
+      "gpt-5-mini",
+      "claude-haiku-4-5",
+      "gemini-2.5-flash-lite"
+    ]
+  },
+  "translation": {
+    "status": "failed",
+    "cli_lines": [],
+    "raw_text": null,
+    "normalization_version": "v1",
+    "normalized_cli_lines": []
+  },
+  "judging": {
+    "total_judges": 3,
+    "favorable_votes": 0,
+    "votes": []
+  },
+  "summary": {
+    "final_verdict": null,
+    "final_outcome": "pipeline_error",
+    "semantic_failure_set": [],
+    "semantic_primary_category": null,
+    "pipeline_error": true,
+    "pipeline_error_type": "invalid_output",
+    "majority_threshold": 2,
+    "judge_agreement_profile": null
+  },
+  "telemetry": {
+    "translator_latency_ms": 2205,
+    "judges_latency_ms": {},
+    "total_latency_ms": 2205,
+    "tokens": {
+      "translator": {
+        "prompt_tokens": 1320,
+        "completion_tokens": 15,
+        "total_tokens": 1335
+      },
+      "judges": {},
+      "total_tokens": null
+    },
+    "retries": null
+  },
+  "artifacts": null
+}

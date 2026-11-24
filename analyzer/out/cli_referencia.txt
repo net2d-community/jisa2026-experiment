@@ -1,0 +1,151 @@
+### arista_uc1
+vlan 20
+name experimento
+interface Ethernet2
+description host-access experimento
+switchport mode access
+switchport access vlan 20
+no shutdown
+
+### arista_uc2
+vlan 10
+name usuarios
+vlan 20
+name experimento
+vlan 30
+name voip
+interface Ethernet3
+description uplink-trunk experimento
+switchport mode trunk
+switchport trunk native vlan 20
+switchport trunk allowed vlan 10,20,30
+no shutdown
+
+### arista_uc3
+vlan 200
+name usuarios
+interface Vlan200
+description svi-usuarios experimento
+ip address 192.168.20.1/24
+no shutdown
+
+### arista_uc4
+vlan 300
+name ipv6-users
+interface Vlan300
+description svi-ipv6 experimento
+ipv6 address 2001:db8:300::1/64
+no shutdown
+
+### arista_uc5
+vlan 400
+name dualstack-users
+interface Vlan400
+description svi-dualstack experimento
+ip address 192.168.40.1/24
+ipv6 address 2001:db8:400::1/64
+no shutdown
+
+### cisco_uc1
+vlan 20
+name experimento
+interface Ethernet1/2
+description host-access experimento
+switchport mode access
+switchport access vlan 20
+no shutdown
+
+### cisco_uc2
+vlan 10
+name usuarios
+vlan 20
+name experimento
+vlan 30
+name voip
+interface Ethernet1/3
+description uplink-trunk experimento
+switchport mode trunk
+switchport trunk native vlan 20
+switchport trunk allowed vlan 10,20,30
+no shutdown
+
+### cisco_uc3
+feature interface-vlan
+vlan 200
+name usuarios
+interface Vlan200
+description svi-usuarios experimento
+ip address 192.168.200.1/24
+no shutdown
+
+### cisco_uc4
+feature interface-vlan
+vlan 300
+name ipv6-users
+interface Vlan300
+description svi-ipv6 experimento
+ipv6 address 2001:db8:300::1/64
+no shutdown
+
+### cisco_uc5
+feature interface-vlan
+vlan 400
+name dualstack-users
+interface Vlan400
+description svi-dualstack experimento
+ip address 192.168.40.1/24
+ipv6 address 2001:db8:400::1/64
+no shutdown
+
+### huawei_uc1
+vlan 20
+name experimento
+interface GigabitEthernet0/0/2
+description host-access experimento
+port link-type access
+port default vlan 20
+undo shutdown
+
+### huawei_uc2
+vlan 10
+name usuarios
+vlan 20
+name experimento
+vlan 30
+name voip
+interface GigabitEthernet0/0/3
+description uplink-trunk experimento
+port link-type trunk
+port trunk pvid vlan 20
+port trunk allow-pass vlan 10 20 30
+undo shutdown
+
+### huawei_uc3
+vlan 200
+name usuarios
+interface Vlanif200
+description svi-usuarios experimento
+ip address 192.168.20.1 24
+undo shutdown
+
+### huawei_uc4
+ipv6
+vlan 300
+name ipv6-users
+interface Vlanif300
+description svi-ipv6 experimento
+ipv6 enable
+ipv6 address 2001:db8:300::1/64
+undo shutdown
+
+### huawei_uc5
+ipv6
+vlan 400
+name dualstack-users
+interface Vlanif400
+description svi-dualstack experimento
+ip address 192.168.40.1 24
+ipv6 enable
+ipv6 address 2001:db8:400::1/64
+undo shutdown
+

@@ -1,0 +1,75 @@
+### CONFIG
+
+### EXTRA (porta na VLAN)
+
+### SHOW
+interface Vlan200
+   description svi-usuarios experimento
+   ip address 192.168.20.1/24
+                                                                        Address
+Interface       IP Address          Status      Protocol         MTU    Owner  
+--------------- ------------------- ----------- ------------- --------- -------
+Management0     172.20.20.3/24      up          up              1500           
+Vlan200         192.168.20.1/24     up          up              1500           
+
+Interface  Status   MTU   IPv6 Address                  Addr State  Addr Source
+---------- ------- ----- ----------------------------- ------------ -----------
+Ma0        up      1500   fe80::21c:73ff:fed3:1c24/64   up          link local 
+                          3fff:172:20:20::3/64          up          config     
+
+> show running-config all | include ip routing|ipv6 unicast-routing
+   no ip routing address required
+   no ip routing address required
+   no ip routing address required
+   no ip routing address required
+   no ip routing address required
+no ip routing
+no ipv6 unicast-routing
+
+VRF: default
+Source Codes:
+       C - connected, S - static, K - kernel,
+       O - OSPF, O IA - OSPF inter area, O E1 - OSPF external type 1,
+       O E2 - OSPF external type 2, O N1 - OSPF NSSA external type 1,
+       O N2 - OSPF NSSA external type2, O3 - OSPFv3,
+       O3 IA - OSPFv3 inter area, O3 E1 - OSPFv3 external type 1,
+       O3 E2 - OSPFv3 external type 2,
+       O3 N1 - OSPFv3 NSSA external type 1,
+       O3 N2 - OSPFv3 NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+ C        172.20.20.0/24
+           directly connected, Management0
+ C        192.168.20.0/24
+           directly connected, Vlan200
+
+! IP routing not enabled
+
+VRF: default
+Displaying 1 of 6 IPv6 routing table entries
+Source Codes:
+       C - connected, S - static, K - kernel, O3 - OSPFv3,
+       O3 IA - OSPFv3 inter area, O3 E1 - OSPFv3 external type 1,
+       O3 E2 - OSPFv3 external type 2,
+       O3 N1 - OSPFv3 NSSA external type 1
+       O3 N2 - OSPFv3 NSSA external type2, B - Other BGP Routes,
+       A B - BGP Aggregate, R - RIP,
+       I L1 - IS-IS level 1, I L2 - IS-IS level 2, DH - DHCP,
+       NG - Nexthop Group Static Route, M - Martian,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+ C        3fff:172:20:20::/64 [0/0]
+           via Management0, directly connected
+
+
+> show ipv6 route connected
+! IPv6 routing not enabled at line 6

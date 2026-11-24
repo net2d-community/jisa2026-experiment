@@ -1,0 +1,24 @@
+% Gerado por analysis/08_correctness.py. Não editar à mão.
+\begin{table}[!htp]
+\centering
+\small
+\caption{Cloud campaign: end-to-end correctness by translator under the LLM jury and the deterministic verifier. TF: translator failures. Executions lost to the exhausted API credit are excluded; the footnote gives the rate with them counted. pass$^5$: share of scenarios in which five repetitions are all correct under the recommended policy (unbiased estimator). \texttt{grok-4-1-fast}: \texttt{grok-4-1-fast-reasoning}. Sorted by the recommended policy.}
+\label{tab:translator_results}
+\setlength{\tabcolsep}{3pt}
+\adjustbox{max width=\linewidth}{
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{\textbf{LLM jury}} & \multicolumn{4}{c}{\textbf{Verifier}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-7}
+\textbf{Translator} & \textbf{Rate} & \textbf{TF} & \textbf{Strict} & \textbf{Rec. (95\% CI)} & \textbf{pass$^5$} & \textbf{Len.} \\
+\midrule
+\texttt{gpt-5} & 97.9\% & 0 & 66.0\% & 77.3\% (70.0--83.3) & 66.7\% & 99.3\% \\
+\texttt{claude-opus-4-6}$^*$ & 100.0\% & 0 & 53.0\% & 66.0\% (56.3--74.5) & 66.7\% & 100.0\% \\
+\texttt{grok-4-1-fast} & 99.3\% & 0 & 41.3\% & 65.3\% (57.4--72.5) & 58.1\% & 98.0\% \\
+\texttt{gemini-2.5-pro} & 97.9\% & 0 & 48.7\% & 61.3\% (53.3--68.8) & 51.5\% & 100.0\% \\
+\texttt{deepseek-chat} & 85.2\% & 16 & 40.0\% & 40.0\% (32.5--48.0) & 36.7\% & 66.0\% \\
+\bottomrule
+\end{tabular}
+}
+\par\smallskip{\footnotesize $^*$With the 50 runs lost to the exhausted credit counted as failures: jury 66.7\%, recommended 44.0\%.\par}
+\end{table}

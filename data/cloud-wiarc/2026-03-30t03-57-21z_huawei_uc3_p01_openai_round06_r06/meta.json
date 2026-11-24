@@ -1,0 +1,12 @@
+{
+  "manifest_id": "run_wiarc2026",
+  "scenario_id": "huawei_uc3",
+  "profile_id": "p01_openai",
+  "repetition": 6,
+  "round": 6,
+  "run_name": "2026-03-30T03-57-21Z__huawei_uc3__p01_openai__round06__r06",
+  "started_at": "2026-03-30T03:57:21.430830+00:00",
+  "finished_at": "2026-03-30T03:58:42.687747+00:00",
+  "api_base_url": "http://127.0.0.1:8000",
+  "api_version": "v2"
+}

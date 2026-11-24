@@ -1,0 +1,201 @@
+{
+  "schema_version": "2.0",
+  "run": {
+    "run_id": "bef644ec-40ed-426f-a7a9-8bf2791a5190",
+    "request_id": "bef644ec-40ed-426f-a7a9-8bf2791a5190",
+    "api_version": "v2",
+    "timestamp_start": "2026-03-30T04:53:33.289442Z",
+    "timestamp_end": "2026-03-30T04:54:08.781715Z",
+    "translator_model": "gemini-2.5-pro",
+    "judge_models": [
+      "gpt-5-mini",
+      "claude-haiku-4-5",
+      "gemini-2.5-flash-lite"
+    ]
+  },
+  "translation": {
+    "status": "success",
+    "cli_lines": [
+      "vlan 20",
+      "description experimento",
+      "interface GigabitEthernet0/0/2",
+      "description \"host-access experimento\"",
+      "port link-type access",
+      "port default vlan 20",
+      "undo shutdown"
+    ],
+    "raw_text": "vlan 20\ndescription experimento\ninterface GigabitEthernet0/0/2\ndescription \"host-access experimento\"\nport link-type access\nport default vlan 20\nundo shutdown",
+    "normalization_version": "v1",
+    "normalized_cli_lines": [
+      "vlan 20",
+      "description experimento",
+      "interface GigabitEthernet0/0/2",
+      "description \"host-access experimento\"",
+      "port link-type access",
+      "port default vlan 20",
+      "undo shutdown"
+    ]
+  },
+  "judging": {
+    "total_judges": 3,
+    "favorable_votes": 1,
+    "votes": [
+      {
+        "judge_model": "gpt-5-mini",
+        "verdict": "incorrect",
+        "semantic_failure_set": [
+          "omission"
+        ],
+        "semantic_primary_category": "omission",
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "GigabitEthernet0/0/2",
+            "cli_line": 3
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "host-access experimento",
+            "cli_line": 4
+          },
+          {
+            "dsm_path": "interface.mode",
+            "expected": "access",
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.untagged_vlan.vid",
+            "expected": 20,
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.untagged_vlan.name",
+            "expected": "experimento",
+            "cli_line": 2
+          }
+        ],
+        "findings": [
+          {
+            "type": "omission",
+            "dsm_path": "interface.untagged_vlan.name",
+            "details": "CLI configures VLAN 20 and adds a 'description' but does not explicitly set the VLAN 'name' attribute required by the DSM."
+          }
+        ],
+        "error": null
+      },
+      {
+        "judge_model": "claude-haiku-4-5",
+        "verdict": "incorrect",
+        "semantic_failure_set": [
+          "structural"
+        ],
+        "semantic_primary_category": "structural",
+        "evidence_map": null,
+        "findings": [
+          {
+            "type": "structural",
+            "dsm_path": "*",
+            "details": "Judge output invalid or evaluation failed: LLMResponseError: Provider returned HTTP 400: {\"error\":{\"code\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\",\"type\":\"invalid_request_error\",\"param\":null}}"
+          }
+        ],
+        "error": {
+          "type": "response_error",
+          "message": "Provider returned HTTP 400: {\"error\":{\"code\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\",\"type\":\"invalid_request_error\",\"param\":null}}",
+          "where": "judge:judge_anthropic",
+          "provider": "anthropic",
+          "model": "claude-haiku-4-5",
+          "details": {
+            "exception": "LLMResponseError"
+          }
+        }
+      },
+      {
+        "judge_model": "gemini-2.5-flash-lite",
+        "verdict": "correct",
+        "semantic_failure_set": [],
+        "semantic_primary_category": null,
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "GigabitEthernet0/0/2",
+            "cli_line": 3
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "host-access experimento",
+            "cli_line": 4
+          },
+          {
+            "dsm_path": "interface.mode",
+            "expected": "access",
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.untagged_vlan.vid",
+            "expected": 20,
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 7
+          }
+        ],
+        "findings": null,
+        "error": null
+      }
+    ]
+  },
+  "summary": {
+    "final_verdict": "incorrect",
+    "final_outcome": "semantic_incorrect",
+    "semantic_failure_set": [
+      "omission",
+      "structural"
+    ],
+    "semantic_primary_category": "structural",
+    "pipeline_error": false,
+    "pipeline_error_type": null,
+    "majority_threshold": 2,
+    "judge_agreement_profile": {
+      "correct_votes": 1,
+      "incorrect_votes": 2
+    }
+  },
+  "telemetry": {
+    "translator_latency_ms": 9334,
+    "judges_latency_ms": {
+      "gpt-5-mini": 23987,
+      "claude-haiku-4-5": 227,
+      "gemini-2.5-flash-lite": 1943
+    },
+    "total_latency_ms": 35492,
+    "tokens": {
+      "translator": {
+        "prompt_tokens": 1335,
+        "completion_tokens": 84,
+        "total_tokens": 1419
+      },
+      "judges": {
+        "gpt-5-mini": {
+          "prompt_tokens": 1500,
+          "completion_tokens": 1871,
+          "total_tokens": 3371
+        },
+        "gemini-2.5-flash-lite": {
+          "prompt_tokens": 1616,
+          "completion_tokens": 234,
+          "total_tokens": 1850
+        }
+      },
+      "total_tokens": 6640
+    },
+    "retries": null
+  },
+  "artifacts": null
+}

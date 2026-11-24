@@ -1,0 +1,361 @@
+{
+  "schema_version": "2.0",
+  "run": {
+    "run_id": "dd137ccf-7c81-4854-8800-3b4c15dee71d",
+    "request_id": "dd137ccf-7c81-4854-8800-3b4c15dee71d",
+    "api_version": "v2",
+    "timestamp_start": "2026-03-30T00:10:13.833315Z",
+    "timestamp_end": "2026-03-30T00:13:43.444023Z",
+    "translator_model": "gemini-2.5-pro",
+    "judge_models": [
+      "gpt-5-mini",
+      "claude-haiku-4-5",
+      "gemini-2.5-flash-lite"
+    ]
+  },
+  "translation": {
+    "status": "success",
+    "cli_lines": [
+      "vlan 10",
+      "name usuarios",
+      "vlan 20",
+      "name experimento",
+      "vlan 30",
+      "name voip",
+      "interface GigabitEthernet0/0/3",
+      "description \"uplink-trunk experimento\"",
+      "port link-type hybrid",
+      "port hybrid pvid vlan 20",
+      "port hybrid tagged vlan 10 30",
+      "port hybrid untagged vlan 20",
+      "undo shutdown"
+    ],
+    "raw_text": "vlan 10\nname usuarios\nvlan 20\nname experimento\nvlan 30\nname voip\ninterface GigabitEthernet0/0/3\ndescription \"uplink-trunk experimento\"\nport link-type hybrid\nport hybrid pvid vlan 20\nport hybrid tagged vlan 10 30\nport hybrid untagged vlan 20\nundo shutdown",
+    "normalization_version": "v1",
+    "normalized_cli_lines": [
+      "vlan 10",
+      "name usuarios",
+      "vlan 20",
+      "name experimento",
+      "vlan 30",
+      "name voip",
+      "interface GigabitEthernet0/0/3",
+      "description \"uplink-trunk experimento\"",
+      "port link-type hybrid",
+      "port hybrid pvid vlan 20",
+      "port hybrid tagged vlan 10 30",
+      "port hybrid untagged vlan 20",
+      "undo shutdown"
+    ]
+  },
+  "judging": {
+    "total_judges": 3,
+    "favorable_votes": 1,
+    "votes": [
+      {
+        "judge_model": "gpt-5-mini",
+        "verdict": "incorrect",
+        "semantic_failure_set": [
+          "omission"
+        ],
+        "semantic_primary_category": "omission",
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "GigabitEthernet0/0/3",
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "uplink-trunk experimento",
+            "cli_line": 8
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 13
+          },
+          {
+            "dsm_path": "interface.mode",
+            "expected": "tagged",
+            "cli_line": 9
+          },
+          {
+            "dsm_path": "interface.untagged_vlan.vid",
+            "expected": 20,
+            "cli_line": 10
+          },
+          {
+            "dsm_path": "interface.untagged_vlan.name",
+            "expected": "experimento",
+            "cli_line": 4
+          },
+          {
+            "dsm_path": "interface.tagged_vlans[0].vid",
+            "expected": 10,
+            "cli_line": 1
+          },
+          {
+            "dsm_path": "interface.tagged_vlans[0].name",
+            "expected": "usuarios",
+            "cli_line": 2
+          },
+          {
+            "dsm_path": "interface.tagged_vlans[0] (configured as tagged on interface)",
+            "expected": {
+              "vid": 10,
+              "name": "usuarios"
+            },
+            "cli_line": 11
+          },
+          {
+            "dsm_path": "interface.tagged_vlans[1].vid",
+            "expected": 20,
+            "cli_line": 3
+          },
+          {
+            "dsm_path": "interface.tagged_vlans[1].name",
+            "expected": "experimento",
+            "cli_line": 4
+          },
+          {
+            "dsm_path": "interface.tagged_vlans[2].vid",
+            "expected": 30,
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.tagged_vlans[2].name",
+            "expected": "voip",
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.tagged_vlans[2] (configured as tagged on interface)",
+            "expected": {
+              "vid": 30,
+              "name": "voip"
+            },
+            "cli_line": 11
+          }
+        ],
+        "findings": [
+          {
+            "type": "omission",
+            "dsm_path": "interface.tagged_vlans[1]",
+            "details": "DSM requires VLAN 20 to be configured as a tagged VLAN on the interface, but the CLI does not include VLAN 20 in the interface's tagged VLAN list (port hybrid tagged vlan 10 30 only)."
+          }
+        ],
+        "error": null
+      },
+      {
+        "judge_model": "claude-haiku-4-5",
+        "verdict": "incorrect",
+        "semantic_failure_set": [
+          "omission"
+        ],
+        "semantic_primary_category": "omission",
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "GigabitEthernet0/0/3",
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "uplink-trunk experimento",
+            "cli_line": 8
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 13
+          },
+          {
+            "dsm_path": "interface.mode",
+            "expected": "tagged",
+            "cli_line": 9
+          },
+          {
+            "dsm_path": "interface.untagged_vlan.vid",
+            "expected": 20,
+            "cli_line": 10
+          },
+          {
+            "dsm_path": "interface.untagged_vlan.name",
+            "expected": "experimento",
+            "cli_line": 4
+          },
+          {
+            "dsm_path": "interface.tagged_vlans[0].vid",
+            "expected": 10,
+            "cli_line": 11
+          },
+          {
+            "dsm_path": "interface.tagged_vlans[0].name",
+            "expected": "usuarios",
+            "cli_line": 2
+          },
+          {
+            "dsm_path": "interface.tagged_vlans[2].vid",
+            "expected": 30,
+            "cli_line": 11
+          },
+          {
+            "dsm_path": "interface.tagged_vlans[2].name",
+            "expected": "voip",
+            "cli_line": 6
+          }
+        ],
+        "findings": [
+          {
+            "type": "omission",
+            "dsm_path": "interface.tagged_vlans",
+            "details": "The CLI at line 11 specifies 'port hybrid tagged vlan 10 30', which explicitly tags VLANs 10 and 30. However, the DSM requires VLAN 20 (experimento) to also be in the tagged_vlans set. Although VLAN 20 is configured as the untagged/native VLAN (line 10, 12), the DSM semantically requires it to appear in the tagged_vlans array. The CLI does not explicitly guarantee that VLAN 20 is carried as a tagged VLAN on this trunk, only as the untagged VLAN. This is an omission of the required tagged VLAN 20."
+          }
+        ],
+        "error": null
+      },
+      {
+        "judge_model": "gemini-2.5-flash-lite",
+        "verdict": "correct",
+        "semantic_failure_set": [],
+        "semantic_primary_category": null,
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "GigabitEthernet0/0/3",
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "uplink-trunk experimento",
+            "cli_line": 8
+          },
+          {
+            "dsm_path": "interface.mode",
+            "expected": "tagged",
+            "cli_line": 9
+          },
+          {
+            "dsm_path": "interface.untagged_vlan.vid",
+            "expected": 20,
+            "cli_line": 10
+          },
+          {
+            "dsm_path": "interface.tagged_vlans",
+            "expected": [
+              {
+                "name": "usuarios",
+                "vid": 10
+              },
+              {
+                "name": "experimento",
+                "vid": 20
+              },
+              {
+                "name": "voip",
+                "vid": 30
+              }
+            ],
+            "cli_line": 11
+          },
+          {
+            "dsm_path": "interface.untagged_vlan.vid",
+            "expected": 20,
+            "cli_line": 12
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 13
+          },
+          {
+            "dsm_path": "interface.tagged_vlans",
+            "expected": [
+              {
+                "name": "usuarios",
+                "vid": 10
+              },
+              {
+                "name": "experimento",
+                "vid": 20
+              },
+              {
+                "name": "voip",
+                "vid": 30
+              }
+            ],
+            "cli_line": 11
+          },
+          {
+            "dsm_path": "interface.untagged_vlan.name",
+            "expected": "experimento",
+            "cli_line": 4
+          },
+          {
+            "dsm_path": "interface.tagged_vlans[0].name",
+            "expected": "usuarios",
+            "cli_line": 2
+          },
+          {
+            "dsm_path": "interface.tagged_vlans[2].name",
+            "expected": "voip",
+            "cli_line": 6
+          }
+        ],
+        "findings": null,
+        "error": null
+      }
+    ]
+  },
+  "summary": {
+    "final_verdict": "incorrect",
+    "final_outcome": "semantic_incorrect",
+    "semantic_failure_set": [
+      "omission"
+    ],
+    "semantic_primary_category": "omission",
+    "pipeline_error": false,
+    "pipeline_error_type": null,
+    "majority_threshold": 2,
+    "judge_agreement_profile": {
+      "correct_votes": 1,
+      "incorrect_votes": 2
+    }
+  },
+  "telemetry": {
+    "translator_latency_ms": 140183,
+    "judges_latency_ms": {
+      "gpt-5-mini": 62110,
+      "claude-haiku-4-5": 5499,
+      "gemini-2.5-flash-lite": 1819
+    },
+    "total_latency_ms": 209610,
+    "tokens": {
+      "translator": {
+        "prompt_tokens": 1416,
+        "completion_tokens": 147,
+        "total_tokens": 1563
+      },
+      "judges": {
+        "gpt-5-mini": {
+          "prompt_tokens": 1619,
+          "completion_tokens": 4129,
+          "total_tokens": 5748
+        },
+        "claude-haiku-4-5": {
+          "prompt_tokens": 1884,
+          "completion_tokens": 676,
+          "total_tokens": 2560
+        },
+        "gemini-2.5-flash-lite": {
+          "prompt_tokens": 1758,
+          "completion_tokens": 631,
+          "total_tokens": 2389
+        }
+      },
+      "total_tokens": 12260
+    },
+    "retries": null
+  },
+  "artifacts": null
+}

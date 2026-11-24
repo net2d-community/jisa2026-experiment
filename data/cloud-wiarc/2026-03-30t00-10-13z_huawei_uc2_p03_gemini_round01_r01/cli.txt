@@ -1,0 +1,13 @@
+vlan 10
+name usuarios
+vlan 20
+name experimento
+vlan 30
+name voip
+interface GigabitEthernet0/0/3
+description "uplink-trunk experimento"
+port link-type hybrid
+port hybrid pvid vlan 20
+port hybrid tagged vlan 10 30
+port hybrid untagged vlan 20
+undo shutdown

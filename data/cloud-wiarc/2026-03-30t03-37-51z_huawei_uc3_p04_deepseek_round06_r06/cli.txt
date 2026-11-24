@@ -1,0 +1,7 @@
+vlan batch 200
+vlan 200
+description usuarios
+quit
+interface Vlanif200
+description svi-usuarios experimento
+ip address 192.168.20.1 24

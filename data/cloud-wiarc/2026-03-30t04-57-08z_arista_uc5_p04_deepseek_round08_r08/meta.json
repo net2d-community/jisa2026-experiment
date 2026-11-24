@@ -1,0 +1,12 @@
+{
+  "manifest_id": "run_wiarc2026",
+  "scenario_id": "arista_uc5",
+  "profile_id": "p04_deepseek",
+  "repetition": 8,
+  "round": 8,
+  "run_name": "2026-03-30T04-57-08Z__arista_uc5__p04_deepseek__round08__r08",
+  "started_at": "2026-03-30T04:57:08.673474+00:00",
+  "finished_at": "2026-03-30T04:57:29.454471+00:00",
+  "api_base_url": "http://127.0.0.1:8000",
+  "api_version": "v2"
+}

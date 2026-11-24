@@ -1,0 +1,63 @@
+### CONFIG
+configure terminal
+Enter configuration commands, one per line. End with CNTL/Z.
+nxos01(config)# feature interface-vlan
+nxos01(config)# vlan 300
+nxos01(config-vlan)# name ipv6-users
+nxos01(config-vlan)# interface Vlan300
+nxos01(config-if)# description svi-ipv6 experimento
+nxos01(config-if)# ipv6 address 2001:db8:300::1/64
+nxos01(config-if)# no shutdown
+nxos01(config-if)# end
+nxos01# 
+### SHOW
+show running-config interface Vlan300
+
+!Command: show running-config interface Vlan300
+!Running configuration last done at: Sun Nov 22 17:00:58 2026
+!Time: Sun Nov 22 17:01:05 2026
+
+version 9.3(14) Bios:version  
+
+interface Vlan300
+  description svi-ipv6 experimento
+  no shutdown
+  ipv6 address 2001:db8:300::1/64
+
+nxos01# show ip interface brief
+
+IP Interface Status for VRF "default"(1)
+Interface            IP Address      Interface Status
+nxos01# show ipv6 interface brief
+IPv6 Interface Status for VRF "default"(1)
+Interface        IPv6 Address/Link-local Address           Interface Status 
+                                                           prot/link/admin
+Vlan300          2001:db8:300::1                           down/down/up
+                 fe80::e32:8eff:fe00:1b08                  
+nxos01# show feature | include interface-vlan
+interface-vlan         1          enabled 
+nxos01# show ipv6 interface Vlan300
+IPv6 Interface Status for VRF "default"(1)
+Vlan300, Interface status: protocol-down/link-down/admin-up, iod: 71
+  IPv6 address: 
+    2001:db8:300::1/64 [TEN]
+  IPv6 subnet:  2001:db8:300::/64
+  IPv6 link-local address: fe80::e32:8eff:fe00:1b08 (default) [TEN]
+  IPv6 virtual addresses configured: none
+  IPv6 multicast routing: disabled
+  IPv6 report link local: disabled
+  IPv6 Forwarding feature: disabled
+  IPv6 multicast groups locally joined:   
+      ff02::2  ff02::1  ff02::1:ff00:1  ff02::1:ff00:1b08   
+      ff02::1:ff00:0  
+  IPv6 multicast (S,G) entries joined: none
+  IPv6 MTU: 1500 (using link MTU)
+  IPv6 unicast reverse path forwarding: none
+  IPv6 load sharing: none 
+  IPv6 interface statistics last reset: never
+  IPv6 interface RP-traffic statistics: (forwarded/originated/consumed)
+    Unicast packets:      0/0/0
+    Unicast bytes:        0/0/0
+    Multicast packets:    0/0/0
+    Multicast bytes:      0/0/0
+nxos01# 

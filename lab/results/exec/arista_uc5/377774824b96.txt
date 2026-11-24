@@ -1,0 +1,122 @@
+### CLI
+vlan 400
+name dualstack-users
+interface Vlan400
+description svi-dualstack experimento
+no shutdown
+ip address 192.168.40.1 255.255.255.0
+ipv6 address 2001:db8:400::1/64
+### APPLY
+configure terminal
+arista01(config)#vlan 400
+arista01(config-vlan-400)#name dualstack-users
+arista01(config-vlan-400)#interface Vlan400
+arista01(config-if-Vl400)#description svi-dualstack experimento
+arista01(config-if-Vl400)#no shutdown
+arista01(config-if-Vl400)#ip address 192.168.40.1 255.255.255.0
+arista01(config-if-Vl400)#ipv6 address 2001:db8:400::1/64
+arista01(config-if-Vl400)#end
+arista01#
+### STATE
+{
+ "vlan400.exists": true,
+ "vlan400.name": true,
+ "if.exists": true,
+ "if.description": true,
+ "if.enabled": true,
+ "if.ipv4": true,
+ "if.ipv6": true
+}
+### RAW
+{
+ "vlan400": {
+  "vlans": {
+   "400": {
+    "name": "dualstack-users",
+    "dynamic": false,
+    "status": "active",
+    "interfaces": {
+     "Cpu": {
+      "privatePromoted": false,
+      "blocked": null
+     }
+    }
+   }
+  },
+  "sourceDetail": ""
+ },
+ "if": {
+  "interfaces": {
+   "Vlan400": {
+    "name": "Vlan400",
+    "forwardingModel": "routed",
+    "lineProtocolStatus": "lowerLayerDown",
+    "interfaceStatus": "notconnect",
+    "hardware": "vlan",
+    "interfaceAddress": [
+     {
+      "primaryIp": {
+       "address": "192.168.40.1",
+       "maskLen": 24
+      },
+      "secondaryIps": {},
+      "secondaryIpsOrderedList": [],
+      "virtualIp": {
+       "address": "0.0.0.0",
+       "maskLen": 0
+      },
+      "virtualSecondaryIps": {},
+      "virtualSecondaryIpsOrderedList": [],
+      "broadcastAddress": "255.255.255.255",
+      "dhcp": false
+     }
+    ],
+    "physicalAddress": "00:1c:73:d3:1c:25",
+    "burnedInAddress": "00:1c:73:d3:1c:25",
+    "description": "svi-dualstack experimento",
+    "bandwidth": 0,
+    "mtu": 1500,
+    "l3MtuConfigured": false,
+    "l2Mru": 0,
+    "lastStatusChangeTimestamp": 1795374447.1261697
+   }
+  }
+ },
+ "ip6": {
+  "interfaces": {
+   "Vlan400": {
+    "name": "Vlan400",
+    "interfaceStatus": "notconnect",
+    "lineProtocolStatus": "lowerLayerDown",
+    "mtu": 1500,
+    "state": "stalled",
+    "addresses": [
+     {
+      "address": "2001:db8:400::1",
+      "subnet": "2001:db8:400::/64",
+      "active": false,
+      "leastpref": false,
+      "dadfailed": false
+     }
+    ],
+    "globalAddressesAreVirtual": false,
+    "multicastGroupAddresses": [],
+    "dadStatus": "unavailable",
+    "dadAttempts": -1,
+    "ndReachableTime": 30000,
+    "ndRetransmitInterval": 1000,
+    "ndCacheExpiryTime": 14400,
+    "enhancedDad": false,
+    "autoConfigStatus": "stateless",
+    "urpf": "disable",
+    "vrf": "default",
+    "addrSource": "manual",
+    "maxMssIngress": 0,
+    "maxMssEgress": 0,
+    "acceptUnsolicitedNa": false,
+    "urpfV4V6Mismatch": false,
+    "mtuConfigError": false
+   }
+  }
+ }
+}

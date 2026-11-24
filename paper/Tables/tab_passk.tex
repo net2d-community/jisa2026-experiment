@@ -1,0 +1,32 @@
+% Gerado por analysis/15_reliability_metrics.py. Não editar à mão.
+\begin{table}[!htp]
+\centering
+\small
+\caption{Repetition metrics by translator: pass@1, pass@5 (at least one of 5 repetitions correct) and pass$^5$ (all 5 correct), unbiased estimators over the repetitions of each scenario, averaged over the 15 scenarios. Verifier: recommended policy (on-premises, unique translations). Jury: cloud jury; on-premises, mean over the five cross-model judges.}
+\label{tab:passk}
+\setlength{\tabcolsep}{3pt}
+\adjustbox{max width=\linewidth}{
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Verifier}} & \multicolumn{3}{c}{\textbf{LLM jury}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\textbf{Translator} & pass@1 & pass@5 & pass$^5$ & pass@1 & pass@5 & pass$^5$ \\
+\midrule
+\multicolumn{7}{l}{\textit{Cloud campaign}} \\
+\texttt{gpt-5} & 77.3 & 96.8 & 66.7 & 97.9 & 100.0 & 89.6 \\
+\texttt{claude-opus-4-6} & 66.7 & 66.7 & 66.7 & 100.0 & 100.0 & 100.0 \\
+\texttt{gemini-2.5-pro} & 61.3 & 69.8 & 51.5 & 97.8 & 100.0 & 90.6 \\
+\texttt{deepseek-chat} & 40.0 & 43.3 & 36.7 & 84.6 & 92.9 & 80.0 \\
+\texttt{grok-4-1-fast} & 65.3 & 70.0 & 58.1 & 99.3 & 100.0 & 96.7 \\
+\midrule
+\multicolumn{7}{l}{\textit{On-premises campaign}} \\
+\texttt{gpt-oss} & 48.0 & 60.0 & 16.1 & 94.9 & 100.0 & 77.2 \\
+\texttt{qwen3} & 42.0 & 55.2 & 21.6 & 83.5 & 97.4 & 58.3 \\
+\texttt{deepseek-r1} & 14.0 & 37.0 & 0.1 & 55.2 & 88.8 & 13.4 \\
+\texttt{gemma4} & 18.7 & 38.0 & 3.7 & 55.7 & 79.5 & 34.7 \\
+\texttt{ministral3} & 11.3 & 19.3 & 6.7 & 55.1 & 65.2 & 48.0 \\
+\texttt{cogito} & 2.0 & 8.5 & 0.0 & 34.7 & 54.8 & 23.8 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

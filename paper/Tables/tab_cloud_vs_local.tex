@@ -1,0 +1,27 @@
+% Gerado por analysis/10_selfeval_errors.py. Não editar à mão.
+\begin{table}[!htp]
+\centering
+\small
+\caption{Best and worst translators per setting and verifier policy, with and without UC2 (end-to-end correctness; cloud: executions without the runs lost to the exhausted API credit; local: unique translations).}
+\label{tab:cloud_vs_local}
+\setlength{\tabcolsep}{3pt}
+\adjustbox{max width=\linewidth}{
+\begin{tabular}{lll}
+\toprule
+\textbf{Setting} & \textbf{Best} & \textbf{Worst} \\
+\midrule
+Cloud, recommended, all use cases & \texttt{gpt-5}: 77.3\% & \texttt{deepseek-chat}: 40.0\% \\
+Local, recommended, all use cases & \texttt{gpt-oss}: 48.0\% & \texttt{cogito}: 2.0\% \\
+\midrule
+Cloud, recommended, without UC2 & \texttt{gpt-5}: 75.8\% & \texttt{deepseek-chat}: 34.2\% \\
+Local, recommended, without UC2 & \texttt{gpt-oss}: 46.7\% & \texttt{cogito}: 1.7\% \\
+\midrule
+Cloud, lenient, all use cases & \texttt{claude-opus-4-6}, \texttt{gemini-2.5-pro}: 100.0\% & \texttt{deepseek-chat}: 66.0\% \\
+Local, lenient, all use cases & \texttt{gpt-oss}: 79.3\% & \texttt{cogito}: 4.0\% \\
+\midrule
+Cloud, lenient, without UC2 & \texttt{gpt-5}, \texttt{claude-opus-4-6}, \texttt{gemini-2.5-pro}: 100.0\% & \texttt{deepseek-chat}: 61.7\% \\
+Local, lenient, without UC2 & \texttt{gpt-oss}: 85.8\% & \texttt{cogito}: 4.2\% \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

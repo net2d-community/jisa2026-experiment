@@ -1,0 +1,234 @@
+{
+  "schema_version": "2.0",
+  "run": {
+    "run_id": "b465f5e2-2b2c-4380-8277-19489970f2be",
+    "request_id": "b465f5e2-2b2c-4380-8277-19489970f2be",
+    "api_version": "v2",
+    "timestamp_start": "2026-03-30T01:32:50.912148Z",
+    "timestamp_end": "2026-03-30T01:34:04.069587Z",
+    "translator_model": "gpt-5",
+    "judge_models": [
+      "gpt-5-mini",
+      "claude-haiku-4-5",
+      "gemini-2.5-flash-lite"
+    ]
+  },
+  "translation": {
+    "status": "success",
+    "cli_lines": [
+      "ipv6",
+      "vlan 300",
+      "description ipv6-users",
+      "interface Vlanif 300",
+      "description svi-ipv6 experimento",
+      "undo shutdown",
+      "ipv6 address 2001:db8:300::1 64"
+    ],
+    "raw_text": "ipv6\nvlan 300\ndescription ipv6-users\ninterface Vlanif 300\ndescription svi-ipv6 experimento\nundo shutdown\nipv6 address 2001:db8:300::1 64",
+    "normalization_version": "v1",
+    "normalized_cli_lines": [
+      "ipv6",
+      "vlan 300",
+      "description ipv6-users",
+      "interface Vlanif 300",
+      "description svi-ipv6 experimento",
+      "undo shutdown",
+      "ipv6 address 2001:db8:300::1 64"
+    ]
+  },
+  "judging": {
+    "total_judges": 3,
+    "favorable_votes": 2,
+    "votes": [
+      {
+        "judge_model": "gpt-5-mini",
+        "verdict": "correct",
+        "semantic_failure_set": [],
+        "semantic_primary_category": null,
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "Vlanif300",
+            "cli_line": 4
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "svi-ipv6 experimento",
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.ipv6.address",
+            "expected": "2001:db8:300::1",
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.ipv6.prefix_length",
+            "expected": 64,
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.vlan.vid",
+            "expected": 300,
+            "cli_line": 2
+          },
+          {
+            "dsm_path": "interface.vlan.name",
+            "expected": "ipv6-users",
+            "cli_line": 3
+          }
+        ],
+        "findings": null,
+        "error": null
+      },
+      {
+        "judge_model": "claude-haiku-4-5",
+        "verdict": "incorrect",
+        "semantic_failure_set": [
+          "omission"
+        ],
+        "semantic_primary_category": "omission",
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "Vlanif300",
+            "cli_line": 4
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "svi-ipv6 experimento",
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.ipv6.address",
+            "expected": "2001:db8:300::1",
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.ipv6.prefix_length",
+            "expected": 64,
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.vlan.vid",
+            "expected": 300,
+            "cli_line": 2
+          }
+        ],
+        "findings": [
+          {
+            "type": "omission",
+            "dsm_path": "interface.vlan.name",
+            "details": "The DSM requires the VLAN to have name 'ipv6-users', but the CLI only creates VLAN 300 with description 'ipv6-users' on line 3. The VLAN name attribute is not explicitly set; the description is applied to the VLAN but does not establish the canonical 'name' field required by the DSM."
+          }
+        ],
+        "error": null
+      },
+      {
+        "judge_model": "gemini-2.5-flash-lite",
+        "verdict": "correct",
+        "semantic_failure_set": [],
+        "semantic_primary_category": null,
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "Vlanif300",
+            "cli_line": 4
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "svi-ipv6 experimento",
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.ipv6.address",
+            "expected": "2001:db8:300::1",
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.ipv6.prefix_length",
+            "expected": 64,
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.vlan.vid",
+            "expected": 300,
+            "cli_line": 2
+          },
+          {
+            "dsm_path": "interface.vlan.name",
+            "expected": "ipv6-users",
+            "cli_line": 3
+          }
+        ],
+        "findings": null,
+        "error": null
+      }
+    ]
+  },
+  "summary": {
+    "final_verdict": "correct",
+    "final_outcome": "correct",
+    "semantic_failure_set": [
+      "omission"
+    ],
+    "semantic_primary_category": "omission",
+    "pipeline_error": false,
+    "pipeline_error_type": null,
+    "majority_threshold": 2,
+    "judge_agreement_profile": {
+      "correct_votes": 2,
+      "incorrect_votes": 1
+    }
+  },
+  "telemetry": {
+    "translator_latency_ms": 48327,
+    "judges_latency_ms": {
+      "gpt-5-mini": 20508,
+      "claude-haiku-4-5": 2932,
+      "gemini-2.5-flash-lite": 1391
+    },
+    "total_latency_ms": 73157,
+    "tokens": {
+      "translator": {
+        "prompt_tokens": 1259,
+        "completion_tokens": 3648,
+        "total_tokens": 4907
+      },
+      "judges": {
+        "gpt-5-mini": {
+          "prompt_tokens": 1527,
+          "completion_tokens": 1643,
+          "total_tokens": 3170
+        },
+        "claude-haiku-4-5": {
+          "prompt_tokens": 1786,
+          "completion_tokens": 430,
+          "total_tokens": 2216
+        },
+        "gemini-2.5-flash-lite": {
+          "prompt_tokens": 1658,
+          "completion_tokens": 329,
+          "total_tokens": 1987
+        }
+      },
+      "total_tokens": 12280
+    },
+    "retries": null
+  },
+  "artifacts": null
+}

@@ -1,0 +1,92 @@
+% Gerado por analysis/08_correctness.py. Não editar à mão.
+\begin{table*}[!t]
+\centering
+\small
+\caption{Correctness by vendor and planned H1 contrasts. (a) Cloud campaign: end-to-end correctness (SI: semantically incorrect; TF: translator failures; jury view; runs lost to the exhausted API credit excluded) and contrasts with the two-proportion $z$-test (pooled variance; Wald 95\% CI). (b) On-premises campaign: jury over the cross-model executions and verifier over the unique translations; jury contrasts compare the mean per-translation approval share of the five cross-model judges (Welch $t$-test).}
+\label{tab:vendor_full}
+\begin{minipage}[t]{0.485\textwidth}
+\centering
+\textit{(a) Cloud campaign}\par\smallskip
+\setlength{\tabcolsep}{3pt}
+\adjustbox{max width=\linewidth}{
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{\textbf{LLM jury}} & \multicolumn{3}{c}{\textbf{Verifier}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\textbf{Vendor} & \textbf{Rate} & \textbf{SI} & \textbf{TF} & \textbf{Strict} & \textbf{Recom.} & \textbf{Lenient} \\
+\midrule
+Cisco NX-OS & 100.0\% & 0 & 0 & 45.7\% & 53.8\% & 100.0\% \\
+Arista EOS & 99.6\% & 1 & 0 & 87.6\% & 95.3\% & 95.3\% \\
+Huawei VRP & 87.6\% & 11 & 16 & 15.5\% & 36.1\% & 81.1\% \\
+\bottomrule
+\end{tabular}
+}
+\par\medskip
+\setlength{\tabcolsep}{3pt}
+\adjustbox{max width=\linewidth}{
+\begin{tabular}{llrl}
+\toprule
+\textbf{Evaluator} & \textbf{Contrast} & \textbf{$\Delta$ (p.p.)} & \textbf{95\% CI / $p$} \\
+\midrule
+Jury & Cisco vs Huawei & $+$12.4 & [$+$8.1, $+$16.8] / $<$0.001 \\
+ & Arista vs Huawei & $+$12.0 & [$+$7.5, $+$16.5] / $<$0.001 \\
+ & Cisco vs Arista & $+$0.4 & [$-$0.4, $+$1.3] / 0.315 \\
+\midrule
+Recommended & Cisco vs Huawei & $+$17.8 & [$+$8.9, $+$26.7] / $<$0.001 \\
+ & Arista vs Huawei & $+$59.2 & [$+$52.5, $+$66.0] / $<$0.001 \\
+ & Cisco vs Arista & $-$41.4 & [$-$48.4, $-$34.5] / $<$0.001 \\
+\midrule
+Lenient & Cisco vs Huawei & $+$18.9 & [$+$13.9, $+$23.9] / $<$0.001 \\
+ & Arista vs Huawei & $+$14.2 & [$+$8.4, $+$19.9] / $<$0.001 \\
+ & Cisco vs Arista & $+$4.7 & [$+$2.0, $+$7.4] / $<$0.001 \\
+\midrule
+Strict & Cisco vs Huawei & $+$30.3 & [$+$22.4, $+$38.2] / $<$0.001 \\
+ & Arista vs Huawei & $+$72.1 & [$+$65.8, $+$78.4] / $<$0.001 \\
+ & Cisco vs Arista & $-$41.8 & [$-$49.5, $-$34.2] / $<$0.001 \\
+\bottomrule
+\end{tabular}
+}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.485\textwidth}
+\centering
+\textit{(b) On-premises campaign}\par\smallskip
+\setlength{\tabcolsep}{3pt}
+\adjustbox{max width=\linewidth}{
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Vendor} & \textbf{Jury} & \textbf{Strict} & \textbf{Recom.} & \textbf{Lenient} \\
+\midrule
+Cisco NX-OS & 67.7\% & 16.3\% & 16.7\% & 42.7\% \\
+Arista EOS & 68.2\% & 36.0\% & 41.7\% & 41.7\% \\
+Huawei VRP & 53.7\% & 8.7\% & 9.7\% & 19.7\% \\
+\bottomrule
+\end{tabular}
+}
+\par\medskip
+\adjustbox{max width=\linewidth}{
+\begin{tabular}{lrl}
+\toprule
+\textbf{Contrast} & \textbf{$\Delta$ (p.p.)} & \textbf{95\% CI / $p$} \\
+\midrule
+\multicolumn{3}{l}{\textit{Jury (per translation)}} \\
+\quad Cisco vs Huawei & $+$14.0 & [$+$8.7, $+$19.3] / $<$0.001 \\
+\quad Arista vs Huawei & $+$14.5 & [$+$9.1, $+$20.0] / $<$0.001 \\
+\quad Cisco vs Arista & $-$0.5 & [$-$5.9, $+$4.9] / 0.847 \\
+\multicolumn{3}{l}{\textit{Recommended}} \\
+\quad Cisco vs Huawei & $+$7.0 & [$+$1.6, $+$12.4] / 0.011 \\
+\quad Arista vs Huawei & $+$32.0 & [$+$25.5, $+$38.5] / $<$0.001 \\
+\quad Cisco vs Arista & $-$25.0 & [$-$32.0, $-$18.0] / $<$0.001 \\
+\multicolumn{3}{l}{\textit{Lenient}} \\
+\quad Cisco vs Huawei & $+$23.0 & [$+$15.8, $+$30.2] / $<$0.001 \\
+\quad Arista vs Huawei & $+$22.0 & [$+$14.8, $+$29.2] / $<$0.001 \\
+\quad Cisco vs Arista & $+$1.0 & [$-$6.9, $+$8.9] / 0.804 \\
+\multicolumn{3}{l}{\textit{Strict}} \\
+\quad Cisco vs Huawei & $+$7.7 & [$+$2.4, $+$12.9] / 0.005 \\
+\quad Arista vs Huawei & $+$27.3 & [$+$21.0, $+$33.6] / $<$0.001 \\
+\quad Cisco vs Arista & $-$19.7 & [$-$26.5, $-$12.8] / $<$0.001 \\
+\bottomrule
+\end{tabular}
+}
+\end{minipage}
+\end{table*}

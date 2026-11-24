@@ -1,0 +1,205 @@
+{
+  "schema_version": "2.0",
+  "run": {
+    "run_id": "1a115f75-9d98-423a-90cb-8df924f96683",
+    "request_id": "1a115f75-9d98-423a-90cb-8df924f96683",
+    "api_version": "v2",
+    "timestamp_start": "2026-03-30T05:34:55.926284Z",
+    "timestamp_end": "2026-03-30T05:35:15.268978Z",
+    "translator_model": "gemini-2.5-pro",
+    "judge_models": [
+      "gpt-5-mini",
+      "claude-haiku-4-5",
+      "gemini-2.5-flash-lite"
+    ]
+  },
+  "translation": {
+    "status": "success",
+    "cli_lines": [
+      "vlan 200",
+      "name usuarios",
+      "interface Vlan200",
+      "description svi-usuarios experimento",
+      "no shutdown",
+      "ip address 192.168.20.1/24"
+    ],
+    "raw_text": "vlan 200\nname usuarios\ninterface Vlan200\ndescription svi-usuarios experimento\nno shutdown\nip address 192.168.20.1/24",
+    "normalization_version": "v1",
+    "normalized_cli_lines": [
+      "vlan 200",
+      "name usuarios",
+      "interface Vlan200",
+      "description svi-usuarios experimento",
+      "no shutdown",
+      "ip address 192.168.20.1/24"
+    ]
+  },
+  "judging": {
+    "total_judges": 3,
+    "favorable_votes": 2,
+    "votes": [
+      {
+        "judge_model": "gpt-5-mini",
+        "verdict": "correct",
+        "semantic_failure_set": [],
+        "semantic_primary_category": null,
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "Vlan200",
+            "cli_line": 3
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "svi-usuarios experimento",
+            "cli_line": 4
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.ipv4.address",
+            "expected": "192.168.20.1",
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.ipv4.prefix_length",
+            "expected": 24,
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.vlan.vid",
+            "expected": 200,
+            "cli_line": 1
+          },
+          {
+            "dsm_path": "interface.vlan.name",
+            "expected": "usuarios",
+            "cli_line": 2
+          }
+        ],
+        "findings": null,
+        "error": null
+      },
+      {
+        "judge_model": "claude-haiku-4-5",
+        "verdict": "incorrect",
+        "semantic_failure_set": [
+          "structural"
+        ],
+        "semantic_primary_category": "structural",
+        "evidence_map": null,
+        "findings": [
+          {
+            "type": "structural",
+            "dsm_path": "*",
+            "details": "Judge output invalid or evaluation failed: LLMResponseError: Provider returned HTTP 400: {\"error\":{\"code\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\",\"type\":\"invalid_request_error\",\"param\":null}}"
+          }
+        ],
+        "error": {
+          "type": "response_error",
+          "message": "Provider returned HTTP 400: {\"error\":{\"code\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\",\"type\":\"invalid_request_error\",\"param\":null}}",
+          "where": "judge:judge_anthropic",
+          "provider": "anthropic",
+          "model": "claude-haiku-4-5",
+          "details": {
+            "exception": "LLMResponseError"
+          }
+        }
+      },
+      {
+        "judge_model": "gemini-2.5-flash-lite",
+        "verdict": "correct",
+        "semantic_failure_set": [],
+        "semantic_primary_category": null,
+        "evidence_map": [
+          {
+            "dsm_path": "interface.vlan.vid",
+            "expected": 200,
+            "cli_line": 1
+          },
+          {
+            "dsm_path": "interface.vlan.name",
+            "expected": "usuarios",
+            "cli_line": 2
+          },
+          {
+            "dsm_path": "interface.name",
+            "expected": "Vlan200",
+            "cli_line": 3
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "svi-usuarios experimento",
+            "cli_line": 4
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.ipv4.address",
+            "expected": "192.168.20.1",
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.ipv4.prefix_length",
+            "expected": 24,
+            "cli_line": 6
+          }
+        ],
+        "findings": null,
+        "error": null
+      }
+    ]
+  },
+  "summary": {
+    "final_verdict": "correct",
+    "final_outcome": "correct",
+    "semantic_failure_set": [
+      "structural"
+    ],
+    "semantic_primary_category": "structural",
+    "pipeline_error": false,
+    "pipeline_error_type": null,
+    "majority_threshold": 2,
+    "judge_agreement_profile": {
+      "correct_votes": 2,
+      "incorrect_votes": 1
+    }
+  },
+  "telemetry": {
+    "translator_latency_ms": 8926,
+    "judges_latency_ms": {
+      "gpt-5-mini": 9057,
+      "claude-haiku-4-5": 215,
+      "gemini-2.5-flash-lite": 1145
+    },
+    "total_latency_ms": 19343,
+    "tokens": {
+      "translator": {
+        "prompt_tokens": 1351,
+        "completion_tokens": 83,
+        "total_tokens": 1434
+      },
+      "judges": {
+        "gpt-5-mini": {
+          "prompt_tokens": 1504,
+          "completion_tokens": 741,
+          "total_tokens": 2245
+        },
+        "gemini-2.5-flash-lite": {
+          "prompt_tokens": 1631,
+          "completion_tokens": 323,
+          "total_tokens": 1954
+        }
+      },
+      "total_tokens": 5633
+    },
+    "retries": null
+  },
+  "artifacts": null
+}

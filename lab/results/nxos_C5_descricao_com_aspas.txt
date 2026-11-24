@@ -1,0 +1,20 @@
+### CONFIG
+configure terminal
+Enter configuration commands, one per line. End with CNTL/Z.
+nxos01(config)# interface Ethernet1/2
+nxos01(config-if)# description "host-access experimento"
+nxos01(config-if)# end
+nxos01# 
+### SHOW
+show running-config interface Ethernet1/2
+
+!Command: show running-config interface Ethernet1/2
+!Running configuration last done at: Sun Nov 22 17:03:31 2026
+!Time: Sun Nov 22 17:03:38 2026
+
+version 9.3(14) Bios:version  
+
+interface Ethernet1/2
+  description "host-access experimento"
+
+nxos01# 

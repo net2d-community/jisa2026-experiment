@@ -1,0 +1,227 @@
+{
+  "schema_version": "2.0",
+  "run": {
+    "run_id": "bfd4bef4-78e8-41b4-aa88-dce7424690fe",
+    "request_id": "bfd4bef4-78e8-41b4-aa88-dce7424690fe",
+    "api_version": "v2",
+    "timestamp_start": "2026-03-30T00:29:46.292378Z",
+    "timestamp_end": "2026-03-30T00:30:12.887429Z",
+    "translator_model": "grok-4-1-fast-reasoning",
+    "judge_models": [
+      "gpt-5-mini",
+      "claude-haiku-4-5",
+      "gemini-2.5-flash-lite"
+    ]
+  },
+  "translation": {
+    "status": "success",
+    "cli_lines": [
+      "vlan 200",
+      "name usuarios",
+      "interface Vlan200",
+      "description \"svi-usuarios experimento\"",
+      "no shutdown",
+      "ip address 192.168.200.1/24"
+    ],
+    "raw_text": "vlan 200\nname usuarios\ninterface Vlan200\ndescription \"svi-usuarios experimento\"\nno shutdown\nip address 192.168.200.1/24",
+    "normalization_version": "v1",
+    "normalized_cli_lines": [
+      "vlan 200",
+      "name usuarios",
+      "interface Vlan200",
+      "description \"svi-usuarios experimento\"",
+      "no shutdown",
+      "ip address 192.168.200.1/24"
+    ]
+  },
+  "judging": {
+    "total_judges": 3,
+    "favorable_votes": 3,
+    "votes": [
+      {
+        "judge_model": "gpt-5-mini",
+        "verdict": "correct",
+        "semantic_failure_set": [],
+        "semantic_primary_category": null,
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "Vlan200",
+            "cli_line": 3
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "svi-usuarios experimento",
+            "cli_line": 4
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.ipv4.address",
+            "expected": "192.168.200.1",
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.ipv4.prefix_length",
+            "expected": 24,
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.vlan.vid",
+            "expected": 200,
+            "cli_line": 1
+          },
+          {
+            "dsm_path": "interface.vlan.name",
+            "expected": "usuarios",
+            "cli_line": 2
+          }
+        ],
+        "findings": null,
+        "error": null
+      },
+      {
+        "judge_model": "claude-haiku-4-5",
+        "verdict": "correct",
+        "semantic_failure_set": [],
+        "semantic_primary_category": null,
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "Vlan200",
+            "cli_line": 3
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "svi-usuarios experimento",
+            "cli_line": 4
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.ipv4.address",
+            "expected": "192.168.200.1",
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.ipv4.prefix_length",
+            "expected": 24,
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.vlan.vid",
+            "expected": 200,
+            "cli_line": 1
+          },
+          {
+            "dsm_path": "interface.vlan.name",
+            "expected": "usuarios",
+            "cli_line": 2
+          }
+        ],
+        "findings": null,
+        "error": null
+      },
+      {
+        "judge_model": "gemini-2.5-flash-lite",
+        "verdict": "correct",
+        "semantic_failure_set": [],
+        "semantic_primary_category": null,
+        "evidence_map": [
+          {
+            "dsm_path": "interface.vlan.vid",
+            "expected": 200,
+            "cli_line": 1
+          },
+          {
+            "dsm_path": "interface.vlan.name",
+            "expected": "usuarios",
+            "cli_line": 2
+          },
+          {
+            "dsm_path": "interface.name",
+            "expected": "Vlan200",
+            "cli_line": 3
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "svi-usuarios experimento",
+            "cli_line": 4
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.ipv4.address",
+            "expected": "192.168.200.1",
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.ipv4.prefix_length",
+            "expected": 24,
+            "cli_line": 6
+          }
+        ],
+        "findings": null,
+        "error": null
+      }
+    ]
+  },
+  "summary": {
+    "final_verdict": "correct",
+    "final_outcome": "correct",
+    "semantic_failure_set": [],
+    "semantic_primary_category": null,
+    "pipeline_error": false,
+    "pipeline_error_type": null,
+    "majority_threshold": 2,
+    "judge_agreement_profile": {
+      "correct_votes": 3,
+      "incorrect_votes": 0
+    }
+  },
+  "telemetry": {
+    "translator_latency_ms": 10212,
+    "judges_latency_ms": {
+      "gpt-5-mini": 13068,
+      "claude-haiku-4-5": 2183,
+      "gemini-2.5-flash-lite": 1131
+    },
+    "total_latency_ms": 26595,
+    "tokens": {
+      "translator": {
+        "prompt_tokens": 1387,
+        "completion_tokens": 45,
+        "total_tokens": 1432
+      },
+      "judges": {
+        "gpt-5-mini": {
+          "prompt_tokens": 1512,
+          "completion_tokens": 969,
+          "total_tokens": 2481
+        },
+        "claude-haiku-4-5": {
+          "prompt_tokens": 1757,
+          "completion_tokens": 324,
+          "total_tokens": 2081
+        },
+        "gemini-2.5-flash-lite": {
+          "prompt_tokens": 1644,
+          "completion_tokens": 324,
+          "total_tokens": 1968
+        }
+      },
+      "total_tokens": 7962
+    },
+    "retries": null
+  },
+  "artifacts": null
+}

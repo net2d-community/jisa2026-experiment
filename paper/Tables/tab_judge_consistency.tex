@@ -1,0 +1,28 @@
+% Gerado por analysis/09_judges.py. Não editar à mão.
+\begin{table}[!htp]
+\centering
+\small
+\caption{Consistency of the judges. Non-unanimous: executions in which the three slots of the same on-premises judge model disagree. Repeated CLIs: identical CLIs (same scenario and content) assessed more than once by the same judge; divergent: those that received different verdicts.}
+\label{tab:judge_consistency}
+\setlength{\tabcolsep}{3pt}
+\adjustbox{max width=\linewidth}{
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Judge} & \textbf{\shortstack[r]{Non-\\unanimous}} & \textbf{\shortstack[r]{Repeated\\CLIs}} & \textbf{Divergent} \\
+\midrule
+\multicolumn{4}{l}{\textit{Cloud campaign}} \\
+\texttt{gpt-5-mini} & -- & 97 & 8 (8.2\%) \\
+\texttt{claude-haiku-4-5} & -- & 70 & 1 (1.4\%) \\
+\texttt{gemini-2.5-flash-lite} & -- & 96 & 0 (0.0\%) \\
+\midrule
+\multicolumn{4}{l}{\textit{On-premises campaign}} \\
+\texttt{gpt-oss} & 8.4\% & 120 & 1 (0.8\%) \\
+\texttt{qwen3} & 9.6\% & 125 & 0 (0.0\%) \\
+\texttt{deepseek-r1} & 0.0\% & 126 & 0 (0.0\%) \\
+\texttt{gemma4} & 10.2\% & 116 & 0 (0.0\%) \\
+\texttt{ministral3} & 2.3\% & 114 & 0 (0.0\%) \\
+\texttt{cogito} & 3.5\% & 107 & 0 (0.0\%) \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

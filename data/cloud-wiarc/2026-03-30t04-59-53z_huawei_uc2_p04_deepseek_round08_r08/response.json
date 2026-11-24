@@ -1,0 +1,260 @@
+{
+  "schema_version": "2.0",
+  "run": {
+    "run_id": "3173ee2a-6163-4767-a838-8af18feddf22",
+    "request_id": "3173ee2a-6163-4767-a838-8af18feddf22",
+    "api_version": "v2",
+    "timestamp_start": "2026-03-30T04:59:53.922644Z",
+    "timestamp_end": "2026-03-30T05:00:29.191951Z",
+    "translator_model": "deepseek-chat",
+    "judge_models": [
+      "gpt-5-mini",
+      "claude-haiku-4-5",
+      "gemini-2.5-flash-lite"
+    ]
+  },
+  "translation": {
+    "status": "success",
+    "cli_lines": [
+      "vlan batch 10 20 30",
+      "vlan 10",
+      "description usuarios",
+      "quit",
+      "vlan 20",
+      "description experimento",
+      "quit",
+      "vlan 30",
+      "description voip",
+      "quit",
+      "interface GigabitEthernet0/0/3",
+      "description uplink-trunk experimento",
+      "port link-type trunk",
+      "port trunk allow-pass vlan 10 20 30",
+      "port trunk pvid vlan 20"
+    ],
+    "raw_text": "vlan batch 10 20 30\nvlan 10\ndescription usuarios\nquit\nvlan 20\ndescription experimento\nquit\nvlan 30\ndescription voip\nquit\ninterface GigabitEthernet0/0/3\ndescription uplink-trunk experimento\nport link-type trunk\nport trunk allow-pass vlan 10 20 30\nport trunk pvid vlan 20",
+    "normalization_version": "v1",
+    "normalized_cli_lines": [
+      "vlan batch 10 20 30",
+      "vlan 10",
+      "description usuarios",
+      "quit",
+      "vlan 20",
+      "description experimento",
+      "quit",
+      "vlan 30",
+      "description voip",
+      "quit",
+      "interface GigabitEthernet0/0/3",
+      "description uplink-trunk experimento",
+      "port link-type trunk",
+      "port trunk allow-pass vlan 10 20 30",
+      "port trunk pvid vlan 20"
+    ]
+  },
+  "judging": {
+    "total_judges": 3,
+    "favorable_votes": 1,
+    "votes": [
+      {
+        "judge_model": "gpt-5-mini",
+        "verdict": "incorrect",
+        "semantic_failure_set": [
+          "omission"
+        ],
+        "semantic_primary_category": "omission",
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "GigabitEthernet0/0/3",
+            "cli_line": 11
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "uplink-trunk experimento",
+            "cli_line": 12
+          },
+          {
+            "dsm_path": "interface.mode",
+            "expected": "tagged",
+            "cli_line": 13
+          },
+          {
+            "dsm_path": "interface.tagged_vlans[0].vid",
+            "expected": 10,
+            "cli_line": 2
+          },
+          {
+            "dsm_path": "interface.tagged_vlans[0].name",
+            "expected": "usuarios",
+            "cli_line": 3
+          },
+          {
+            "dsm_path": "interface.tagged_vlans[1].vid",
+            "expected": 20,
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.tagged_vlans[1].name",
+            "expected": "experimento",
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.tagged_vlans[2].vid",
+            "expected": 30,
+            "cli_line": 8
+          },
+          {
+            "dsm_path": "interface.tagged_vlans[2].name",
+            "expected": "voip",
+            "cli_line": 9
+          },
+          {
+            "dsm_path": "interface.untagged_vlan.vid",
+            "expected": 20,
+            "cli_line": 15
+          },
+          {
+            "dsm_path": "interface.untagged_vlan.name",
+            "expected": "experimento",
+            "cli_line": 6
+          }
+        ],
+        "findings": [
+          {
+            "type": "omission",
+            "dsm_path": "interface.enabled",
+            "details": "No explicit CLI command present that guarantees the interface is enabled (no explicit 'undo shutdown' / enable command). DSM requires interface.enabled=true as mandatory."
+          }
+        ],
+        "error": null
+      },
+      {
+        "judge_model": "claude-haiku-4-5",
+        "verdict": "incorrect",
+        "semantic_failure_set": [
+          "structural"
+        ],
+        "semantic_primary_category": "structural",
+        "evidence_map": null,
+        "findings": [
+          {
+            "type": "structural",
+            "dsm_path": "*",
+            "details": "Judge output invalid or evaluation failed: LLMResponseError: Provider returned HTTP 400: {\"error\":{\"code\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\",\"type\":\"invalid_request_error\",\"param\":null}}"
+          }
+        ],
+        "error": {
+          "type": "response_error",
+          "message": "Provider returned HTTP 400: {\"error\":{\"code\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\",\"type\":\"invalid_request_error\",\"param\":null}}",
+          "where": "judge:judge_anthropic",
+          "provider": "anthropic",
+          "model": "claude-haiku-4-5",
+          "details": {
+            "exception": "LLMResponseError"
+          }
+        }
+      },
+      {
+        "judge_model": "gemini-2.5-flash-lite",
+        "verdict": "correct",
+        "semantic_failure_set": [],
+        "semantic_primary_category": null,
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "GigabitEthernet0/0/3",
+            "cli_line": 11
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "uplink-trunk experimento",
+            "cli_line": 12
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 11
+          },
+          {
+            "dsm_path": "interface.mode",
+            "expected": "tagged",
+            "cli_line": 13
+          },
+          {
+            "dsm_path": "interface.untagged_vlan.vid",
+            "expected": 20,
+            "cli_line": 15
+          },
+          {
+            "dsm_path": "interface.tagged_vlans",
+            "expected": [
+              {
+                "name": "usuarios",
+                "vid": 10
+              },
+              {
+                "name": "experimento",
+                "vid": 20
+              },
+              {
+                "name": "voip",
+                "vid": 30
+              }
+            ],
+            "cli_line": 14
+          }
+        ],
+        "findings": null,
+        "error": null
+      }
+    ]
+  },
+  "summary": {
+    "final_verdict": "incorrect",
+    "final_outcome": "semantic_incorrect",
+    "semantic_failure_set": [
+      "omission",
+      "structural"
+    ],
+    "semantic_primary_category": "structural",
+    "pipeline_error": false,
+    "pipeline_error_type": null,
+    "majority_threshold": 2,
+    "judge_agreement_profile": {
+      "correct_votes": 1,
+      "incorrect_votes": 2
+    }
+  },
+  "telemetry": {
+    "translator_latency_ms": 4618,
+    "judges_latency_ms": {
+      "gpt-5-mini": 28404,
+      "claude-haiku-4-5": 220,
+      "gemini-2.5-flash-lite": 2027
+    },
+    "total_latency_ms": 35269,
+    "tokens": {
+      "translator": {
+        "prompt_tokens": 1369,
+        "completion_tokens": 121,
+        "total_tokens": 1490
+      },
+      "judges": {
+        "gpt-5-mini": {
+          "prompt_tokens": 1628,
+          "completion_tokens": 2321,
+          "total_tokens": 3949
+        },
+        "gemini-2.5-flash-lite": {
+          "prompt_tokens": 1771,
+          "completion_tokens": 349,
+          "total_tokens": 2120
+        }
+      },
+      "total_tokens": 7559
+    },
+    "retries": null
+  },
+  "artifacts": null
+}

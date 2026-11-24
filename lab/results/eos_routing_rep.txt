@@ -1,0 +1,206 @@
+### NEXUS (vizinho)
+configure terminal
+Enter configuration commands, one per line. End with CNTL/Z.
+nxos01(config)# feature interface-vlan
+nxos01(config)# vlan 400
+nxos01(config-vlan)# interface Ethernet1/1
+nxos01(config-if)# switchport access vlan 400
+nxos01(config-if)# no shutdown
+nxos01(config-if)# interface Vlan400
+nxos01(config-if)# ip address 192.168.40.2/24
+nxos01(config-if)# ipv6 address 2001:db8:400::2/64
+nxos01(config-if)# no shutdown
+nxos01(config-if)# end
+nxos01# 
+### ARISTA CONFIG
+
+### SEM ip routing
+> show running-config all | include ^no ip routing|^ip routing|ipv6 unicast-routing
+no ip routing
+no ipv6 unicast-routing
+                                                                        Address
+Interface       IP Address          Status      Protocol         MTU    Owner  
+--------------- ------------------- ----------- ------------- --------- -------
+Management0     172.20.20.3/24      up          up              1500           
+Vlan400         192.168.40.1/24     up          up              1500           
+
+Interface  Status   MTU   IPv6 Address                  Addr State  Addr Source
+---------- ------- ----- ----------------------------- ------------ -----------
+Ma0        up      1500   fe80::21c:73ff:fed3:1c24/64   up          link local 
+                          3fff:172:20:20::3/64          up          config     
+Vl400      up      1500   fe80::21c:73ff:fed3:1c25/64   up          link local 
+                          2001:db8:400::1/64            up          config     
+
+PING 192.168.40.2 (192.168.40.2) 72(100) bytes of data.
+
+--- 192.168.40.2 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 20ms
+
+PING 2001:db8:400::2(2001:db8:400::2) 52 data bytes
+60 bytes from 2001:db8:400::2: icmp_seq=1 ttl=64 time=4.51 ms
+60 bytes from 2001:db8:400::2: icmp_seq=2 ttl=64 time=1.84 ms
+60 bytes from 2001:db8:400::2: icmp_seq=3 ttl=64 time=1.84 ms
+
+--- 2001:db8:400::2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 9ms
+rtt min/avg/max/mdev = 1.836/2.730/4.514/1.261 ms, ipg/ewma 4.502/3.887 ms
+
+VRF: default
+Source Codes:
+       C - connected, S - static, K - kernel,
+       O - OSPF, O IA - OSPF inter area, O E1 - OSPF external type 1,
+       O E2 - OSPF external type 2, O N1 - OSPF NSSA external type 1,
+       O N2 - OSPF NSSA external type2, O3 - OSPFv3,
+       O3 IA - OSPFv3 inter area, O3 E1 - OSPFv3 external type 1,
+       O3 E2 - OSPFv3 external type 2,
+       O3 N1 - OSPFv3 NSSA external type 1,
+       O3 N2 - OSPFv3 NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+ C        172.20.20.0/24
+           directly connected, Management0
+ C        192.168.40.0/24
+           directly connected, Vlan400
+
+! IP routing not enabled
+
+VRF: default
+Displaying 2 of 8 IPv6 routing table entries
+Source Codes:
+       C - connected, S - static, K - kernel, O3 - OSPFv3,
+       O3 IA - OSPFv3 inter area, O3 E1 - OSPFv3 external type 1,
+       O3 E2 - OSPFv3 external type 2,
+       O3 N1 - OSPFv3 NSSA external type 1
+       O3 N2 - OSPFv3 NSSA external type2, B - Other BGP Routes,
+       A B - BGP Aggregate, R - RIP,
+       I L1 - IS-IS level 1, I L2 - IS-IS level 2, DH - DHCP,
+       NG - Nexthop Group Static Route, M - Martian,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+ C        2001:db8:400::/64 [0/0]
+           via Vlan400, directly connected
+ C        3fff:172:20:20::/64 [0/0]
+           via Management0, directly connected
+
+
+> show ipv6 route connected
+! IPv6 routing not enabled at line 7
+
+### SEM ip routing (repeticao 2, apos 15 s)
+PING 192.168.40.2 (192.168.40.2) 72(100) bytes of data.
+80 bytes from 192.168.40.2: icmp_seq=1 ttl=255 time=2.17 ms
+80 bytes from 192.168.40.2: icmp_seq=2 ttl=255 time=1.61 ms
+80 bytes from 192.168.40.2: icmp_seq=3 ttl=255 time=1.68 ms
+80 bytes from 192.168.40.2: icmp_seq=4 ttl=255 time=1.61 ms
+80 bytes from 192.168.40.2: icmp_seq=5 ttl=255 time=1.78 ms
+
+--- 192.168.40.2 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 8ms
+rtt min/avg/max/mdev = 1.609/1.769/2.165/0.207 ms, ipg/ewma 2.062/1.963 ms
+Address         Age (sec)  Hardware Addr   Interface
+192.168.40.2      0:00:17  0c32.8e00.1b08  Vlan400, Ethernet1
+172.20.20.1       0:03:00  b624.8ff1.e41f  Management0
+Address         Age (sec)  Hardware Addr   Interface
+192.168.40.2      0:00:17  0c32.8e00.1b08  Vlan400, Ethernet1
+172.20.20.1       0:03:00  b624.8ff1.e41f  Management0
+
+### SEM ip routing (repeticao 3, apos 30 s)
+PING 192.168.40.2 (192.168.40.2) 72(100) bytes of data.
+80 bytes from 192.168.40.2: icmp_seq=1 ttl=255 time=1.87 ms
+80 bytes from 192.168.40.2: icmp_seq=2 ttl=255 time=1.63 ms
+80 bytes from 192.168.40.2: icmp_seq=3 ttl=255 time=1.97 ms
+80 bytes from 192.168.40.2: icmp_seq=4 ttl=255 time=1.66 ms
+80 bytes from 192.168.40.2: icmp_seq=5 ttl=255 time=2.00 ms
+
+--- 192.168.40.2 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 8ms
+rtt min/avg/max/mdev = 1.631/1.825/1.998/0.153 ms, ipg/ewma 2.010/1.853 ms
+
+### COM ip routing
+> show running-config all | include ^no ip routing|^ip routing|ipv6 unicast-routing
+ip routing
+ipv6 unicast-routing
+                                                                        Address
+Interface       IP Address          Status      Protocol         MTU    Owner  
+--------------- ------------------- ----------- ------------- --------- -------
+Management0     172.20.20.3/24      up          up              1500           
+Vlan400         192.168.40.1/24     up          up              1500           
+
+Interface  Status   MTU   IPv6 Address                  Addr State  Addr Source
+---------- ------- ----- ----------------------------- ------------ -----------
+Ma0        up      1500   fe80::21c:73ff:fed3:1c24/64   up          link local 
+                          3fff:172:20:20::3/64          up          config     
+Vl400      up      1500   fe80::21c:73ff:fed3:1c25/64   up          link local 
+                          2001:db8:400::1/64            up          config     
+
+PING 192.168.40.2 (192.168.40.2) 72(100) bytes of data.
+80 bytes from 192.168.40.2: icmp_seq=1 ttl=255 time=1.97 ms
+80 bytes from 192.168.40.2: icmp_seq=2 ttl=255 time=1.72 ms
+80 bytes from 192.168.40.2: icmp_seq=3 ttl=255 time=1.72 ms
+
+--- 192.168.40.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 4ms
+rtt min/avg/max/mdev = 1.720/1.803/1.966/0.115 ms, ipg/ewma 2.029/1.908 ms
+PING 2001:db8:400::2(2001:db8:400::2) 52 data bytes
+60 bytes from 2001:db8:400::2: icmp_seq=1 ttl=64 time=2.23 ms
+60 bytes from 2001:db8:400::2: icmp_seq=2 ttl=64 time=2.16 ms
+60 bytes from 2001:db8:400::2: icmp_seq=3 ttl=64 time=1.97 ms
+
+--- 2001:db8:400::2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 5ms
+rtt min/avg/max/mdev = 1.971/2.118/2.227/0.108 ms, ipg/ewma 2.275/2.187 ms
+
+VRF: default
+Source Codes:
+       C - connected, S - static, K - kernel,
+       O - OSPF, O IA - OSPF inter area, O E1 - OSPF external type 1,
+       O E2 - OSPF external type 2, O N1 - OSPF NSSA external type 1,
+       O N2 - OSPF NSSA external type2, O3 - OSPFv3,
+       O3 IA - OSPFv3 inter area, O3 E1 - OSPFv3 external type 1,
+       O3 E2 - OSPFv3 external type 2,
+       O3 N1 - OSPFv3 NSSA external type 1,
+       O3 N2 - OSPFv3 NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+ C        172.20.20.0/24
+           directly connected, Management0
+ C        192.168.40.0/24
+           directly connected, Vlan400
+
+
+VRF: default
+Displaying 2 of 8 IPv6 routing table entries
+Source Codes:
+       C - connected, S - static, K - kernel, O3 - OSPFv3,
+       O3 IA - OSPFv3 inter area, O3 E1 - OSPFv3 external type 1,
+       O3 E2 - OSPFv3 external type 2,
+       O3 N1 - OSPFv3 NSSA external type 1
+       O3 N2 - OSPFv3 NSSA external type2, B - Other BGP Routes,
+       A B - BGP Aggregate, R - RIP,
+       I L1 - IS-IS level 1, I L2 - IS-IS level 2, DH - DHCP,
+       NG - Nexthop Group Static Route, M - Martian,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+ C        2001:db8:400::/64 [0/0]
+           via Vlan400, directly connected
+ C        3fff:172:20:20::/64 [0/0]
+           via Management0, directly connected
+

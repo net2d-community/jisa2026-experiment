@@ -1,0 +1,54 @@
+{
+  "device": {
+    "manufacturer": "Arista",
+    "model": "vEOS-lab",
+    "platform": "EOS 4.34",
+    "name": "arista01"
+  },
+  "dsm": {
+    "interface": {
+      "name": "Ethernet2",
+      "description": "host-access experimento",
+      "mode": "access",
+      "enabled": true,
+      "untagged_vlan": {
+        "vid": 20,
+        "name": "experimento"
+      }
+    }
+  },
+  "translator": {
+    "role": "translator",
+    "provider": "xai",
+    "model": "grok-4-1-fast-reasoning",
+    "params": {
+      "temperature": 0.2
+    }
+  },
+  "judges": [
+    {
+      "role": "judge_openai",
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "params": {
+        "temperature": 0.0
+      }
+    },
+    {
+      "role": "judge_anthropic",
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5",
+      "params": {
+        "temperature": 0.0
+      }
+    },
+    {
+      "role": "judge_gemini",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash-lite",
+      "params": {
+        "temperature": 0.0
+      }
+    }
+  ]
+}

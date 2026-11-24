@@ -1,0 +1,73 @@
+% Gerado por analysis/08_correctness.py. Não editar à mão.
+\begin{table*}[!t]
+\centering
+\small
+\caption{Correctness by use case and planned H2 contrast (Layer~2 vs SVI). (a) Cloud campaign: end-to-end correctness (SI and TF refer to the jury view; runs lost to the exhausted API credit excluded) and contrasts with the two-proportion $z$-test. (b) On-premises campaign: jury over the cross-model executions and verifier over the unique translations; the jury contrast compares the mean per-translation approval share of the five cross-model judges (Welch $t$-test).}
+\label{tab:usecase_full}
+\begin{minipage}[t]{0.485\textwidth}
+\centering
+\textit{(a) Cloud campaign}\par\smallskip
+\setlength{\tabcolsep}{3pt}
+\adjustbox{max width=\linewidth}{
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{\textbf{LLM jury}} & \multicolumn{3}{c}{\textbf{Verifier}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\textbf{Use case} & \textbf{Rate} & \textbf{SI} & \textbf{TF} & \textbf{Strict} & \textbf{Recom.} & \textbf{Lenient} \\
+\midrule
+UC1 L2 access & 99.2\% & 1 & 0 & 57.6\% & 77.0\% & 86.3\% \\
+UC2 L2 trunk & 97.8\% & 3 & 0 & 71.4\% & 85.7\% & 94.3\% \\
+UC3 SVI IPv4 & 95.6\% & 6 & 0 & 45.7\% & 60.0\% & 94.3\% \\
+UC4 SVI IPv6 & 92.0\% & 1 & 10 & 35.7\% & 43.6\% & 92.9\% \\
+UC5 Dual-stack & 94.9\% & 1 & 6 & 37.6\% & 42.6\% & 92.9\% \\
+\bottomrule
+\end{tabular}
+}
+\par\medskip
+\setlength{\tabcolsep}{3pt}
+\adjustbox{max width=\linewidth}{
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Evaluator} & \textbf{$\hat{p}_{L2}$} & \textbf{$\hat{p}_{SVI}$} & \textbf{$\Delta$ p.p. (95\% CI)} & \textbf{$p$} \\
+\midrule
+Jury & 0.985 & 0.942 & $+$4.3 [$+$1.7, $+$7.0] & 0.005 \\
+Recommended & 0.814 & 0.487 & $+$32.7 [$+$26.1, $+$39.3] & $<$0.001 \\
+Lenient & 0.903 & 0.933 & $-$3.0 [$-$7.2, $+$1.2] & 0.145 \\
+Strict & 0.645 & 0.397 & $+$24.8 [$+$17.5, $+$32.2] & $<$0.001 \\
+\bottomrule
+\end{tabular}
+}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.485\textwidth}
+\centering
+\textit{(b) On-premises campaign}\par\smallskip
+\setlength{\tabcolsep}{3pt}
+\adjustbox{max width=\linewidth}{
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Use case} & \textbf{Jury} & \textbf{Strict} & \textbf{Recom.} & \textbf{Lenient} \\
+\midrule
+UC1 L2 access & 69.1\% & 38.3\% & 42.2\% & 42.8\% \\
+UC2 L2 trunk & 56.4\% & 22.8\% & 23.9\% & 23.9\% \\
+UC3 SVI IPv4 & 61.8\% & 19.4\% & 21.1\% & 35.0\% \\
+UC4 SVI IPv6 & 64.2\% & 10.6\% & 12.2\% & 36.7\% \\
+UC5 Dual-stack & 64.3\% & 10.6\% & 13.9\% & 35.0\% \\
+\bottomrule
+\end{tabular}
+}
+\par\medskip
+\adjustbox{max width=\linewidth}{
+\begin{tabular}{lrrlr}
+\toprule
+\textbf{L2 vs SVI} & \textbf{$\hat{p}_{L2}$} & \textbf{$\hat{p}_{SVI}$} & \textbf{$\Delta$ p.p. (95\% CI)} & \textbf{$p$} \\
+\midrule
+Jury (per translation) & 0.628 & 0.634 & $-$0.7 [$-$5.2, $+$3.9] & 0.775 \\
+Recommended & 0.331 & 0.157 & $+$17.3 [$+$11.6, $+$23.1] & $<$0.001 \\
+Lenient & 0.333 & 0.356 & $-$2.2 [$-$8.5, $+$4.1] & 0.493 \\
+Strict & 0.306 & 0.135 & $+$17.0 [$+$11.5, $+$22.6] & $<$0.001 \\
+\bottomrule
+\end{tabular}
+}
+\end{minipage}
+\end{table*}

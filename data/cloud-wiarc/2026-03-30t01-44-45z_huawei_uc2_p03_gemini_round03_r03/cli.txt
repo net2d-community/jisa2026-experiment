@@ -1,0 +1,13 @@
+vlan batch 10 20 30
+vlan 10
+description usuarios
+vlan 20
+description experimento
+vlan 30
+description voip
+interface GigabitEthernet0/0/3
+description uplink-trunk experimento
+port link-type trunk
+port trunk pvid vlan 20
+port trunk allow-pass vlan 10 20 30
+undo shutdown

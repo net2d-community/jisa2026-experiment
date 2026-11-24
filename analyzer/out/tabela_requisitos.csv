@@ -1,0 +1,122 @@
+cenario,plataforma,requisito,campo_dsm,tipo,valor_esperado,contexto,origem,sintaxe_aceita,categoria_se_ausente
+arista_uc1,arista,vlan20.exists,interface.untagged_vlan.vid,vlan_exists,20,global,dsm,vlan {vid} | vlan <lista contendo {vid}>,omissão
+arista_uc1,arista,vlan20.name,interface.untagged_vlan.name,vlan_name,experimento,vlan 20,dsm,name {name}  (no contexto vlan {vid}),omissão
+arista_uc1,arista,if.exists,interface.name,if_exists,Ethernet2,global,dsm,interface {ifname},omissão
+arista_uc1,arista,if.description,interface.description,if_desc,host-access experimento,interface Ethernet2,dsm,description {text},omissão
+arista_uc1,arista,if.enabled,interface.enabled,if_enabled,true,interface Ethernet2,dsm,no shutdown  (enabled=true) | shutdown  (enabled=false),omissão
+arista_uc1,arista,if.mode,interface.mode,if_mode,access,interface Ethernet2,dsm,switchport mode access | switchport mode trunk  (mode=tagged),omissão
+arista_uc1,arista,if.untagged_vlan,interface.untagged_vlan.vid,if_access_vlan,20,interface Ethernet2,dsm,switchport access vlan {vid},omissão
+arista_uc2,arista,vlan10.exists,interface.tagged_vlans[0].vid,vlan_exists,10,global,dsm,vlan {vid} | vlan <lista contendo {vid}>,omissão
+arista_uc2,arista,vlan10.name,interface.tagged_vlans[0].name,vlan_name,usuarios,vlan 10,dsm,name {name}  (no contexto vlan {vid}),omissão
+arista_uc2,arista,vlan20.exists,interface.untagged_vlan.vid,vlan_exists,20,global,dsm,vlan {vid} | vlan <lista contendo {vid}>,omissão
+arista_uc2,arista,vlan20.name,interface.untagged_vlan.name,vlan_name,experimento,vlan 20,dsm,name {name}  (no contexto vlan {vid}),omissão
+arista_uc2,arista,vlan30.exists,interface.tagged_vlans[2].vid,vlan_exists,30,global,dsm,vlan {vid} | vlan <lista contendo {vid}>,omissão
+arista_uc2,arista,vlan30.name,interface.tagged_vlans[2].name,vlan_name,voip,vlan 30,dsm,name {name}  (no contexto vlan {vid}),omissão
+arista_uc2,arista,if.exists,interface.name,if_exists,Ethernet3,global,dsm,interface {ifname},omissão
+arista_uc2,arista,if.description,interface.description,if_desc,uplink-trunk experimento,interface Ethernet3,dsm,description {text},omissão
+arista_uc2,arista,if.enabled,interface.enabled,if_enabled,true,interface Ethernet3,dsm,no shutdown  (enabled=true) | shutdown  (enabled=false),omissão
+arista_uc2,arista,if.mode,interface.mode,if_mode,tagged,interface Ethernet3,dsm,switchport mode access | switchport mode trunk  (mode=tagged),omissão
+arista_uc2,arista,if.untagged_vlan,interface.untagged_vlan.vid,if_native_vlan,20,interface Ethernet3,dsm,switchport trunk native vlan {vid},omissão
+arista_uc2,arista,if.tagged_vlans,interface.tagged_vlans,if_allowed,"[10, 20, 30]",interface Ethernet3,dsm,switchport trunk allowed vlan [add] {lista},omissão
+arista_uc3,arista,vlan200.exists,interface.vlan.vid,vlan_exists,200,global,dsm,vlan {vid} | vlan <lista contendo {vid}>,omissão
+arista_uc3,arista,vlan200.name,interface.vlan.name,vlan_name,usuarios,vlan 200,dsm,name {name}  (no contexto vlan {vid}),omissão
+arista_uc3,arista,if.exists,interface.name,if_exists,Vlan200,global,dsm,interface {ifname},omissão
+arista_uc3,arista,if.description,interface.description,if_desc,svi-usuarios experimento,interface Vlan200,dsm,description {text},omissão
+arista_uc3,arista,if.enabled,interface.enabled,if_enabled,true,interface Vlan200,dsm,no shutdown  (enabled=true) | shutdown  (enabled=false),omissão
+arista_uc3,arista,if.ipv4,interface.ipv4,if_ipv4,"[""192.168.20.1"", 24]",interface Vlan200,dsm,ip address {a}/{p} | ip address {a} {mask},omissão
+arista_uc4,arista,vlan300.exists,interface.vlan.vid,vlan_exists,300,global,dsm,vlan {vid} | vlan <lista contendo {vid}>,omissão
+arista_uc4,arista,vlan300.name,interface.vlan.name,vlan_name,ipv6-users,vlan 300,dsm,name {name}  (no contexto vlan {vid}),omissão
+arista_uc4,arista,if.exists,interface.name,if_exists,Vlan300,global,dsm,interface {ifname},omissão
+arista_uc4,arista,if.description,interface.description,if_desc,svi-ipv6 experimento,interface Vlan300,dsm,description {text},omissão
+arista_uc4,arista,if.enabled,interface.enabled,if_enabled,true,interface Vlan300,dsm,no shutdown  (enabled=true) | shutdown  (enabled=false),omissão
+arista_uc4,arista,if.ipv6,interface.ipv6,if_ipv6,"[""2001:db8:300::1"", 64]",interface Vlan300,dsm,ipv6 address {a}/{p},omissão
+arista_uc5,arista,vlan400.exists,interface.vlan.vid,vlan_exists,400,global,dsm,vlan {vid} | vlan <lista contendo {vid}>,omissão
+arista_uc5,arista,vlan400.name,interface.vlan.name,vlan_name,dualstack-users,vlan 400,dsm,name {name}  (no contexto vlan {vid}),omissão
+arista_uc5,arista,if.exists,interface.name,if_exists,Vlan400,global,dsm,interface {ifname},omissão
+arista_uc5,arista,if.description,interface.description,if_desc,svi-dualstack experimento,interface Vlan400,dsm,description {text},omissão
+arista_uc5,arista,if.enabled,interface.enabled,if_enabled,true,interface Vlan400,dsm,no shutdown  (enabled=true) | shutdown  (enabled=false),omissão
+arista_uc5,arista,if.ipv4,interface.ipv4,if_ipv4,"[""192.168.40.1"", 24]",interface Vlan400,dsm,ip address {a}/{p} | ip address {a} {mask},omissão
+arista_uc5,arista,if.ipv6,interface.ipv6,if_ipv6,"[""2001:db8:400::1"", 64]",interface Vlan400,dsm,ipv6 address {a}/{p},omissão
+cisco_uc1,cisco,vlan20.exists,interface.untagged_vlan.vid,vlan_exists,20,global,dsm,vlan {vid} | vlan <lista contendo {vid}>,omissão
+cisco_uc1,cisco,vlan20.name,interface.untagged_vlan.name,vlan_name,experimento,vlan 20,dsm,name {name}  (no contexto vlan {vid}),omissão
+cisco_uc1,cisco,if.exists,interface.name,if_exists,Ethernet1/2,global,dsm,interface {ifname},omissão
+cisco_uc1,cisco,if.description,interface.description,if_desc,host-access experimento,interface Ethernet1/2,dsm,description {text},omissão
+cisco_uc1,cisco,if.enabled,interface.enabled,if_enabled,true,interface Ethernet1/2,dsm,no shutdown  (enabled=true) | shutdown  (enabled=false),omissão
+cisco_uc1,cisco,if.mode,interface.mode,if_mode,access,interface Ethernet1/2,dsm,switchport mode access | switchport mode trunk  (mode=tagged),omissão
+cisco_uc1,cisco,if.untagged_vlan,interface.untagged_vlan.vid,if_access_vlan,20,interface Ethernet1/2,dsm,switchport access vlan {vid},omissão
+cisco_uc2,cisco,vlan10.exists,interface.tagged_vlans[0].vid,vlan_exists,10,global,dsm,vlan {vid} | vlan <lista contendo {vid}>,omissão
+cisco_uc2,cisco,vlan10.name,interface.tagged_vlans[0].name,vlan_name,usuarios,vlan 10,dsm,name {name}  (no contexto vlan {vid}),omissão
+cisco_uc2,cisco,vlan20.exists,interface.untagged_vlan.vid,vlan_exists,20,global,dsm,vlan {vid} | vlan <lista contendo {vid}>,omissão
+cisco_uc2,cisco,vlan20.name,interface.untagged_vlan.name,vlan_name,experimento,vlan 20,dsm,name {name}  (no contexto vlan {vid}),omissão
+cisco_uc2,cisco,vlan30.exists,interface.tagged_vlans[2].vid,vlan_exists,30,global,dsm,vlan {vid} | vlan <lista contendo {vid}>,omissão
+cisco_uc2,cisco,vlan30.name,interface.tagged_vlans[2].name,vlan_name,voip,vlan 30,dsm,name {name}  (no contexto vlan {vid}),omissão
+cisco_uc2,cisco,if.exists,interface.name,if_exists,Ethernet1/3,global,dsm,interface {ifname},omissão
+cisco_uc2,cisco,if.description,interface.description,if_desc,uplink-trunk experimento,interface Ethernet1/3,dsm,description {text},omissão
+cisco_uc2,cisco,if.enabled,interface.enabled,if_enabled,true,interface Ethernet1/3,dsm,no shutdown  (enabled=true) | shutdown  (enabled=false),omissão
+cisco_uc2,cisco,if.mode,interface.mode,if_mode,tagged,interface Ethernet1/3,dsm,switchport mode access | switchport mode trunk  (mode=tagged),omissão
+cisco_uc2,cisco,if.untagged_vlan,interface.untagged_vlan.vid,if_native_vlan,20,interface Ethernet1/3,dsm,switchport trunk native vlan {vid},omissão
+cisco_uc2,cisco,if.tagged_vlans,interface.tagged_vlans,if_allowed,"[10, 20, 30]",interface Ethernet1/3,dsm,switchport trunk allowed vlan [add] {lista},omissão
+cisco_uc3,cisco,vlan200.exists,interface.vlan.vid,vlan_exists,200,global,dsm,vlan {vid} | vlan <lista contendo {vid}>,omissão
+cisco_uc3,cisco,vlan200.name,interface.vlan.name,vlan_name,usuarios,vlan 200,dsm,name {name}  (no contexto vlan {vid}),omissão
+cisco_uc3,cisco,if.exists,interface.name,if_exists,Vlan200,global,dsm,interface {ifname},omissão
+cisco_uc3,cisco,if.description,interface.description,if_desc,svi-usuarios experimento,interface Vlan200,dsm,description {text},omissão
+cisco_uc3,cisco,if.enabled,interface.enabled,if_enabled,true,interface Vlan200,dsm,no shutdown  (enabled=true) | shutdown  (enabled=false),omissão
+cisco_uc3,cisco,if.ipv4,interface.ipv4,if_ipv4,"[""192.168.200.1"", 24]",interface Vlan200,dsm,ip address {a}/{p} | ip address {a} {mask},omissão
+cisco_uc3,cisco,prereq.feature_interface_vlan,(plataforma),prereq_nxos_feature_ifvlan,true,global,prereq,feature interface-vlan,estrutural (só strict)
+cisco_uc4,cisco,vlan300.exists,interface.vlan.vid,vlan_exists,300,global,dsm,vlan {vid} | vlan <lista contendo {vid}>,omissão
+cisco_uc4,cisco,vlan300.name,interface.vlan.name,vlan_name,ipv6-users,vlan 300,dsm,name {name}  (no contexto vlan {vid}),omissão
+cisco_uc4,cisco,if.exists,interface.name,if_exists,Vlan300,global,dsm,interface {ifname},omissão
+cisco_uc4,cisco,if.description,interface.description,if_desc,svi-ipv6 experimento,interface Vlan300,dsm,description {text},omissão
+cisco_uc4,cisco,if.enabled,interface.enabled,if_enabled,true,interface Vlan300,dsm,no shutdown  (enabled=true) | shutdown  (enabled=false),omissão
+cisco_uc4,cisco,if.ipv6,interface.ipv6,if_ipv6,"[""2001:db8:300::1"", 64]",interface Vlan300,dsm,ipv6 address {a}/{p},omissão
+cisco_uc4,cisco,prereq.feature_interface_vlan,(plataforma),prereq_nxos_feature_ifvlan,true,global,prereq,feature interface-vlan,estrutural (só strict)
+cisco_uc5,cisco,vlan400.exists,interface.vlan.vid,vlan_exists,400,global,dsm,vlan {vid} | vlan <lista contendo {vid}>,omissão
+cisco_uc5,cisco,vlan400.name,interface.vlan.name,vlan_name,dualstack-users,vlan 400,dsm,name {name}  (no contexto vlan {vid}),omissão
+cisco_uc5,cisco,if.exists,interface.name,if_exists,Vlan400,global,dsm,interface {ifname},omissão
+cisco_uc5,cisco,if.description,interface.description,if_desc,svi-dualstack experimento,interface Vlan400,dsm,description {text},omissão
+cisco_uc5,cisco,if.enabled,interface.enabled,if_enabled,true,interface Vlan400,dsm,no shutdown  (enabled=true) | shutdown  (enabled=false),omissão
+cisco_uc5,cisco,if.ipv4,interface.ipv4,if_ipv4,"[""192.168.40.1"", 24]",interface Vlan400,dsm,ip address {a}/{p} | ip address {a} {mask},omissão
+cisco_uc5,cisco,if.ipv6,interface.ipv6,if_ipv6,"[""2001:db8:400::1"", 64]",interface Vlan400,dsm,ipv6 address {a}/{p},omissão
+cisco_uc5,cisco,prereq.feature_interface_vlan,(plataforma),prereq_nxos_feature_ifvlan,true,global,prereq,feature interface-vlan,estrutural (só strict)
+huawei_uc1,huawei,vlan20.exists,interface.untagged_vlan.vid,vlan_exists,20,global,dsm,vlan {vid} | vlan batch <lista contendo {vid}>,omissão
+huawei_uc1,huawei,vlan20.name,interface.untagged_vlan.name,vlan_name,experimento,vlan 20,dsm,name {name}  (no contexto vlan {vid}) | [lenient] description {name}  (no contexto vlan {vid}),omissão
+huawei_uc1,huawei,if.exists,interface.name,if_exists,GigabitEthernet0/0/2,global,dsm,interface {ifname},omissão
+huawei_uc1,huawei,if.description,interface.description,if_desc,host-access experimento,interface GigabitEthernet0/0/2,dsm,description {text},omissão
+huawei_uc1,huawei,if.enabled,interface.enabled,if_enabled,true,interface GigabitEthernet0/0/2,dsm,undo shutdown  (enabled=true) | shutdown  (enabled=false),omissão
+huawei_uc1,huawei,if.mode,interface.mode,if_mode,access,interface GigabitEthernet0/0/2,dsm,port link-type access | port link-type trunk  (mode=tagged),omissão
+huawei_uc1,huawei,if.untagged_vlan,interface.untagged_vlan.vid,if_access_vlan,20,interface GigabitEthernet0/0/2,dsm,port default vlan {vid},omissão
+huawei_uc2,huawei,vlan10.exists,interface.tagged_vlans[0].vid,vlan_exists,10,global,dsm,vlan {vid} | vlan batch <lista contendo {vid}>,omissão
+huawei_uc2,huawei,vlan10.name,interface.tagged_vlans[0].name,vlan_name,usuarios,vlan 10,dsm,name {name}  (no contexto vlan {vid}) | [lenient] description {name}  (no contexto vlan {vid}),omissão
+huawei_uc2,huawei,vlan20.exists,interface.untagged_vlan.vid,vlan_exists,20,global,dsm,vlan {vid} | vlan batch <lista contendo {vid}>,omissão
+huawei_uc2,huawei,vlan20.name,interface.untagged_vlan.name,vlan_name,experimento,vlan 20,dsm,name {name}  (no contexto vlan {vid}) | [lenient] description {name}  (no contexto vlan {vid}),omissão
+huawei_uc2,huawei,vlan30.exists,interface.tagged_vlans[2].vid,vlan_exists,30,global,dsm,vlan {vid} | vlan batch <lista contendo {vid}>,omissão
+huawei_uc2,huawei,vlan30.name,interface.tagged_vlans[2].name,vlan_name,voip,vlan 30,dsm,name {name}  (no contexto vlan {vid}) | [lenient] description {name}  (no contexto vlan {vid}),omissão
+huawei_uc2,huawei,if.exists,interface.name,if_exists,GigabitEthernet0/0/3,global,dsm,interface {ifname},omissão
+huawei_uc2,huawei,if.description,interface.description,if_desc,uplink-trunk experimento,interface GigabitEthernet0/0/3,dsm,description {text},omissão
+huawei_uc2,huawei,if.enabled,interface.enabled,if_enabled,true,interface GigabitEthernet0/0/3,dsm,undo shutdown  (enabled=true) | shutdown  (enabled=false),omissão
+huawei_uc2,huawei,if.mode,interface.mode,if_mode,tagged,interface GigabitEthernet0/0/3,dsm,port link-type access | port link-type trunk  (mode=tagged),omissão
+huawei_uc2,huawei,if.untagged_vlan,interface.untagged_vlan.vid,if_native_vlan,20,interface GigabitEthernet0/0/3,dsm,port trunk pvid vlan {vid},omissão
+huawei_uc2,huawei,if.tagged_vlans,interface.tagged_vlans,if_allowed,"[10, 20, 30]",interface GigabitEthernet0/0/3,dsm,port trunk allow-pass vlan {lista}  (ex.: 10 20 30 | 10 to 30),omissão
+huawei_uc3,huawei,vlan200.exists,interface.vlan.vid,vlan_exists,200,global,dsm,vlan {vid} | vlan batch <lista contendo {vid}>,omissão
+huawei_uc3,huawei,vlan200.name,interface.vlan.name,vlan_name,usuarios,vlan 200,dsm,name {name}  (no contexto vlan {vid}) | [lenient] description {name}  (no contexto vlan {vid}),omissão
+huawei_uc3,huawei,if.exists,interface.name,if_exists,Vlanif200,global,dsm,interface {ifname},omissão
+huawei_uc3,huawei,if.description,interface.description,if_desc,svi-usuarios experimento,interface Vlanif200,dsm,description {text},omissão
+huawei_uc3,huawei,if.enabled,interface.enabled,if_enabled,true,interface Vlanif200,dsm,undo shutdown  (enabled=true) | shutdown  (enabled=false),omissão
+huawei_uc3,huawei,if.ipv4,interface.ipv4,if_ipv4,"[""192.168.20.1"", 24]",interface Vlanif200,dsm,ip address {a} {mask} | ip address {a} {p},omissão
+huawei_uc4,huawei,vlan300.exists,interface.vlan.vid,vlan_exists,300,global,dsm,vlan {vid} | vlan batch <lista contendo {vid}>,omissão
+huawei_uc4,huawei,vlan300.name,interface.vlan.name,vlan_name,ipv6-users,vlan 300,dsm,name {name}  (no contexto vlan {vid}) | [lenient] description {name}  (no contexto vlan {vid}),omissão
+huawei_uc4,huawei,if.exists,interface.name,if_exists,Vlanif300,global,dsm,interface {ifname},omissão
+huawei_uc4,huawei,if.description,interface.description,if_desc,svi-ipv6 experimento,interface Vlanif300,dsm,description {text},omissão
+huawei_uc4,huawei,if.enabled,interface.enabled,if_enabled,true,interface Vlanif300,dsm,undo shutdown  (enabled=true) | shutdown  (enabled=false),omissão
+huawei_uc4,huawei,if.ipv6,interface.ipv6,if_ipv6,"[""2001:db8:300::1"", 64]",interface Vlanif300,dsm,ipv6 address {a}/{p} | ipv6 address {a} {p},omissão
+huawei_uc4,huawei,prereq.ipv6_global,(plataforma),prereq_vrp_ipv6_global,true,global,prereq,ipv6  (system view),estrutural (só strict)
+huawei_uc4,huawei,prereq.ipv6_enable,(plataforma),prereq_vrp_ipv6_enable,true,interface Vlanif300,prereq,ipv6 enable  (interface view),estrutural (só strict)
+huawei_uc5,huawei,vlan400.exists,interface.vlan.vid,vlan_exists,400,global,dsm,vlan {vid} | vlan batch <lista contendo {vid}>,omissão
+huawei_uc5,huawei,vlan400.name,interface.vlan.name,vlan_name,dualstack-users,vlan 400,dsm,name {name}  (no contexto vlan {vid}) | [lenient] description {name}  (no contexto vlan {vid}),omissão
+huawei_uc5,huawei,if.exists,interface.name,if_exists,Vlanif400,global,dsm,interface {ifname},omissão
+huawei_uc5,huawei,if.description,interface.description,if_desc,svi-dualstack experimento,interface Vlanif400,dsm,description {text},omissão
+huawei_uc5,huawei,if.enabled,interface.enabled,if_enabled,true,interface Vlanif400,dsm,undo shutdown  (enabled=true) | shutdown  (enabled=false),omissão
+huawei_uc5,huawei,if.ipv4,interface.ipv4,if_ipv4,"[""192.168.40.1"", 24]",interface Vlanif400,dsm,ip address {a} {mask} | ip address {a} {p},omissão
+huawei_uc5,huawei,if.ipv6,interface.ipv6,if_ipv6,"[""2001:db8:400::1"", 64]",interface Vlanif400,dsm,ipv6 address {a}/{p} | ipv6 address {a} {p},omissão
+huawei_uc5,huawei,prereq.ipv6_global,(plataforma),prereq_vrp_ipv6_global,true,global,prereq,ipv6  (system view),estrutural (só strict)
+huawei_uc5,huawei,prereq.ipv6_enable,(plataforma),prereq_vrp_ipv6_enable,true,interface Vlanif400,prereq,ipv6 enable  (interface view),estrutural (só strict)

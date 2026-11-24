@@ -1,0 +1,160 @@
+### CLI
+interface Ethernet3
+description uplink-trunk experimento
+no shutdown
+switchport mode trunk
+switchport trunk native vlan 20
+switchport trunk allowed vlan add 10,20,30 tagged
+vlan 10 name usuarios
+vlan 20 name experimento
+vlan 30 name voip
+### APPLY
+configure terminal
+arista01(config)#interface Ethernet3
+arista01(config-if-Et3)#description uplink-trunk experimento
+arista01(config-if-Et3)#no shutdown
+arista01(config-if-Et3)#switchport mode trunk
+arista01(config-if-Et3)#switchport trunk native vlan 20
+! VLAN id 20 not found in current VLAN configuration
+arista01(config-if-Et3)#switchport trunk allowed vlan add 10,20,30 tagged
+% Invalid input
+arista01(config-if-Et3)#vlan 10 name usuarios
+% Invalid input
+arista01(config-if-Et3)#vlan 20 name experimento
+% Invalid input
+arista01(config-if-Et3)#vlan 30 name voip
+% Invalid input
+arista01(config-if-Et3)#end
+arista01#
+### STATE
+{
+ "vlan20.exists": false,
+ "vlan20.name": false,
+ "vlan10.exists": false,
+ "vlan10.name": false,
+ "vlan30.exists": false,
+ "vlan30.name": false,
+ "if.exists": true,
+ "if.description": true,
+ "if.enabled": true,
+ "if.mode": true,
+ "if.untagged_vlan": true,
+ "if.tagged_vlans": false
+}
+### RAW
+{
+ "vlan20": {
+  "vlans": {},
+  "sourceDetail": "",
+  "errors": [
+   "VLAN 20 not found in current VLAN database"
+  ]
+ },
+ "vlan10": {
+  "vlans": {},
+  "sourceDetail": "",
+  "errors": [
+   "VLAN 10 not found in current VLAN database"
+  ]
+ },
+ "vlan30": {
+  "vlans": {},
+  "sourceDetail": "",
+  "errors": [
+   "VLAN 30 not found in current VLAN database"
+  ]
+ },
+ "if": {
+  "interfaces": {
+   "Ethernet3": {
+    "name": "Ethernet3",
+    "forwardingModel": "bridged",
+    "lineProtocolStatus": "up",
+    "interfaceStatus": "connected",
+    "hardware": "ethernet",
+    "interfaceAddress": [],
+    "physicalAddress": "aa:c1:ab:9d:ff:9b",
+    "burnedInAddress": "aa:c1:ab:9d:ff:9b",
+    "description": "uplink-trunk experimento",
+    "bandwidth": 1000000000,
+    "mtu": 9214,
+    "l3MtuConfigured": false,
+    "l2Mru": 0,
+    "lastStatusChangeTimestamp": 1795366290.4544573,
+    "interfaceStatistics": {
+     "updateInterval": 300.0,
+     "inBitsRate": 239.66949498928997,
+     "inPktsRate": 0.3257752969926541,
+     "outBitsRate": 91.93031843958137,
+     "outPktsRate": 0.03792512232100437
+    },
+    "interfaceCounters": {
+     "inOctets": 58991,
+     "inUcastPkts": 0,
+     "inMulticastPkts": 389,
+     "inBroadcastPkts": 0,
+     "inDiscards": 0,
+     "inTotalPkts": 389,
+     "outOctets": 78356,
+     "outUcastPkts": 1,
+     "outMulticastPkts": 286,
+     "outBroadcastPkts": 4,
+     "outDiscards": 0,
+     "outTotalPkts": 291,
+     "linkStatusChanges": 2,
+     "totalInErrors": 0,
+     "inputErrorsDetail": {
+      "runtFrames": 0,
+      "giantFrames": 0,
+      "fcsErrors": 0,
+      "alignmentErrors": 0,
+      "symbolErrors": 0,
+      "rxPause": 0
+     },
+     "totalOutErrors": 0,
+     "outputErrorsDetail": {
+      "collisions": 0,
+      "lateCollisions": 0,
+      "deferredTransmissions": 0,
+      "txPause": 0
+     },
+     "counterRefreshTime": 1795374169.1977963
+    },
+    "duplex": "duplexFull",
+    "autoNegotiate": "unknown",
+    "loopbackMode": "loopbackNone",
+    "lanes": 0
+   }
+  }
+ },
+ "sw": {
+  "enabled": true,
+  "switchportInfo": {
+   "mode": "trunk",
+   "phoneTrunk": false,
+   "macLearning": true,
+   "tpid": "0x8100",
+   "tpidStatus": true,
+   "priorityTaggedTxStatus": false,
+   "dot1qVlanTagRequired": false,
+   "dot1qVlanTagRequiredStatus": false,
+   "dot1qVlanTagDisallowed": false,
+   "isolated": false,
+   "accessVlanId": 1,
+   "accessVlanName": "default",
+   "trunkingNativeVlanId": 20,
+   "trunkingNativeVlanName": "inactive",
+   "trunkAllowedVlans": "ALL",
+   "dynamicAllowedVlans": {},
+   "dynamicBlockedVlans": {},
+   "staticTrunkGroups": [],
+   "dynamicTrunkGroups": [],
+   "sourceportFilterMode": "enabled",
+   "vlanForwardingMode": "allowedVlansOnly",
+   "phoneVlan": 0,
+   "phoneTrunkUntagged": false,
+   "mbvaEnabled": false
+  }
+ },
+ "allowed": "ALL"
+}

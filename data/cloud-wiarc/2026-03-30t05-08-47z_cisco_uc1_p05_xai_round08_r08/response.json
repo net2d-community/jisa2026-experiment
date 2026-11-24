@@ -1,0 +1,204 @@
+{
+  "schema_version": "2.0",
+  "run": {
+    "run_id": "2bb8f7e1-861b-4a2b-914a-c82f9a71a898",
+    "request_id": "2bb8f7e1-861b-4a2b-914a-c82f9a71a898",
+    "api_version": "v2",
+    "timestamp_start": "2026-03-30T05:08:47.766670Z",
+    "timestamp_end": "2026-03-30T05:09:24.204325Z",
+    "translator_model": "grok-4-1-fast-reasoning",
+    "judge_models": [
+      "gpt-5-mini",
+      "claude-haiku-4-5",
+      "gemini-2.5-flash-lite"
+    ]
+  },
+  "translation": {
+    "status": "success",
+    "cli_lines": [
+      "vlan 20",
+      "name experimento",
+      "interface Ethernet1/2",
+      "description host-access experimento",
+      "no shutdown",
+      "switchport",
+      "switchport mode access",
+      "switchport access vlan 20"
+    ],
+    "raw_text": "vlan 20\nname experimento\ninterface Ethernet1/2\ndescription host-access experimento\nno shutdown\nswitchport\nswitchport mode access\nswitchport access vlan 20",
+    "normalization_version": "v1",
+    "normalized_cli_lines": [
+      "vlan 20",
+      "name experimento",
+      "interface Ethernet1/2",
+      "description host-access experimento",
+      "no shutdown",
+      "switchport",
+      "switchport mode access",
+      "switchport access vlan 20"
+    ]
+  },
+  "judging": {
+    "total_judges": 3,
+    "favorable_votes": 2,
+    "votes": [
+      {
+        "judge_model": "gpt-5-mini",
+        "verdict": "correct",
+        "semantic_failure_set": [],
+        "semantic_primary_category": null,
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "Ethernet1/2",
+            "cli_line": 3
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "host-access experimento",
+            "cli_line": 4
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.mode",
+            "expected": "access",
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.untagged_vlan.vid",
+            "expected": 20,
+            "cli_line": 8
+          },
+          {
+            "dsm_path": "interface.untagged_vlan.name",
+            "expected": "experimento",
+            "cli_line": 2
+          },
+          {
+            "dsm_path": "interface.untagged_vlan.vid",
+            "expected": 20,
+            "cli_line": 1
+          }
+        ],
+        "findings": null,
+        "error": null
+      },
+      {
+        "judge_model": "claude-haiku-4-5",
+        "verdict": "incorrect",
+        "semantic_failure_set": [
+          "structural"
+        ],
+        "semantic_primary_category": "structural",
+        "evidence_map": null,
+        "findings": [
+          {
+            "type": "structural",
+            "dsm_path": "*",
+            "details": "Judge output invalid or evaluation failed: LLMResponseError: Provider returned HTTP 400: {\"error\":{\"code\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\",\"type\":\"invalid_request_error\",\"param\":null}}"
+          }
+        ],
+        "error": {
+          "type": "response_error",
+          "message": "Provider returned HTTP 400: {\"error\":{\"code\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\",\"type\":\"invalid_request_error\",\"param\":null}}",
+          "where": "judge:judge_anthropic",
+          "provider": "anthropic",
+          "model": "claude-haiku-4-5",
+          "details": {
+            "exception": "LLMResponseError"
+          }
+        }
+      },
+      {
+        "judge_model": "gemini-2.5-flash-lite",
+        "verdict": "correct",
+        "semantic_failure_set": [],
+        "semantic_primary_category": null,
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "Ethernet1/2",
+            "cli_line": 3
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "host-access experimento",
+            "cli_line": 4
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.mode",
+            "expected": "access",
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.untagged_vlan.vid",
+            "expected": 20,
+            "cli_line": 8
+          },
+          {
+            "dsm_path": "interface.untagged_vlan.name",
+            "expected": "experimento",
+            "cli_line": 2
+          }
+        ],
+        "findings": null,
+        "error": null
+      }
+    ]
+  },
+  "summary": {
+    "final_verdict": "correct",
+    "final_outcome": "correct",
+    "semantic_failure_set": [
+      "structural"
+    ],
+    "semantic_primary_category": "structural",
+    "pipeline_error": false,
+    "pipeline_error_type": null,
+    "majority_threshold": 2,
+    "judge_agreement_profile": {
+      "correct_votes": 2,
+      "incorrect_votes": 1
+    }
+  },
+  "telemetry": {
+    "translator_latency_ms": 7854,
+    "judges_latency_ms": {
+      "gpt-5-mini": 26523,
+      "claude-haiku-4-5": 267,
+      "gemini-2.5-flash-lite": 1794
+    },
+    "total_latency_ms": 36438,
+    "tokens": {
+      "translator": {
+        "prompt_tokens": 1368,
+        "completion_tokens": 45,
+        "total_tokens": 1413
+      },
+      "judges": {
+        "gpt-5-mini": {
+          "prompt_tokens": 1498,
+          "completion_tokens": 1765,
+          "total_tokens": 3263
+        },
+        "gemini-2.5-flash-lite": {
+          "prompt_tokens": 1611,
+          "completion_tokens": 274,
+          "total_tokens": 1885
+        }
+      },
+      "total_tokens": 6561
+    },
+    "retries": null
+  },
+  "artifacts": null
+}

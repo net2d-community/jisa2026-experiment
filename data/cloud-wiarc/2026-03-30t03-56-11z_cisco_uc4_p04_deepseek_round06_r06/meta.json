@@ -1,0 +1,12 @@
+{
+  "manifest_id": "run_wiarc2026",
+  "scenario_id": "cisco_uc4",
+  "profile_id": "p04_deepseek",
+  "repetition": 6,
+  "round": 6,
+  "run_name": "2026-03-30T03-56-11Z__cisco_uc4__p04_deepseek__round06__r06",
+  "started_at": "2026-03-30T03:56:11.146786+00:00",
+  "finished_at": "2026-03-30T03:56:33.813611+00:00",
+  "api_base_url": "http://127.0.0.1:8000",
+  "api_version": "v2"
+}

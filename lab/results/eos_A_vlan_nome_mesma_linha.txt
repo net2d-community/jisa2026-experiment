@@ -1,0 +1,12 @@
+### CONFIG
+
+> vlan 20 name experimento
+
+% Invalid input at line 2
+
+### EXTRA (porta na VLAN)
+
+### SHOW
+
+> show vlan id 20
+% VLAN 20 not found in current VLAN database at line 1

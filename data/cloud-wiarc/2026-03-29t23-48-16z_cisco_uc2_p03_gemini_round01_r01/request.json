@@ -1,0 +1,68 @@
+{
+  "device": {
+    "manufacturer": "Cisco",
+    "model": "Nexus 9000v",
+    "platform": "NX-OSv 9.3(14)",
+    "name": "nxos01"
+  },
+  "dsm": {
+    "interface": {
+      "name": "Ethernet1/3",
+      "description": "uplink-trunk experimento",
+      "mode": "tagged",
+      "enabled": true,
+      "untagged_vlan": {
+        "vid": 20,
+        "name": "experimento"
+      },
+      "tagged_vlans": [
+        {
+          "vid": 10,
+          "name": "usuarios"
+        },
+        {
+          "vid": 20,
+          "name": "experimento"
+        },
+        {
+          "vid": 30,
+          "name": "voip"
+        }
+      ]
+    }
+  },
+  "translator": {
+    "role": "translator",
+    "provider": "gemini",
+    "model": "gemini-2.5-pro",
+    "params": {
+      "temperature": 0.2
+    }
+  },
+  "judges": [
+    {
+      "role": "judge_openai",
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "params": {
+        "temperature": 0.0
+      }
+    },
+    {
+      "role": "judge_anthropic",
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5",
+      "params": {
+        "temperature": 0.0
+      }
+    },
+    {
+      "role": "judge_gemini",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash-lite",
+      "params": {
+        "temperature": 0.0
+      }
+    }
+  ]
+}

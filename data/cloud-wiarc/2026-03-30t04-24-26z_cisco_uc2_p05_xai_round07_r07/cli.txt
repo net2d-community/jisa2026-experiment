@@ -1,0 +1,13 @@
+vlan 10
+name usuarios
+vlan 20
+name experimento
+vlan 30
+name voip
+interface Ethernet1/3
+description "uplink-trunk experimento"
+no shutdown
+switchport
+switchport mode trunk
+switchport trunk native vlan 20
+switchport trunk allowed vlan 10,20,30

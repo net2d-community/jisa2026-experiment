@@ -1,0 +1,7 @@
+data/extracted/
+data/derived/
+__pycache__/
+*.pyc
+.venv/
+experiments/results/batch_dryrun_*
+lab/clab-jisa/

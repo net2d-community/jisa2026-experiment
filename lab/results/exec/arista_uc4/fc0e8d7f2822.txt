@@ -1,0 +1,104 @@
+### CLI
+vlan 300
+name ipv6-users
+!
+interface Vlan300
+description "svi-ipv6 experimento"
+no shutdown
+ipv6 address 2001:db8:300::1/64
+### APPLY
+configure terminal
+arista01(config)#vlan 300
+arista01(config-vlan-300)#name ipv6-users
+arista01(config-vlan-300)#!
+arista01(config-vlan-300)#interface Vlan300
+arista01(config-if-Vl300)#description "svi-ipv6 experimento"
+arista01(config-if-Vl300)#no shutdown
+arista01(config-if-Vl300)#ipv6 address 2001:db8:300::1/64
+arista01(config-if-Vl300)#end
+arista01#
+### STATE
+{
+ "vlan300.exists": true,
+ "vlan300.name": true,
+ "if.exists": true,
+ "if.description": false,
+ "if.enabled": true,
+ "if.ipv6": true
+}
+### RAW
+{
+ "vlan300": {
+  "vlans": {
+   "300": {
+    "name": "ipv6-users",
+    "dynamic": false,
+    "status": "active",
+    "interfaces": {
+     "Cpu": {
+      "privatePromoted": false,
+      "blocked": null
+     }
+    }
+   }
+  },
+  "sourceDetail": ""
+ },
+ "if": {
+  "interfaces": {
+   "Vlan300": {
+    "name": "Vlan300",
+    "forwardingModel": "routed",
+    "lineProtocolStatus": "lowerLayerDown",
+    "interfaceStatus": "notconnect",
+    "hardware": "vlan",
+    "interfaceAddress": [],
+    "physicalAddress": "00:1c:73:d3:1c:25",
+    "burnedInAddress": "00:1c:73:d3:1c:25",
+    "description": "\"svi-ipv6 experimento\"",
+    "bandwidth": 0,
+    "mtu": 1500,
+    "l3MtuConfigured": false,
+    "l2Mru": 0,
+    "lastStatusChangeTimestamp": 1795374437.839471
+   }
+  }
+ },
+ "ip6": {
+  "interfaces": {
+   "Vlan300": {
+    "name": "Vlan300",
+    "interfaceStatus": "notconnect",
+    "lineProtocolStatus": "lowerLayerDown",
+    "mtu": 1500,
+    "state": "stalled",
+    "addresses": [
+     {
+      "address": "2001:db8:300::1",
+      "subnet": "2001:db8:300::/64",
+      "active": false,
+      "leastpref": false,
+      "dadfailed": false
+     }
+    ],
+    "globalAddressesAreVirtual": false,
+    "multicastGroupAddresses": [],
+    "dadStatus": "unavailable",
+    "dadAttempts": -1,
+    "ndReachableTime": 30000,
+    "ndRetransmitInterval": 1000,
+    "ndCacheExpiryTime": 14400,
+    "enhancedDad": false,
+    "autoConfigStatus": "stateless",
+    "urpf": "disable",
+    "vrf": "default",
+    "addrSource": "manual",
+    "maxMssIngress": 0,
+    "maxMssEgress": 0,
+    "acceptUnsolicitedNa": false,
+    "urpfV4V6Mismatch": false,
+    "mtuConfigError": false
+   }
+  }
+ }
+}

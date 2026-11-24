@@ -1,0 +1,78 @@
+### CLI
+interface Vlan200
+description svix-usuarios experimento
+no shutdown
+ip address 192.168.20.1/24
+name usuarios
+### APPLY
+configure terminal
+arista01(config)#interface Vlan200
+arista01(config-if-Vl200)#description svix-usuarios experimento
+arista01(config-if-Vl200)#no shutdown
+arista01(config-if-Vl200)#ip address 192.168.20.1/24
+arista01(config-if-Vl200)#name usuarios
+% Invalid input
+arista01(config-if-Vl200)#end
+arista01#
+### STATE
+{
+ "vlan200.exists": false,
+ "vlan200.name": false,
+ "if.exists": true,
+ "if.description": false,
+ "if.enabled": true,
+ "if.ipv4": true
+}
+### RAW
+{
+ "vlan200": {
+  "vlans": {},
+  "sourceDetail": "",
+  "errors": [
+   "VLAN 200 not found in current VLAN database"
+  ]
+ },
+ "if": {
+  "interfaces": {
+   "Vlan200": {
+    "name": "Vlan200",
+    "forwardingModel": "routed",
+    "lineProtocolStatus": "lowerLayerDown",
+    "interfaceStatus": "notconnect",
+    "hardware": "vlan",
+    "interfaceAddress": [
+     {
+      "primaryIp": {
+       "address": "192.168.20.1",
+       "maskLen": 24
+      },
+      "secondaryIps": {},
+      "secondaryIpsOrderedList": [],
+      "virtualIp": {
+       "address": "0.0.0.0",
+       "maskLen": 0
+      },
+      "virtualSecondaryIps": {},
+      "virtualSecondaryIpsOrderedList": [],
+      "broadcastAddress": "255.255.255.255",
+      "dhcp": false
+     }
+    ],
+    "physicalAddress": "00:1c:73:d3:1c:25",
+    "burnedInAddress": "00:1c:73:d3:1c:25",
+    "description": "svix-usuarios experimento",
+    "bandwidth": 0,
+    "mtu": 1500,
+    "l3MtuConfigured": false,
+    "l2Mru": 0,
+    "lastStatusChangeTimestamp": 1795374307.1978712
+   }
+  }
+ },
+ "ip6": {
+  "interfaces": {},
+  "errors": [
+   "IPv6 not configured on Vlan200"
+  ]
+ }
+}

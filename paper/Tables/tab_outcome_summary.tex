@@ -1,0 +1,22 @@
+% Gerado por analysis/08_correctness.py. Não editar à mão.
+\begin{table}[!htp]
+\centering
+\small
+\caption{Execution outcomes under the LLM jury, after attributing pipeline failures to their origin (Section~\ref{sec:local_setup}). Judge faults with a valid majority keep their verdict and are counted in the correct or incorrect rows. Counts are executions; on-premises, a translation is counted once for each of the six judge combinations of its translator (Table~\ref{tab:local_translators} counts translator failures over unique translations).}
+\label{tab:outcome_summary}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Outcome} & \textbf{Cloud} & \textbf{On-premises} \\
+\midrule
+Correct & 655 & 3,460 \\
+Semantically incorrect & 12 & 1,862 \\
+Translator failure & 16 & 78 \\
+Excluded: no valid majority & 17 & 0 \\
+Excluded: infrastructure & 50 & 0 \\
+\midrule
+\quad\textit{Judge faults (verdict kept)} & 183 & 27 \\
+Total & 750 & 5,400 \\
+\bottomrule
+\end{tabular}
+\end{table}

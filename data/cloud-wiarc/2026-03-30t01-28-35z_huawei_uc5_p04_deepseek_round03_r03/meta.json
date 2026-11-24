@@ -1,0 +1,12 @@
+{
+  "manifest_id": "run_wiarc2026",
+  "scenario_id": "huawei_uc5",
+  "profile_id": "p04_deepseek",
+  "repetition": 3,
+  "round": 3,
+  "run_name": "2026-03-30T01-28-35Z__huawei_uc5__p04_deepseek__round03__r03",
+  "started_at": "2026-03-30T01:28:35.413000+00:00",
+  "finished_at": "2026-03-30T01:29:11.566557+00:00",
+  "api_base_url": "http://127.0.0.1:8000",
+  "api_version": "v2"
+}

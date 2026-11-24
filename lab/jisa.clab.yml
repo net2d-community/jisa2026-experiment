@@ -1,0 +1,14 @@
+name: jisa
+topology:
+  nodes:
+    nxos01:
+      kind: cisco_n9kv
+      image: vrnetlab/cisco_n9kv:9300-9.3.14
+    arista01:
+      kind: arista_ceos
+      image: ceos:4.34.9.2M
+  links:
+    # interfaces dos cenários: Ethernet1/2 e 1/3 no Nexus; eth2 e eth3 no Arista (o cEOS as mostra como Ethernet2 e Ethernet3)
+    - endpoints: ["nxos01:Ethernet1/1", "arista01:eth1"]
+    - endpoints: ["nxos01:Ethernet1/2", "arista01:eth2"]
+    - endpoints: ["nxos01:Ethernet1/3", "arista01:eth3"]

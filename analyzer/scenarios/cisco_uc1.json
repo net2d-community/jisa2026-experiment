@@ -1,0 +1,21 @@
+{
+  "device": {
+    "manufacturer": "Cisco",
+    "model": "Nexus 9000v",
+    "name": "nxos01",
+    "platform": "NX-OSv 9.3(14)"
+  },
+  "dsm": {
+    "interface": {
+      "description": "host-access experimento",
+      "enabled": true,
+      "mode": "access",
+      "name": "Ethernet1/2",
+      "untagged_vlan": {
+        "name": "experimento",
+        "vid": 20
+      }
+    }
+  },
+  "scenario_id": "cisco_uc1"
+}

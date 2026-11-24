@@ -1,0 +1,43 @@
+### CLI
+interface vlan 200
+description svu-usuarios experimento
+no shutdown
+ip address 192.168.200.1 255.255.255.0
+name usuarios
+### APPLY
+configure terminal
+Enter configuration commands, one per line. End with CNTL/Z.
+nxos01(config)# interface vlan 200
+                          ^
+Invalid interface format at '^' marker.
+nxos01(config)# description svu-usuarios experimento
+                  ^
+% Invalid command at '^' marker.
+nxos01(config)# no shutdown
+                    ^
+% Invalid command at '^' marker.
+nxos01(config)# ip address 192.168.200.1 255.255.255.0
+                     ^
+% Invalid command at '^' marker.
+nxos01(config)# name usuarios
+                 ^
+% Invalid command at '^' marker.
+nxos01(config)# end
+nxos01# 
+### STATE
+{
+ "vlan200.exists": false,
+ "vlan200.name": false,
+ "if.exists": false,
+ "if.description": false,
+ "if.enabled": false,
+ "if.ipv4": false
+}
+### RAW
+{
+ "vlan200": null,
+ "if": null,
+ "if_run": "show running-config interface Vlan200\r\r\n                                      ^\r\nInvalid interface format at '^' marker.\r\n\rnxos01# ",
+ "ip4": {},
+ "ip6": {}
+}

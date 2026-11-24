@@ -1,0 +1,9 @@
+### CONFIG
+
+### EXTRA (porta na VLAN)
+
+### SHOW
+interface Ethernet2
+   description "host-access experimento"
+Interface                      Status         Protocol           Description
+Et2                            up             up                 "host-access experimento"

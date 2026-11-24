@@ -1,0 +1,57 @@
+{
+  "device": {
+    "manufacturer": "Arista",
+    "model": "vEOS-lab",
+    "platform": "EOS 4.34",
+    "name": "arista01"
+  },
+  "dsm": {
+    "interface": {
+      "name": "Vlan300",
+      "description": "svi-ipv6 experimento",
+      "enabled": true,
+      "ipv6": {
+        "address": "2001:db8:300::1",
+        "prefix_length": 64
+      },
+      "vlan": {
+        "vid": 300,
+        "name": "ipv6-users"
+      }
+    }
+  },
+  "translator": {
+    "role": "translator",
+    "provider": "deepseek",
+    "model": "deepseek-chat",
+    "params": {
+      "temperature": 0.2
+    }
+  },
+  "judges": [
+    {
+      "role": "judge_openai",
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "params": {
+        "temperature": 0.0
+      }
+    },
+    {
+      "role": "judge_anthropic",
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5",
+      "params": {
+        "temperature": 0.0
+      }
+    },
+    {
+      "role": "judge_gemini",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash-lite",
+      "params": {
+        "temperature": 0.0
+      }
+    }
+  ]
+}

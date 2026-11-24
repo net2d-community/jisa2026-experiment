@@ -1,0 +1,34 @@
+% Gerado por analysis/15_reliability_metrics.py. Não editar à mão.
+\begin{table}[!htp]
+\centering
+\small
+\caption{Correlation of errors between pairs of judges, conditioned on the verifier label (recommended policy). Incorrect CLIs: error = approval; $e_a$, $e_b$: error rate of each judge; both: share of CLIs approved by both; $\phi$: correlation of the two error indicators. Correct CLIs: error = rejection. Cloud: executions with three valid votes. On-premises: unique translations judged by both models (\texttt{deepseek-r1} excluded: it approves every incorrect CLI). --: undefined (one judge never errs or always errs).}
+\label{tab:error_corr}
+\setlength{\tabcolsep}{3pt}
+\adjustbox{max width=\linewidth}{
+\begin{tabular}{llrrrrrrr}
+\toprule
+ & & \multicolumn{5}{c}{\textbf{Incorrect CLIs}} & \multicolumn{2}{c}{\textbf{Correct CLIs}} \\
+\cmidrule(lr){3-7}\cmidrule(lr){8-9}
+\textbf{Judge $a$} & \textbf{Judge $b$} & $n$ & $e_a$ & $e_b$ & Both & $\phi$ & $n$ & $\phi$ \\
+\midrule
+\multicolumn{9}{l}{\textit{Cloud campaign}} \\
+\texttt{gpt-5-mini} & \texttt{claude-haiku-4-5} & 186 & 81.2 & 93.5 & 79.6 & 0.38 & 298 & 0.70 \\
+\texttt{gpt-5-mini} & \texttt{gemini-2.5-flash-lite} & 186 & 81.2 & 99.5 & 81.2 & 0.15 & 298 & -- \\
+\texttt{claude-haiku-4-5} & \texttt{gemini-2.5-flash-lite} & 186 & 93.5 & 99.5 & 93.0 & $-$0.02 & 298 & -- \\
+\midrule
+\multicolumn{9}{l}{\textit{On-premises campaign}} \\
+\texttt{gpt-oss} & \texttt{qwen3} & 529 & 17.4 & 17.2 & 14.2 & 0.78 & 69 & -- \\
+\texttt{gpt-oss} & \texttt{gemma4} & 488 & 28.3 & 28.5 & 24.6 & 0.81 & 104 & $-$0.05 \\
+\texttt{gpt-oss} & \texttt{ministral3} & 477 & 25.8 & 56.2 & 21.8 & 0.34 & 115 & $-$0.04 \\
+\texttt{gpt-oss} & \texttt{cogito} & 463 & 27.9 & 78.0 & 27.0 & 0.28 & 129 & -- \\
+\texttt{qwen3} & \texttt{gemma4} & 480 & 31.9 & 33.3 & 27.5 & 0.77 & 113 & -- \\
+\texttt{qwen3} & \texttt{ministral3} & 469 & 29.0 & 58.2 & 26.0 & 0.41 & 124 & -- \\
+\texttt{qwen3} & \texttt{cogito} & 455 & 33.0 & 77.8 & 31.4 & 0.30 & 138 & -- \\
+\texttt{gemma4} & \texttt{ministral3} & 428 & 41.1 & 64.7 & 38.3 & 0.50 & 159 & 0.49 \\
+\texttt{gemma4} & \texttt{cogito} & 414 & 48.1 & 84.1 & 45.4 & 0.27 & 173 & -- \\
+\texttt{ministral3} & \texttt{cogito} & 403 & 69.0 & 77.9 & 66.0 & 0.64 & 184 & -- \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

@@ -1,0 +1,7 @@
+vlan 200
+description usuarios
+quit
+interface Vlanif 200
+description svi-usuarios experimento
+ip address 192.168.20.1 255.255.255.0
+undo shutdown

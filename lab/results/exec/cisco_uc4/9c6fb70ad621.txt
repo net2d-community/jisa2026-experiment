@@ -1,0 +1,135 @@
+### CLI
+feature interface-vlan
+vlan 300
+name ipv6-users
+interface Vlan300
+description svi-ipv6 experimento
+no shutdown
+ipv6 address 2001:db8:300::1/64
+### APPLY
+configure terminal
+Enter configuration commands, one per line. End with CNTL/Z.
+nxos01(config)# feature interface-vlan
+nxos01(config)# vlan 300
+nxos01(config-vlan)# name ipv6-users
+nxos01(config-vlan)# interface Vlan300
+nxos01(config-if)# description svi-ipv6 experimento
+nxos01(config-if)# no shutdown
+nxos01(config-if)# ipv6 address 2001:db8:300::1/64
+nxos01(config-if)# end
+nxos01# 
+### STATE
+{
+ "vlan300.exists": true,
+ "vlan300.name": true,
+ "if.exists": true,
+ "if.description": true,
+ "if.enabled": true,
+ "if.ipv6": true
+}
+### RAW
+{
+ "vlan300": {
+  "TABLE_vlanbriefid": {
+   "ROW_vlanbriefid": {
+    "vlanshowbr-vlanid": "300",
+    "vlanshowbr-vlanid-utf": "300",
+    "vlanshowbr-vlanname": "ipv6-users",
+    "vlanshowbr-vlanstate": "active",
+    "vlanshowbr-shutstate": "noshutdown"
+   }
+  },
+  "TABLE_mtuinfoid": {
+   "ROW_mtuinfoid": {
+    "vlanshowinfo-vlanid": "300",
+    "vlanshowinfo-media-type": "enet",
+    "vlanshowinfo-vlanmode": "ce-vlan"
+   }
+  },
+  "vlanshowrspan-vlantype": "notrspan",
+  "is-vtp-manageable": "enabled"
+ },
+ "if": {
+  "TABLE_interface": {
+   "ROW_interface": {
+    "interface": "Vlan300",
+    "svi_admin_state": "down",
+    "svi_rsn_desc": "VLAN/BD is down",
+    "svi_line_proto": "down",
+    "svi_mac": "0c32.8e00.1b08",
+    "svi_desc": "svi-ipv6 experimento",
+    "svi_mtu": "1500",
+    "svi_bw": "1000000",
+    "svi_delay": "10",
+    "svi_tx_load": "1",
+    "svi_rx_load": "1",
+    "svi_arp_type": "ARPA",
+    "svi_time_last_cleared": "never",
+    "svi_ucast_pkts_in": "0",
+    "svi_ucast_bytes_in": "0",
+    "svi_ucast_pkts_out": "0",
+    "svi_ucast_bytes_out": "0"
+   }
+  }
+ },
+ "if_run": "show running-config interface Vlan300\r\r\n\r\n!Command: show running-config interface Vlan300\r\n!Running configuration last done at: Sun Nov 22 19:15:35 2026\r\n!Time: Sun Nov 22 19:15:35 2026\r\n\r\nversion 9.3(14) Bios:version  \r\n\r\ninterface Vlan300\r\n  description svi-ipv6 experimento\r\n  no shutdown\r\n  ipv6 address 2001:db8:300::1/64\r\n\r\n\rnxos01# ",
+ "ip4": {
+  "ip-disabled": "TRUE"
+ },
+ "ip6": {
+  "vrf-name-out": "default",
+  "intf-name": "Vlan300",
+  "iod": "71",
+  "proto-state": "down",
+  "link-state": "down",
+  "admin-state": "up",
+  "TABLE_addr": {
+   "ROW_addr": {
+    "addr": "2001:db8:300::1/64"
+   }
+  },
+  "prefix": "2001:db8:300::/64",
+  "linklocal-addr": "fe80::e32:8eff:fe00:1b08",
+  "linklocal-configured": "FALSE",
+  "mrouting-enabled": "disabled",
+  "report-linklocal-enabled": "disabled",
+  "forwarding-enabled": "disabled",
+  "mgroup-locally-joined": "TRUE",
+  "TABLE_maddr": {
+   "ROW_maddr": [
+    {
+     "m-addr": "ff02::2"
+    },
+    {
+     "m-addr": "ff02::1"
+    },
+    {
+     "m-addr": "ff02::1:ff00:1"
+    },
+    {
+     "m-addr": "ff02::1:ff00:1b08"
+    },
+    {
+     "m-addr": "ff02::1:ff00:0"
+    }
+   ]
+  },
+  "mcast-sgentries-joined": "FALSE",
+  "mtu": "1500",
+  "urpf-mode": "none",
+  "ipv6-lstype": "none",
+  "stats-last-reset": "never",
+  "upkt-fwd": "0",
+  "upkt-orig": "0",
+  "upkt-consumed": "0",
+  "ubyte-fwd": "0",
+  "ubyte-orig": "0",
+  "ubyte-consumed": "0",
+  "mpkt-fwd": "0",
+  "mpkt-orig": "0",
+  "mpkt-consumed": "0",
+  "mbyte-fwd": "0",
+  "mbyte-orig": "0",
+  "mbyte-consumed": "0"
+ }
+}

@@ -1,0 +1,35 @@
+{
+  "device": {
+    "manufacturer": "Huawei",
+    "model": "S5735-L48T4X-A1",
+    "name": "huawei01",
+    "platform": "VRP 8"
+  },
+  "dsm": {
+    "interface": {
+      "description": "uplink-trunk experimento",
+      "enabled": true,
+      "mode": "tagged",
+      "name": "GigabitEthernet0/0/3",
+      "tagged_vlans": [
+        {
+          "name": "usuarios",
+          "vid": 10
+        },
+        {
+          "name": "experimento",
+          "vid": 20
+        },
+        {
+          "name": "voip",
+          "vid": 30
+        }
+      ],
+      "untagged_vlan": {
+        "name": "experimento",
+        "vid": 20
+      }
+    }
+  },
+  "scenario_id": "huawei_uc2"
+}

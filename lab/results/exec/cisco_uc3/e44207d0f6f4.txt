@@ -1,0 +1,60 @@
+### CLI
+vlan 200
+name usuarios
+interface Vlan200
+description svi-usuarios experimento
+ip address 192.168.200.1 255.255.255.0
+no shutdown
+### APPLY
+configure terminal
+Enter configuration commands, one per line. End with CNTL/Z.
+nxos01(config)# vlan 200
+nxos01(config-vlan)# name usuarios
+nxos01(config-vlan)# interface Vlan200
+                               ^
+% Invalid command at '^' marker.
+nxos01(config-vlan)# description svi-usuarios experimento
+                       ^
+% Invalid command at '^' marker.
+nxos01(config-vlan)# ip address 192.168.200.1 255.255.255.0
+                          ^
+% Invalid command at '^' marker.
+nxos01(config-vlan)# no shutdown
+nxos01(config-vlan)# end
+nxos01# 
+### STATE
+{
+ "vlan200.exists": true,
+ "vlan200.name": true,
+ "if.exists": false,
+ "if.description": false,
+ "if.enabled": false,
+ "if.ipv4": false
+}
+### RAW
+{
+ "vlan200": {
+  "TABLE_vlanbriefid": {
+   "ROW_vlanbriefid": {
+    "vlanshowbr-vlanid": "200",
+    "vlanshowbr-vlanid-utf": "200",
+    "vlanshowbr-vlanname": "usuarios",
+    "vlanshowbr-vlanstate": "active",
+    "vlanshowbr-shutstate": "noshutdown"
+   }
+  },
+  "TABLE_mtuinfoid": {
+   "ROW_mtuinfoid": {
+    "vlanshowinfo-vlanid": "200",
+    "vlanshowinfo-media-type": "enet",
+    "vlanshowinfo-vlanmode": "ce-vlan"
+   }
+  },
+  "vlanshowrspan-vlantype": "notrspan",
+  "is-vtp-manageable": "enabled"
+ },
+ "if": null,
+ "if_run": "show running-config interface Vlan200\r\r\n                                      ^\r\nInvalid interface format at '^' marker.\r\n\rnxos01# ",
+ "ip4": {},
+ "ip6": {}
+}

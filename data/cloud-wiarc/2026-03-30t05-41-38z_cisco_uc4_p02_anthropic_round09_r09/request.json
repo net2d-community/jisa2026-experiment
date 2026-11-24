@@ -1,0 +1,57 @@
+{
+  "device": {
+    "manufacturer": "Cisco",
+    "model": "Nexus 9000v",
+    "platform": "NX-OSv 9.3(14)",
+    "name": "nxos01"
+  },
+  "dsm": {
+    "interface": {
+      "name": "Vlan300",
+      "description": "svi-ipv6 experimento",
+      "enabled": true,
+      "ipv6": {
+        "address": "2001:db8:300::1",
+        "prefix_length": 64
+      },
+      "vlan": {
+        "vid": 300,
+        "name": "ipv6-users"
+      }
+    }
+  },
+  "translator": {
+    "role": "translator",
+    "provider": "anthropic",
+    "model": "claude-opus-4-6",
+    "params": {
+      "temperature": 0.2
+    }
+  },
+  "judges": [
+    {
+      "role": "judge_openai",
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "params": {
+        "temperature": 0.0
+      }
+    },
+    {
+      "role": "judge_anthropic",
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5",
+      "params": {
+        "temperature": 0.0
+      }
+    },
+    {
+      "role": "judge_gemini",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash-lite",
+      "params": {
+        "temperature": 0.0
+      }
+    }
+  ]
+}

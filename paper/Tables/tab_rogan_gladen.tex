@@ -1,0 +1,30 @@
+% Gerado por analysis/15_reliability_metrics.py. Não editar à mão.
+\begin{table}[!htp]
+\centering
+\small
+\caption{Approval rate of the judges corrected with the Rogan--Gladen estimator, against the verifier (recommended policy), over executions with a CLI and a valid verdict. Sensitivity and specificity of each judge are measured against the verifier on the other translators (leave-one-translator-out). Cloud: the jury, with a 95\% bootstrap interval. On-premises: mean over the cross-model judges, \texttt{deepseek-r1} excluded (specificity zero), with the range over judges in brackets.}
+\label{tab:rogan_gladen}
+\setlength{\tabcolsep}{3pt}
+\adjustbox{max width=\linewidth}{
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Translator} & \textbf{Observed} & \textbf{Corrected} & \textbf{Verifier} \\
+\midrule
+\multicolumn{4}{l}{\textit{Cloud campaign (jury)}} \\
+\texttt{gpt-5} & 97.9\% & 48.9\% \,{\scriptsize[$-$208.0, 159.4]} & 78.8\% \\
+\texttt{claude-opus-4-6} & 100.0\% & 112.4\% \,{\scriptsize[100.0, 157.7]} & 66.0\% \\
+\texttt{gemini-2.5-pro} & 97.9\% & 57.9\% \,{\scriptsize[$-$40.3, 100.0]} & 63.4\% \\
+\texttt{deepseek-chat} & 96.0\% & $-$42.8\% \,{\scriptsize[$-$766.1, 111.9]} & 47.6\% \\
+\texttt{grok-4-1-fast} & 99.3\% & 98.5\% \,{\scriptsize[43.2, 154.9]} & 65.3\% \\
+\midrule
+\multicolumn{4}{l}{\textit{On-premises campaign (cross-model judges)}} \\
+\texttt{gpt-oss} & 97.8\% & 96.5\% \,{\scriptsize[84.3, 101.0]} & 49.7\% \\
+\texttt{qwen3} & 83.7\% & 71.9\% \,{\scriptsize[66.5, 81.2]} & 43.8\% \\
+\texttt{deepseek-r1} & 55.9\% & 9.8\% \,{\scriptsize[$-$46.1, 36.3]} & 14.2\% \\
+\texttt{gemma4} & 44.7\% & $-$26.7\% \,{\scriptsize[$-$71.5, $-$8.0]} & 18.7\% \\
+\texttt{ministral3} & 43.8\% & 7.8\% \,{\scriptsize[$-$13.5, 45.7]} & 11.3\% \\
+\texttt{cogito} & 18.3\% & $-$56.3\% \,{\scriptsize[$-$87.9, $-$23.6]} & 2.0\% \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

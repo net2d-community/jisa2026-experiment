@@ -1,0 +1,6 @@
+vlan 200
+name usuarios
+interface Vlan200
+description svi-usuarios experimento
+no shutdown
+ip address 192.168.200.1/24

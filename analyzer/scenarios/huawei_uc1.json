@@ -1,0 +1,21 @@
+{
+  "device": {
+    "manufacturer": "Huawei",
+    "model": "S5735-L48T4X-A1",
+    "name": "huawei01",
+    "platform": "VRP 8"
+  },
+  "dsm": {
+    "interface": {
+      "description": "host-access experimento",
+      "enabled": true,
+      "mode": "access",
+      "name": "GigabitEthernet0/0/2",
+      "untagged_vlan": {
+        "name": "experimento",
+        "vid": 20
+      }
+    }
+  },
+  "scenario_id": "huawei_uc1"
+}

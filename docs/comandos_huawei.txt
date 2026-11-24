@@ -1,0 +1,123 @@
+COMANDOS PARA O HUAWEI (VRP) - copiar e colar bloco a bloco
+Nao rodar "save" em nenhum momento. Guardar o log da sessao inteira.
+Se GigabitEthernet0/0/2 ou 0/0/3 estiverem em uso, troque por portas livres.
+ATENCAO: se as VLANs 10, 20, 30, 200 ou 300 (ou a rede 192.168.20.0/24) ja
+existirem no equipamento, troque por numeros livres em TODOS os blocos, inclusive
+no "desfazer", para nao alterar nem apagar o que ja esta configurado.
+O resultado do teste nao depende dos numeros escolhidos.
+Nenhum comando abaixo mostra a configuracao do equipamento; as verificacoes
+mostram so as VLANs e interfaces criadas no teste.
+
+========== 0. ANTES DE COMECAR (nao precisa me mandar a saida) ==========
+display version
+  -> me mande so a linha com a versao do VRP (ex.: "VRP (R) software, Version 5.170 (S5735 V200R0xxCxx)")
+display current-configuration | include ^ipv6
+  -> nao me mande a saida; so me diga: apareceu a linha "ipv6" sozinha? (sim/nao)
+     Se SIM, rode antes do H1:  system-view  /  undo ipv6  /  return
+
+========== H1 ==========
+system-view
+vlan 300
+ name ipv6-users
+ quit
+interface Vlanif300
+ ipv6 address 2001:db8:300::1 64
+ return
+
+========== H2 ==========
+system-view
+interface Vlanif300
+ ipv6 enable
+ return
+
+========== H3 ==========
+system-view
+ipv6
+interface Vlanif300
+ ipv6 address 2001:db8:300::1 64
+ return
+
+========== H4 ==========
+system-view
+ipv6
+vlan 300
+ name ipv6-users
+ quit
+interface Vlanif300
+ description svi-ipv6 experimento
+ ipv6 enable
+ ipv6 address 2001:db8:300::1 64
+ undo shutdown
+ return
+display ipv6 interface Vlanif300
+
+========== H5 ==========
+system-view
+vlan 20
+ name experimento
+ description experimento
+ return
+display vlan 20 verbose
+
+========== H6 ==========
+system-view
+vlan 20
+ vlan-name experimento
+ return
+
+========== H7 ==========
+system-view
+vlan 20 name experimento
+return
+
+========== H8 ==========
+system-view
+vlan batch 10 20 30
+interface GigabitEthernet0/0/3
+ port link-type hybrid
+ port hybrid pvid vlan 20
+ port hybrid tagged vlan 10 30
+ port hybrid untagged vlan 20
+ return
+display port vlan GigabitEthernet0/0/3
+
+========== H9 ==========
+system-view
+interface GigabitEthernet0/0/2
+ description "host-access experimento"
+ display this
+ return
+
+========== H10 ==========
+system-view
+vlan 200
+ name usuarios
+ quit
+interface Vlanif200
+ description svi-usuarios experimento
+ ip address 192.168.20.1 24
+ undo shutdown
+ return
+display ip interface brief Vlanif200
+
+========== FIM: DESFAZER ==========
+Opcao 1 (sem reiniciar):
+system-view
+undo interface Vlanif200
+undo interface Vlanif300
+undo vlan 200
+undo vlan 300
+interface GigabitEthernet0/0/2
+ undo description
+ quit
+interface GigabitEthernet0/0/3
+ undo port hybrid tagged vlan 10 30
+ undo port hybrid untagged vlan 20
+ undo port hybrid pvid vlan
+ undo port link-type
+ quit
+undo vlan batch 10 20 30
+undo ipv6          (SO se o "ipv6" NAO existia antes do teste)
+return
+
+Opcao 2: reboot e responder N quando perguntar se quer salvar.

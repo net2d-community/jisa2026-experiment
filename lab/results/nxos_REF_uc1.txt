@@ -1,0 +1,45 @@
+### CONFIG
+configure terminal
+Enter configuration commands, one per line. End with CNTL/Z.
+nxos01(config)# vlan 20
+nxos01(config-vlan)# name experimento
+nxos01(config-vlan)# interface Ethernet1/2
+nxos01(config-if)# description host-access experimento
+nxos01(config-if)# switchport mode access
+nxos01(config-if)# switchport access vlan 20
+nxos01(config-if)# no shutdown
+nxos01(config-if)# end
+nxos01# 
+### SHOW
+show running-config interface Ethernet1/2
+
+!Command: show running-config interface Ethernet1/2
+!Running configuration last done at: Sun Nov 22 16:58:01 2026
+!Time: Sun Nov 22 16:58:08 2026
+
+version 9.3(14) Bios:version  
+
+interface Ethernet1/2
+  description host-access experimento
+  switchport access vlan 20
+
+nxos01# show vlan id 20
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+20   experimento                      active    Eth1/2
+
+VLAN Type         Vlan-mode
+---- -----        ----------
+20   enet         CE     
+
+Remote SPAN VLAN
+----------------
+Disabled 
+
+Primary  Secondary  Type             Ports
+-------  ---------  ---------------  -------------------------------------------
+
+
+
+nxos01# 

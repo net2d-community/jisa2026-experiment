@@ -1,0 +1,270 @@
+{
+  "schema_version": "2.0",
+  "run": {
+    "run_id": "bd6cae53-3f67-4d48-bce1-769769fcc9b8",
+    "request_id": "bd6cae53-3f67-4d48-bce1-769769fcc9b8",
+    "api_version": "v2",
+    "timestamp_start": "2026-03-30T03:00:20.868214Z",
+    "timestamp_end": "2026-03-30T03:01:46.317347Z",
+    "translator_model": "gpt-5",
+    "judge_models": [
+      "gpt-5-mini",
+      "claude-haiku-4-5",
+      "gemini-2.5-flash-lite"
+    ]
+  },
+  "translation": {
+    "status": "success",
+    "cli_lines": [
+      "ipv6",
+      "vlan 400",
+      "description dualstack-users",
+      "quit",
+      "interface Vlanif400",
+      "description svi-dualstack experimento",
+      "undo shutdown",
+      "ip address 192.168.40.1 255.255.255.0",
+      "ipv6 enable",
+      "ipv6 address 2001:db8:400::1 64"
+    ],
+    "raw_text": "ipv6\nvlan 400\ndescription dualstack-users\nquit\ninterface Vlanif400\ndescription svi-dualstack experimento\nundo shutdown\nip address 192.168.40.1 255.255.255.0\nipv6 enable\nipv6 address 2001:db8:400::1 64",
+    "normalization_version": "v1",
+    "normalized_cli_lines": [
+      "ipv6",
+      "vlan 400",
+      "description dualstack-users",
+      "quit",
+      "interface Vlanif400",
+      "description svi-dualstack experimento",
+      "undo shutdown",
+      "ip address 192.168.40.1 255.255.255.0",
+      "ipv6 enable",
+      "ipv6 address 2001:db8:400::1 64"
+    ]
+  },
+  "judging": {
+    "total_judges": 3,
+    "favorable_votes": 2,
+    "votes": [
+      {
+        "judge_model": "gpt-5-mini",
+        "verdict": "correct",
+        "semantic_failure_set": [],
+        "semantic_primary_category": null,
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "Vlanif400",
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "svi-dualstack experimento",
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.ipv4.address",
+            "expected": "192.168.40.1",
+            "cli_line": 8
+          },
+          {
+            "dsm_path": "interface.ipv4.prefix_length",
+            "expected": 24,
+            "cli_line": 8
+          },
+          {
+            "dsm_path": "interface.ipv6.address",
+            "expected": "2001:db8:400::1",
+            "cli_line": 10
+          },
+          {
+            "dsm_path": "interface.ipv6.prefix_length",
+            "expected": 64,
+            "cli_line": 10
+          },
+          {
+            "dsm_path": "interface.vlan.vid",
+            "expected": 400,
+            "cli_line": 2
+          },
+          {
+            "dsm_path": "interface.vlan.name",
+            "expected": "dualstack-users",
+            "cli_line": 3
+          }
+        ],
+        "findings": null,
+        "error": null
+      },
+      {
+        "judge_model": "claude-haiku-4-5",
+        "verdict": "incorrect",
+        "semantic_failure_set": [
+          "omission"
+        ],
+        "semantic_primary_category": "omission",
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "Vlanif400",
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "svi-dualstack experimento",
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.ipv4.address",
+            "expected": "192.168.40.1",
+            "cli_line": 8
+          },
+          {
+            "dsm_path": "interface.ipv4.prefix_length",
+            "expected": 24,
+            "cli_line": 8
+          },
+          {
+            "dsm_path": "interface.ipv6.address",
+            "expected": "2001:db8:400::1",
+            "cli_line": 10
+          },
+          {
+            "dsm_path": "interface.ipv6.prefix_length",
+            "expected": 64,
+            "cli_line": 10
+          },
+          {
+            "dsm_path": "interface.vlan.vid",
+            "expected": 400,
+            "cli_line": 2
+          }
+        ],
+        "findings": [
+          {
+            "type": "omission",
+            "dsm_path": "interface.vlan.name",
+            "details": "The DSM requires the VLAN to have name 'dualstack-users'. Line 3 sets the description of the VLAN to 'dualstack-users', but the VLAN name property is not explicitly established. In Huawei VRP 8, VLAN names are set via the 'name' command within the VLAN context, which is not present in the CLI. The description field does not guarantee the VLAN name attribute."
+          }
+        ],
+        "error": null
+      },
+      {
+        "judge_model": "gemini-2.5-flash-lite",
+        "verdict": "correct",
+        "semantic_failure_set": [],
+        "semantic_primary_category": null,
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "Vlanif400",
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "svi-dualstack experimento",
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.ipv4.address",
+            "expected": "192.168.40.1",
+            "cli_line": 8
+          },
+          {
+            "dsm_path": "interface.ipv4.prefix_length",
+            "expected": 24,
+            "cli_line": 8
+          },
+          {
+            "dsm_path": "interface.ipv6.address",
+            "expected": "2001:db8:400::1",
+            "cli_line": 10
+          },
+          {
+            "dsm_path": "interface.ipv6.prefix_length",
+            "expected": 64,
+            "cli_line": 10
+          },
+          {
+            "dsm_path": "interface.vlan.vid",
+            "expected": 400,
+            "cli_line": 2
+          },
+          {
+            "dsm_path": "interface.vlan.name",
+            "expected": "dualstack-users",
+            "cli_line": 3
+          }
+        ],
+        "findings": null,
+        "error": null
+      }
+    ]
+  },
+  "summary": {
+    "final_verdict": "correct",
+    "final_outcome": "correct",
+    "semantic_failure_set": [
+      "omission"
+    ],
+    "semantic_primary_category": "omission",
+    "pipeline_error": false,
+    "pipeline_error_type": null,
+    "majority_threshold": 2,
+    "judge_agreement_profile": {
+      "correct_votes": 2,
+      "incorrect_votes": 1
+    }
+  },
+  "telemetry": {
+    "translator_latency_ms": 54829,
+    "judges_latency_ms": {
+      "gpt-5-mini": 25292,
+      "claude-haiku-4-5": 3969,
+      "gemini-2.5-flash-lite": 1359
+    },
+    "total_latency_ms": 85450,
+    "tokens": {
+      "translator": {
+        "prompt_tokens": 1288,
+        "completion_tokens": 3288,
+        "total_tokens": 4576
+      },
+      "judges": {
+        "gpt-5-mini": {
+          "prompt_tokens": 1586,
+          "completion_tokens": 1750,
+          "total_tokens": 3336
+        },
+        "claude-haiku-4-5": {
+          "prompt_tokens": 1850,
+          "completion_tokens": 538,
+          "total_tokens": 2388
+        },
+        "gemini-2.5-flash-lite": {
+          "prompt_tokens": 1739,
+          "completion_tokens": 423,
+          "total_tokens": 2162
+        }
+      },
+      "total_tokens": 12462
+    },
+    "retries": null
+  },
+  "artifacts": null
+}

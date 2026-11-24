@@ -1,0 +1,22 @@
+% Gerado por analysis/09_judges.py. Não editar à mão.
+\begin{table}[!htp]
+\centering
+\small
+\caption{On-premises campaign: pairwise agreement between judge models on the same unique translations (Cohen's $\kappa$ below the diagonal, percent agreement above it). Each pair shares the translations of the four models that are neither of the two judges.}
+\label{tab:local_agreement}
+\setlength{\tabcolsep}{3pt}
+\adjustbox{max width=\linewidth}{
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \rotatebox{50}{\texttt{gpt-oss}} & \rotatebox{50}{\texttt{qwen3}} & \rotatebox{50}{\texttt{deepseek-r1}} & \rotatebox{50}{\texttt{gemma4}} & \rotatebox{50}{\texttt{ministral3}} & \rotatebox{50}{\texttt{cogito}} \\
+\midrule
+\texttt{gpt-oss} & -- & 94.1\% & 33.5\% & 91.7\% & 67.1\% & 57.8\% \\
+\texttt{qwen3} & 0.85 & -- & 39.0\% & 91.6\% & 71.8\% & 62.9\% \\
+\texttt{deepseek-r1} & 0.00 & 0.00 & -- & 53.7\% & 72.0\% & 88.1\% \\
+\texttt{gemma4} & 0.83 & 0.83 & 0.00 & -- & 78.4\% & 70.5\% \\
+\texttt{ministral3} & 0.38 & 0.46 & 0.00 & 0.54 & -- & 89.4\% \\
+\texttt{cogito} & 0.24 & 0.27 & 0.00 & 0.26 & 0.65 & -- \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

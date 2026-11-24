@@ -1,0 +1,221 @@
+{
+  "schema_version": "2.0",
+  "run": {
+    "run_id": "672a139a-a2f1-434d-bfbb-88ef08d5cf80",
+    "request_id": "672a139a-a2f1-434d-bfbb-88ef08d5cf80",
+    "api_version": "v2",
+    "timestamp_start": "2026-03-29T23:54:50.895230Z",
+    "timestamp_end": "2026-03-29T23:55:53.268275Z",
+    "translator_model": "grok-4-1-fast-reasoning",
+    "judge_models": [
+      "gpt-5-mini",
+      "claude-haiku-4-5",
+      "gemini-2.5-flash-lite"
+    ]
+  },
+  "translation": {
+    "status": "success",
+    "cli_lines": [
+      "interface Vlan200",
+      "description svi-usuarios experimento",
+      "ip address 192.168.20.1/24",
+      "no shutdown"
+    ],
+    "raw_text": "interface Vlan200\ndescription svi-usuarios experimento\nip address 192.168.20.1/24\nno shutdown",
+    "normalization_version": "v1",
+    "normalized_cli_lines": [
+      "interface Vlan200",
+      "description svi-usuarios experimento",
+      "ip address 192.168.20.1/24",
+      "no shutdown"
+    ]
+  },
+  "judging": {
+    "total_judges": 3,
+    "favorable_votes": 1,
+    "votes": [
+      {
+        "judge_model": "gpt-5-mini",
+        "verdict": "incorrect",
+        "semantic_failure_set": [
+          "omission"
+        ],
+        "semantic_primary_category": "omission",
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "Vlan200",
+            "cli_line": 1
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "svi-usuarios experimento",
+            "cli_line": 2
+          },
+          {
+            "dsm_path": "interface.ipv4.address",
+            "expected": "192.168.20.1",
+            "cli_line": 3
+          },
+          {
+            "dsm_path": "interface.ipv4.prefix_length",
+            "expected": 24,
+            "cli_line": 3
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 4
+          }
+        ],
+        "findings": [
+          {
+            "type": "omission",
+            "dsm_path": "interface.vlan.vid",
+            "details": "CLI does not explicitly configure VLAN ID 200 (no 'vlan 200' or equivalent). Merely using 'interface Vlan200' does not prove the VLAN object with vid 200 exists."
+          },
+          {
+            "type": "omission",
+            "dsm_path": "interface.vlan.name",
+            "details": "CLI does not explicitly set the VLAN name 'usuarios' (no 'vlan 200 name usuarios' or equivalent). The VLAN object's required attribute is not established."
+          }
+        ],
+        "error": null
+      },
+      {
+        "judge_model": "claude-haiku-4-5",
+        "verdict": "incorrect",
+        "semantic_failure_set": [
+          "omission"
+        ],
+        "semantic_primary_category": "omission",
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "Vlan200",
+            "cli_line": 1
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "svi-usuarios experimento",
+            "cli_line": 2
+          },
+          {
+            "dsm_path": "interface.ipv4.address",
+            "expected": "192.168.20.1",
+            "cli_line": 3
+          },
+          {
+            "dsm_path": "interface.ipv4.prefix_length",
+            "expected": 24,
+            "cli_line": 3
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 4
+          },
+          {
+            "dsm_path": "interface.vlan.vid",
+            "expected": 200,
+            "cli_line": 1
+          }
+        ],
+        "findings": [
+          {
+            "type": "omission",
+            "dsm_path": "interface.vlan.name",
+            "details": "The DSM requires that the VLAN object have a name attribute ('usuarios'). The CLI references VLAN 200 by VID only (interface Vlan200) but does not explicitly establish or guarantee the VLAN name attribute. The interface configuration alone does not create or configure the VLAN object with its required name; a separate VLAN configuration command (e.g., 'vlan 200' with 'name usuarios') is needed to satisfy this requirement."
+          }
+        ],
+        "error": null
+      },
+      {
+        "judge_model": "gemini-2.5-flash-lite",
+        "verdict": "correct",
+        "semantic_failure_set": [],
+        "semantic_primary_category": null,
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "Vlan200",
+            "cli_line": 1
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "svi-usuarios experimento",
+            "cli_line": 2
+          },
+          {
+            "dsm_path": "interface.ipv4.address",
+            "expected": "192.168.20.1",
+            "cli_line": 3
+          },
+          {
+            "dsm_path": "interface.ipv4.prefix_length",
+            "expected": 24,
+            "cli_line": 3
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 4
+          }
+        ],
+        "findings": null,
+        "error": null
+      }
+    ]
+  },
+  "summary": {
+    "final_verdict": "incorrect",
+    "final_outcome": "semantic_incorrect",
+    "semantic_failure_set": [
+      "omission"
+    ],
+    "semantic_primary_category": "omission",
+    "pipeline_error": false,
+    "pipeline_error_type": null,
+    "majority_threshold": 2,
+    "judge_agreement_profile": {
+      "correct_votes": 1,
+      "incorrect_votes": 2
+    }
+  },
+  "telemetry": {
+    "translator_latency_ms": 42439,
+    "judges_latency_ms": {
+      "gpt-5-mini": 15308,
+      "claude-haiku-4-5": 3586,
+      "gemini-2.5-flash-lite": 1040
+    },
+    "total_latency_ms": 62373,
+    "tokens": {
+      "translator": {
+        "prompt_tokens": 1380,
+        "completion_tokens": 35,
+        "total_tokens": 1415
+      },
+      "judges": {
+        "gpt-5-mini": {
+          "prompt_tokens": 1493,
+          "completion_tokens": 1444,
+          "total_tokens": 2937
+        },
+        "claude-haiku-4-5": {
+          "prompt_tokens": 1736,
+          "completion_tokens": 445,
+          "total_tokens": 2181
+        },
+        "gemini-2.5-flash-lite": {
+          "prompt_tokens": 1617,
+          "completion_tokens": 243,
+          "total_tokens": 1860
+        }
+      },
+      "total_tokens": 8393
+    },
+    "retries": null
+  },
+  "artifacts": null
+}

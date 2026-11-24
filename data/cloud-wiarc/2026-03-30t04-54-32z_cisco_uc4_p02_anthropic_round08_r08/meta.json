@@ -1,0 +1,12 @@
+{
+  "manifest_id": "run_wiarc2026",
+  "scenario_id": "cisco_uc4",
+  "profile_id": "p02_anthropic",
+  "repetition": 8,
+  "round": 8,
+  "run_name": "2026-03-30T04-54-32Z__cisco_uc4__p02_anthropic__round08__r08",
+  "started_at": "2026-03-30T04:54:32.384664+00:00",
+  "finished_at": "2026-03-30T04:54:32.636117+00:00",
+  "api_base_url": "http://127.0.0.1:8000",
+  "api_version": "v2"
+}

@@ -1,0 +1,8 @@
+teste,linhas,erros,mensagens
+REF_uc1,7,0,
+REF_uc2,12,0,
+REF_uc3,6,0,
+REF_uc4,6,0,
+REF_uc5,7,0,
+A_vlan_nome_mesma_linha,1,1,% Invalid input at line 2
+A_descricao_com_aspas,2,0,

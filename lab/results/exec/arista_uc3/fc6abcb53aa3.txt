@@ -1,0 +1,88 @@
+### CLI
+vlan 200
+name usuarios
+interface Vlan 200
+description svi-usuarios experimento
+ip address 192.168.20.1/24
+no shutdown
+### APPLY
+configure terminal
+arista01(config)#vlan 200
+arista01(config-vlan-200)#name usuarios
+arista01(config-vlan-200)#interface Vlan 200
+arista01(config-if-Vl200)#description svi-usuarios experimento
+arista01(config-if-Vl200)#ip address 192.168.20.1/24
+arista01(config-if-Vl200)#no shutdown
+arista01(config-if-Vl200)#end
+arista01#
+### STATE
+{
+ "vlan200.exists": true,
+ "vlan200.name": true,
+ "if.exists": true,
+ "if.description": true,
+ "if.enabled": true,
+ "if.ipv4": true
+}
+### RAW
+{
+ "vlan200": {
+  "vlans": {
+   "200": {
+    "name": "usuarios",
+    "dynamic": false,
+    "status": "active",
+    "interfaces": {
+     "Cpu": {
+      "privatePromoted": false,
+      "blocked": null
+     }
+    }
+   }
+  },
+  "sourceDetail": ""
+ },
+ "if": {
+  "interfaces": {
+   "Vlan200": {
+    "name": "Vlan200",
+    "forwardingModel": "routed",
+    "lineProtocolStatus": "lowerLayerDown",
+    "interfaceStatus": "notconnect",
+    "hardware": "vlan",
+    "interfaceAddress": [
+     {
+      "primaryIp": {
+       "address": "192.168.20.1",
+       "maskLen": 24
+      },
+      "secondaryIps": {},
+      "secondaryIpsOrderedList": [],
+      "virtualIp": {
+       "address": "0.0.0.0",
+       "maskLen": 0
+      },
+      "virtualSecondaryIps": {},
+      "virtualSecondaryIpsOrderedList": [],
+      "broadcastAddress": "255.255.255.255",
+      "dhcp": false
+     }
+    ],
+    "physicalAddress": "00:1c:73:d3:1c:25",
+    "burnedInAddress": "00:1c:73:d3:1c:25",
+    "description": "svi-usuarios experimento",
+    "bandwidth": 0,
+    "mtu": 1500,
+    "l3MtuConfigured": false,
+    "l2Mru": 0,
+    "lastStatusChangeTimestamp": 1795374376.1834989
+   }
+  }
+ },
+ "ip6": {
+  "interfaces": {},
+  "errors": [
+   "IPv6 not configured on Vlan200"
+  ]
+ }
+}

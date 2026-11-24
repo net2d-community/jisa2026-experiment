@@ -1,0 +1,44 @@
+### CLI
+interface Vlan400
+description svi-dualstack experimento
+no shutdown
+ip address 192.168.40.1/24
+ipv6 address 2001:db8:400::1/64
+### APPLY
+configure terminal
+Enter configuration commands, one per line. End with CNTL/Z.
+nxos01(config)# interface Vlan400
+                          ^
+Invalid interface format at '^' marker.
+nxos01(config)# description svi-dualstack experimento
+                  ^
+% Invalid command at '^' marker.
+nxos01(config)# no shutdown
+                    ^
+% Invalid command at '^' marker.
+nxos01(config)# ip address 192.168.40.1/24
+                     ^
+% Invalid command at '^' marker.
+nxos01(config)# ipv6 address 2001:db8:400::1/64
+                       ^
+% Invalid command at '^' marker.
+nxos01(config)# end
+nxos01# 
+### STATE
+{
+ "vlan400.exists": false,
+ "vlan400.name": false,
+ "if.exists": false,
+ "if.description": false,
+ "if.enabled": false,
+ "if.ipv4": false,
+ "if.ipv6": false
+}
+### RAW
+{
+ "vlan400": null,
+ "if": null,
+ "if_run": "show running-config interface Vlan400\r\r\n                                      ^\r\nInvalid interface format at '^' marker.\r\n\rnxos01# ",
+ "ip4": {},
+ "ip6": {}
+}

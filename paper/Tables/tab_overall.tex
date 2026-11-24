@@ -1,0 +1,19 @@
+% Gerado por analysis/08_correctness.py. Não editar à mão.
+\begin{table}[!htp]
+\centering
+\small
+\caption{Overall end-to-end correctness per campaign and evaluator. Runs: executions in the verifier's denominator; the cloud jury rates also exclude the executions without a valid majority ($n=683$ and $733$). The jury's semantic rate excludes translator failures. $^\dagger$Unique translations of the cross-model combinations; the on-premises jury rate is the mean over the five cross-model judges.}
+\label{tab:overall}
+\setlength{\tabcolsep}{3pt}
+\adjustbox{max width=\linewidth}{
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{Campaign} & \textbf{Runs} & \textbf{Jury} & \textbf{Jury (sem.)} & \textbf{Strict} & \textbf{Recom.} & \textbf{Lenient} \\
+\midrule
+Cloud & 700 & 95.9\% & 98.2\% & 49.6\% & 61.7\% & 92.1\% \\
+Cloud, credit runs counted & 750 & 89.4\% & 98.2\% & 46.3\% & 57.6\% & 86.0\% \\
+On-premises & 900$^\dagger$ & 63.2\% & 64.1\% & 20.3\% & 22.7\% & 34.7\% \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

@@ -1,0 +1,209 @@
+{
+  "schema_version": "2.0",
+  "run": {
+    "run_id": "25ebd5e9-b483-4b18-92df-0873dea1fae8",
+    "request_id": "25ebd5e9-b483-4b18-92df-0873dea1fae8",
+    "api_version": "v2",
+    "timestamp_start": "2026-03-30T04:46:09.631570Z",
+    "timestamp_end": "2026-03-30T04:46:40.981404Z",
+    "translator_model": "gemini-2.5-pro",
+    "judge_models": [
+      "gpt-5-mini",
+      "claude-haiku-4-5",
+      "gemini-2.5-flash-lite"
+    ]
+  },
+  "translation": {
+    "status": "success",
+    "cli_lines": [
+      "feature interface-vlan",
+      "feature ipv6",
+      "vlan 300",
+      "name ipv6-users",
+      "interface Vlan300",
+      "description svi-ipv6 experimento",
+      "ipv6 address 2001:db8:300::1/64",
+      "no shutdown"
+    ],
+    "raw_text": "feature interface-vlan\nfeature ipv6\nvlan 300\nname ipv6-users\ninterface Vlan300\ndescription svi-ipv6 experimento\nipv6 address 2001:db8:300::1/64\nno shutdown",
+    "normalization_version": "v1",
+    "normalized_cli_lines": [
+      "feature interface-vlan",
+      "feature ipv6",
+      "vlan 300",
+      "name ipv6-users",
+      "interface Vlan300",
+      "description svi-ipv6 experimento",
+      "ipv6 address 2001:db8:300::1/64",
+      "no shutdown"
+    ]
+  },
+  "judging": {
+    "total_judges": 3,
+    "favorable_votes": 2,
+    "votes": [
+      {
+        "judge_model": "gpt-5-mini",
+        "verdict": "correct",
+        "semantic_failure_set": [],
+        "semantic_primary_category": null,
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "Vlan300",
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "svi-ipv6 experimento",
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 8
+          },
+          {
+            "dsm_path": "interface.ipv6.address",
+            "expected": "2001:db8:300::1",
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.ipv6.prefix_length",
+            "expected": 64,
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.vlan.vid",
+            "expected": 300,
+            "cli_line": 3
+          },
+          {
+            "dsm_path": "interface.vlan.name",
+            "expected": "ipv6-users",
+            "cli_line": 4
+          }
+        ],
+        "findings": null,
+        "error": null
+      },
+      {
+        "judge_model": "claude-haiku-4-5",
+        "verdict": "incorrect",
+        "semantic_failure_set": [
+          "structural"
+        ],
+        "semantic_primary_category": "structural",
+        "evidence_map": null,
+        "findings": [
+          {
+            "type": "structural",
+            "dsm_path": "*",
+            "details": "Judge output invalid or evaluation failed: LLMResponseError: Provider returned HTTP 400: {\"error\":{\"code\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\",\"type\":\"invalid_request_error\",\"param\":null}}"
+          }
+        ],
+        "error": {
+          "type": "response_error",
+          "message": "Provider returned HTTP 400: {\"error\":{\"code\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\",\"type\":\"invalid_request_error\",\"param\":null}}",
+          "where": "judge:judge_anthropic",
+          "provider": "anthropic",
+          "model": "claude-haiku-4-5",
+          "details": {
+            "exception": "LLMResponseError"
+          }
+        }
+      },
+      {
+        "judge_model": "gemini-2.5-flash-lite",
+        "verdict": "correct",
+        "semantic_failure_set": [],
+        "semantic_primary_category": null,
+        "evidence_map": [
+          {
+            "dsm_path": "interface.description",
+            "expected": "svi-ipv6 experimento",
+            "cli_line": 6
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 8
+          },
+          {
+            "dsm_path": "interface.ipv6.address",
+            "expected": "2001:db8:300::1",
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.ipv6.prefix_length",
+            "expected": 64,
+            "cli_line": 7
+          },
+          {
+            "dsm_path": "interface.name",
+            "expected": "Vlan300",
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.vlan.name",
+            "expected": "ipv6-users",
+            "cli_line": 4
+          },
+          {
+            "dsm_path": "interface.vlan.vid",
+            "expected": 300,
+            "cli_line": 3
+          }
+        ],
+        "findings": null,
+        "error": null
+      }
+    ]
+  },
+  "summary": {
+    "final_verdict": "correct",
+    "final_outcome": "correct",
+    "semantic_failure_set": [
+      "structural"
+    ],
+    "semantic_primary_category": "structural",
+    "pipeline_error": false,
+    "pipeline_error_type": null,
+    "majority_threshold": 2,
+    "judge_agreement_profile": {
+      "correct_votes": 2,
+      "incorrect_votes": 1
+    }
+  },
+  "telemetry": {
+    "translator_latency_ms": 16006,
+    "judges_latency_ms": {
+      "gpt-5-mini": 13755,
+      "claude-haiku-4-5": 220,
+      "gemini-2.5-flash-lite": 1369
+    },
+    "total_latency_ms": 31350,
+    "tokens": {
+      "translator": {
+        "prompt_tokens": 1364,
+        "completion_tokens": 105,
+        "total_tokens": 1469
+      },
+      "judges": {
+        "gpt-5-mini": {
+          "prompt_tokens": 1534,
+          "completion_tokens": 1066,
+          "total_tokens": 2600
+        },
+        "gemini-2.5-flash-lite": {
+          "prompt_tokens": 1664,
+          "completion_tokens": 328,
+          "total_tokens": 1992
+        }
+      },
+      "total_tokens": 6061
+    },
+    "retries": null
+  },
+  "artifacts": null
+}

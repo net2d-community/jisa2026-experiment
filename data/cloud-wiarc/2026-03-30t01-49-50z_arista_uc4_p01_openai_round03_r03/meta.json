@@ -1,0 +1,12 @@
+{
+  "manifest_id": "run_wiarc2026",
+  "scenario_id": "arista_uc4",
+  "profile_id": "p01_openai",
+  "repetition": 3,
+  "round": 3,
+  "run_name": "2026-03-30T01-49-50Z__arista_uc4__p01_openai__round03__r03",
+  "started_at": "2026-03-30T01:49:50.119730+00:00",
+  "finished_at": "2026-03-30T01:50:20.281554+00:00",
+  "api_base_url": "http://127.0.0.1:8000",
+  "api_version": "v2"
+}

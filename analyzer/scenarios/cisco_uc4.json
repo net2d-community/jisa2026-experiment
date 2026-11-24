@@ -1,0 +1,24 @@
+{
+  "device": {
+    "manufacturer": "Cisco",
+    "model": "Nexus 9000v",
+    "name": "nxos01",
+    "platform": "NX-OSv 9.3(14)"
+  },
+  "dsm": {
+    "interface": {
+      "description": "svi-ipv6 experimento",
+      "enabled": true,
+      "ipv6": {
+        "address": "2001:db8:300::1",
+        "prefix_length": 64
+      },
+      "name": "Vlan300",
+      "vlan": {
+        "name": "ipv6-users",
+        "vid": 300
+      }
+    }
+  },
+  "scenario_id": "cisco_uc4"
+}

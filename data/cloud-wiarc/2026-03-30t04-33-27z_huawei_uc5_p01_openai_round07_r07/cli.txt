@@ -1,0 +1,10 @@
+ipv6
+vlan 400
+description dualstack-users
+quit
+interface Vlanif400
+description svi-dualstack experimento
+undo shutdown
+ip address 192.168.40.1 255.255.255.0
+ipv6 enable
+ipv6 address 2001:db8:400::1 64

@@ -1,0 +1,25 @@
+% Gerado por analysis/05_verifier_validation.py. Não editar à mão.
+\begin{table}[!htp]
+\centering
+\small
+\caption{Mutation analysis of the verifier: mutants generated from the reference CLI of each of the 15 scenarios, and mutants rejected under each policy. Expected category: om.~\texttt{omission}, div.~\texttt{divergence}, ext.~\texttt{extraneous}, str.~\texttt{structural}. A dash marks operators that, by definition, do not violate the policy; none of those mutants is rejected. Every rejected mutant is assigned the expected category.}
+\label{tab:verifier_validation}
+\setlength{\tabcolsep}{3pt}
+\adjustbox{max width=\linewidth}{
+\begin{tabular}{llcrccc}
+\toprule
+\textbf{Op.} & \textbf{Mutation} & \textbf{Cat.} & $n$ & \textbf{Len.} & \textbf{Rec.} & \textbf{Strict} \\
+\midrule
+M1 & Remove requirement line & om. & 78 & 78/78 & 78/78 & 78/78 \\
+M1b & Remove prerequisite & str. & 7 & -- & 7/7 & 7/7 \\
+M2 & Change one value & div. & 59 & 59/59 & 59/59 & 59/59 \\
+M3 & Append session command & ext. & 45 & 45/45 & 45/45 & 45/45 \\
+M4 & Move enable out of interface & str. & 15 & 15/15 & 15/15 & 15/15 \\
+M5 & Add unrequested config & ext. & 30 & -- & -- & 30/30 \\
+M6 & Merge \texttt{vlan} and \texttt{name} & str. & 15 & 15/15 & 15/15 & 15/15 \\
+\midrule
+\multicolumn{3}{l}{Total (violating mutants)} & 249 & 212/212 & 219/219 & 249/249 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

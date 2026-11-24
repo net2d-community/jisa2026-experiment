@@ -1,0 +1,214 @@
+{
+  "schema_version": "2.0",
+  "run": {
+    "run_id": "0b4ca375-8ef4-43d7-8dca-d3fb9a596f5a",
+    "request_id": "0b4ca375-8ef4-43d7-8dca-d3fb9a596f5a",
+    "api_version": "v2",
+    "timestamp_start": "2026-03-30T01:47:24.141259Z",
+    "timestamp_end": "2026-03-30T01:47:44.436048Z",
+    "translator_model": "deepseek-chat",
+    "judge_models": [
+      "gpt-5-mini",
+      "claude-haiku-4-5",
+      "gemini-2.5-flash-lite"
+    ]
+  },
+  "translation": {
+    "status": "success",
+    "cli_lines": [
+      "interface Ethernet1/2",
+      "description host-access experimento",
+      "no shutdown",
+      "switchport mode access",
+      "switchport access vlan 20",
+      "vlan 20",
+      "name experimento"
+    ],
+    "raw_text": "interface Ethernet1/2\ndescription host-access experimento\nno shutdown\nswitchport mode access\nswitchport access vlan 20\nvlan 20\nname experimento",
+    "normalization_version": "v1",
+    "normalized_cli_lines": [
+      "interface Ethernet1/2",
+      "description host-access experimento",
+      "no shutdown",
+      "switchport mode access",
+      "switchport access vlan 20",
+      "vlan 20",
+      "name experimento"
+    ]
+  },
+  "judging": {
+    "total_judges": 3,
+    "favorable_votes": 3,
+    "votes": [
+      {
+        "judge_model": "gpt-5-mini",
+        "verdict": "correct",
+        "semantic_failure_set": [],
+        "semantic_primary_category": null,
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "Ethernet1/2",
+            "cli_line": 1
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "host-access experimento",
+            "cli_line": 2
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 3
+          },
+          {
+            "dsm_path": "interface.mode",
+            "expected": "access",
+            "cli_line": 4
+          },
+          {
+            "dsm_path": "interface.untagged_vlan.vid",
+            "expected": 20,
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.untagged_vlan.name",
+            "expected": "experimento",
+            "cli_line": 7
+          }
+        ],
+        "findings": null,
+        "error": null
+      },
+      {
+        "judge_model": "claude-haiku-4-5",
+        "verdict": "correct",
+        "semantic_failure_set": [],
+        "semantic_primary_category": null,
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "Ethernet1/2",
+            "cli_line": 1
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "host-access experimento",
+            "cli_line": 2
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 3
+          },
+          {
+            "dsm_path": "interface.mode",
+            "expected": "access",
+            "cli_line": 4
+          },
+          {
+            "dsm_path": "interface.untagged_vlan.vid",
+            "expected": 20,
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.untagged_vlan.name",
+            "expected": "experimento",
+            "cli_line": 7
+          }
+        ],
+        "findings": null,
+        "error": null
+      },
+      {
+        "judge_model": "gemini-2.5-flash-lite",
+        "verdict": "correct",
+        "semantic_failure_set": [],
+        "semantic_primary_category": null,
+        "evidence_map": [
+          {
+            "dsm_path": "interface.name",
+            "expected": "Ethernet1/2",
+            "cli_line": 1
+          },
+          {
+            "dsm_path": "interface.description",
+            "expected": "host-access experimento",
+            "cli_line": 2
+          },
+          {
+            "dsm_path": "interface.enabled",
+            "expected": true,
+            "cli_line": 3
+          },
+          {
+            "dsm_path": "interface.mode",
+            "expected": "access",
+            "cli_line": 4
+          },
+          {
+            "dsm_path": "interface.untagged_vlan.vid",
+            "expected": 20,
+            "cli_line": 5
+          },
+          {
+            "dsm_path": "interface.untagged_vlan.name",
+            "expected": "experimento",
+            "cli_line": 7
+          }
+        ],
+        "findings": null,
+        "error": null
+      }
+    ]
+  },
+  "summary": {
+    "final_verdict": "correct",
+    "final_outcome": "correct",
+    "semantic_failure_set": [],
+    "semantic_primary_category": null,
+    "pipeline_error": false,
+    "pipeline_error_type": null,
+    "majority_threshold": 2,
+    "judge_agreement_profile": {
+      "correct_votes": 3,
+      "incorrect_votes": 0
+    }
+  },
+  "telemetry": {
+    "translator_latency_ms": 2666,
+    "judges_latency_ms": {
+      "gpt-5-mini": 13555,
+      "claude-haiku-4-5": 2290,
+      "gemini-2.5-flash-lite": 1783
+    },
+    "total_latency_ms": 20295,
+    "tokens": {
+      "translator": {
+        "prompt_tokens": 1295,
+        "completion_tokens": 61,
+        "total_tokens": 1356
+      },
+      "judges": {
+        "gpt-5-mini": {
+          "prompt_tokens": 1493,
+          "completion_tokens": 1231,
+          "total_tokens": 2724
+        },
+        "claude-haiku-4-5": {
+          "prompt_tokens": 1737,
+          "completion_tokens": 281,
+          "total_tokens": 2018
+        },
+        "gemini-2.5-flash-lite": {
+          "prompt_tokens": 1606,
+          "completion_tokens": 274,
+          "total_tokens": 1880
+        }
+      },
+      "total_tokens": 7978
+    },
+    "retries": null
+  },
+  "artifacts": null
+}
