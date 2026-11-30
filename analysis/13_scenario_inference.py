@@ -18,10 +18,11 @@ Saídas: paper/Tables/macros_scenario.tex, paper/Tables/tab_rule_sensitivity.tex
 """
 import csv
 import itertools
+import math
 from collections import defaultdict
 from statistics import mean
 
-from common import DERIVED, RESULTS, TABLES
+from common import DERIVED, ONPREM_ORDER, RESULTS, TABLES
 
 VORDER = ["cisco", "arista", "huawei"]
 L2, SVI = ("uc1", "uc2"), ("uc3", "uc4", "uc5")
@@ -46,6 +47,11 @@ def pct(x):
 
 def pfmt(p):
     return f"{p:.2f}" if p >= 0.1 else f"{p:.3f}"
+
+
+def pm(p):
+    """p-valor para o texto, usado como $p$\\PMacro: '$<$0.001' ou '$=$0.049'."""
+    return "$<$0.001" if p < 0.001 else f"$=${p:.3f}"
 
 
 def perm_p(rates, group_a):
@@ -188,6 +194,36 @@ def main():
         out.append(f"\\texttt{{{t}}} & " + " & ".join(pct(sens[t][k]) for k, _ in cols) + " \\\\")
     out += ["\\bottomrule", "\\end{tabular}", "}", "\\end{table}"]
     (TABLES / "tab_rule_sensitivity.tex").write_text("\n".join(out) + "\n", encoding="utf-8")
+
+    # 5. nuvem contra o melhor local sem UC2 (recomendada; Discussão, comparação entre campanhas): por execução
+    #    (teste z, execuções da nuvem contra traduções únicas locais) e por cenário (troca de sinais exata, 12 cenários)
+    def flip_p(diffs):
+        nz = [d for d in diffs if abs(d) > 1e-12]
+        o = abs(sum(nz))
+        return sum(abs(sum(s * d for s, d in zip(sg, nz))) >= o - 1e-12
+                   for sg in itertools.product((1, -1), repeat=len(nz))) / 2 ** len(nz)
+
+    def no_uc2(rs):
+        rs = [r for r in rs if not r["scenario"].endswith("uc2") and den(r, "recomendada")]
+        acc = defaultdict(list)
+        for r in rs:
+            acc[r["scenario"]].append(ok(r, "recomendada"))
+        return sum(ok(r, "recomendada") for r in rs), len(rs), {s: mean(v) for s, v in acc.items()}
+
+    loc = {t: no_uc2([r for r in uniq if r["translator"] == t]) for t in ONPREM_ORDER}
+    best = max(loc, key=lambda t: loc[t][0] / loc[t][1])
+    bk, bn, bs = loc[best]
+    M("XcNoUcTwoBestLocal", best)
+    M("XcNoUcTwoBestLocalRec", pct(bk / bn))
+    for t in trs:
+        k, n, s = no_uc2([r for r in cloud if r["translator"] == t])
+        pp = (k + bk) / (n + bn)
+        zz = (k / n - bk / bn) / math.sqrt(pp * (1 - pp) * (1 / n + 1 / bn))
+        M(f"XcNoUcTwo{tk[t]}Rec", pct(k / n))
+        M(f"XcNoUcTwo{tk[t]}RunP", pm(math.erfc(abs(zz) / math.sqrt(2))))
+        M(f"XcNoUcTwo{tk[t]}ScenP", pm(flip_p([s[x] - bs[x] for x in sorted(s)])))
+        print(f"sem UC2: {t:26s} {macros[f'XcNoUcTwo{tk[t]}Rec']} contra {best} {macros['XcNoUcTwoBestLocalRec']}: "
+              f"p execução {macros[f'XcNoUcTwo{tk[t]}RunP']}, p cenário {macros[f'XcNoUcTwo{tk[t]}ScenP']}")
 
     (TABLES / "macros_scenario.tex").write_text(
         "% Gerado por analysis/13_scenario_inference.py. Não editar à mão.\n" +

@@ -193,28 +193,30 @@ def table_validity(res):
            "the lenient policy and rejected by the recommended one, split into the missing NX-OS prerequisite "
            "(\\texttt{feature interface-vlan}), the missing VRP IPv6 prerequisites (\\texttt{ipv6} and "
            "\\texttt{ipv6 enable}), and, on VRP, \\texttt{description} instead of \\texttt{name} for the VLAN name. "
-           "A CLI that lacks a VRP IPv6 prerequisite and also uses \\texttt{description} is counted under VRP IPv6; "
+           "The error types are mutually exclusive and assigned hierarchically: a CLI with any content error is counted "
+           "only under Content; among the other CLIs, one that lacks a VRP IPv6 prerequisite is counted under VRP IPv6 "
+           "even if it also uses \\texttt{description}; All: the three platform-requirement types together. "
            "--: no case of that type. Cohen's $\\kappa$ against the verifier.}",
            "\\label{tab:judge_validity}", "\\setlength{\\tabcolsep}{3pt}", "\\adjustbox{max width=\\textwidth}{",
-           "\\begin{tabular}{lrrrrrrrrrr}", "\\toprule",
-           " & & & \\multicolumn{3}{c}{\\textbf{Recommended policy}} & \\multicolumn{4}{c}{\\textbf{FPR by error type}} "
+           "\\begin{tabular}{lrrrrrrrrrrr}", "\\toprule",
+           " & & & \\multicolumn{3}{c}{\\textbf{Recommended policy}} & \\multicolumn{5}{c}{\\textbf{FPR by error type}} "
            "& \\textbf{Lenient} \\\\",
-           "\\cmidrule(lr){7-10}",
-           " & & & & & & & \\multicolumn{3}{c}{\\textit{Platform requirement}} & \\\\",
-           "\\cmidrule(lr){4-6}\\cmidrule(lr){8-10}\\cmidrule(lr){11-11}",
+           "\\cmidrule(lr){7-11}",
+           " & & & & & & & \\multicolumn{4}{c}{\\textit{Platform requirement}} & \\\\",
+           "\\cmidrule(lr){4-6}\\cmidrule(lr){8-11}\\cmidrule(lr){12-12}",
            "\\textbf{Judge} & $n$ & \\textbf{Approves} & \\textbf{FNR} & \\textbf{FPR} & "
-           "\\textbf{$\\kappa$} & \\textbf{Content} & \\textbf{NX-OS feat.} & \\textbf{VRP IPv6} & "
+           "\\textbf{$\\kappa$} & \\textbf{Content} & \\textbf{All} & \\textbf{NX-OS feat.} & \\textbf{VRP IPv6} & "
            "\\textbf{VRP name} & \\textbf{$\\kappa$} \\\\", "\\midrule",
-           "\\multicolumn{11}{l}{\\textit{Cloud campaign (cloud translations)}} \\\\"]
+           "\\multicolumn{12}{l}{\\textit{Cloud campaign (cloud translations)}} \\\\"]
     for camp, jm in rows:
         if (camp, jm) == ("onprem", ONPREM_ORDER[0]):
-            out += ["\\midrule", "\\multicolumn{11}{l}{\\textit{On-premises campaign (translations of the other five "
+            out += ["\\midrule", "\\multicolumn{12}{l}{\\textit{On-premises campaign (translations of the other five "
                     "local models)}} \\\\"]
         d = res[(camp, jm)]
         rec = d["rec"]
         name = "Jury (majority of 3)" if jm == "jury" else f"\\texttt{{{jm}}}"
         out.append(f"{name} & {rec['n']} & {pct(rec['appr'])} & {rd(rec, 'fnr', 'pos')} & {rd(rec, 'fpr', 'neg')} & "
-                   f"{kf(rec['kappa'])} & {rd(d['content'], 'appr', 'n')} & {rd(d['feature'], 'appr', 'n')} & "
+                   f"{kf(rec['kappa'])} & {rd(d['content'], 'appr', 'n')} & {rd(d['prereq'], 'appr', 'n')} & {rd(d['feature'], 'appr', 'n')} & "
                    f"{rd(d['vrp_ipv6'], 'appr', 'n')} & {rd(d['vrp_name'], 'appr', 'n')} & {kf(d['len']['kappa'])} \\\\")
     out += ["\\bottomrule", "\\end{tabular}", "}", "\\end{table*}"]
     (TABLES / "tab_judge_validity.tex").write_text("\n".join(out) + "\n", encoding="utf-8")
